@@ -1,0 +1,3 @@
+# AGENTS.md
+
+Experimental project, plain HTML/CSS/JS and one Swift recording analyzer. Read README.md for the verified context and open research questions. Do not introduce dependencies or framework without discussing the intended direction with the user. Preserve the existing experiments and internal test URLs. Separate simulator evidence, real-device evidence and inference; do not claim true zero latency without frame/gesture evidence. Mac mini SSH uses the keychain-managed key: initialize with eval "$(keychain --noask --eval ~/.ssh/id_ed25519)" in the same shell. User generally works in Chinese.
