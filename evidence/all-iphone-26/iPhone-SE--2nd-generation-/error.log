@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 288, in main
+    d.collect_mode(mode,prefix)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 228, in collect_mode
+    self.select(mode)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 132, in select
+    modes=self.open_settings()
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 130, in open_settings
+    raise RuntimeError('Safari Tabs settings not reached')
+RuntimeError: Safari Tabs settings not reached

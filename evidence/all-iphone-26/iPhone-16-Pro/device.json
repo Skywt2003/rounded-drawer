@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 16 Pro",
+    "type": "iPhone-16-Pro",
+    "width": 402,
+    "height": 874,
+    "dpr": 3
+  },
+  "udid": "62DCE34A-8F42-480A-8197-F72947F16693",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 874,
+    "logicalWidth": 402,
+    "nativeHeight": 2622,
+    "nativeScale": 3,
+    "nativeWidth": 1206,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 62
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 15",
+    "type": "iPhone-15",
+    "width": 393,
+    "height": 852,
+    "dpr": 3
+  },
+  "udid": "F3F82506-6E10-41FE-AA9B-D52A3B733154",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 852,
+    "logicalWidth": 393,
+    "nativeHeight": 2556,
+    "nativeScale": 3,
+    "nativeWidth": 1179,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 59
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

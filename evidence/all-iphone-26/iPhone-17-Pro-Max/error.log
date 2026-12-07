@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 260, in main
+    d.native()
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 77, in native
+    self.sim('launch','net.skywt.drawer-collection-native',timeout=120)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 41, in sim
+    def sim(self,*args,timeout=45,check=True):return run(SIM+[args[0],self.udid,*args[1:]],timeout,check)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 18, in run
+    r=subprocess.run([str(x) for x in args],capture_output=True,text=True,timeout=timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1980, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1178, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['xcrun', 'simctl', 'launch', '39F7DE47-A7E7-4541-A82E-F924DECDED2E', 'net.skywt.drawer-collection-native']' timed out after 120 seconds

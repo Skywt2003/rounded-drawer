@@ -1,0 +1,190 @@
+{
+  "groundTruth": "Bottom",
+  "state": "collapsed",
+  "sample": {
+    "run": "iPhone-17-Pro-1796556002-bottom-scroll",
+    "timestamp": "2026-12-06T11:21:00.030Z",
+    "locked": false,
+    "cover": true,
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+    "platform": "iPhone",
+    "language": "en-US",
+    "standalone": false,
+    "browserMode": true,
+    "screen": {
+      "width": 402,
+      "height": 874,
+      "availWidth": 402,
+      "availHeight": 874,
+      "orientation": "portrait-primary",
+      "angle": 0
+    },
+    "dpr": 3,
+    "portrait": true,
+    "inner": {
+      "width": 402,
+      "height": 754
+    },
+    "outer": {
+      "width": 402,
+      "height": 874
+    },
+    "client": {
+      "width": 402,
+      "height": 654
+    },
+    "scroll": {
+      "x": 0,
+      "y": 705,
+      "width": 402,
+      "height": 2287
+    },
+    "visual": {
+      "width": 402,
+      "height": 754,
+      "offsetLeft": 0,
+      "offsetTop": 0,
+      "pageLeft": 0,
+      "pageTop": 705,
+      "scale": 1
+    },
+    "bodyRect": {
+      "x": 0,
+      "y": -693,
+      "width": 402,
+      "height": 2262,
+      "top": -693,
+      "right": 402,
+      "bottom": 1569,
+      "left": 0
+    },
+    "svh": 654,
+    "svw": 402,
+    "lvh": 754,
+    "lvw": 402,
+    "dvh": 753.984375,
+    "dvw": 402,
+    "vh": 754,
+    "vw": 402,
+    "safe-area-inset-top": 0,
+    "safe-area-inset-bottom": 0,
+    "safe-area-inset-left": 0,
+    "safe-area-inset-right": 0,
+    "safe-area-max-inset-top": null,
+    "safe-area-max-inset-bottom": null,
+    "safe-area-max-inset-left": null,
+    "safe-area-max-inset-right": null,
+    "serverTimestamp": 1796556060.069181
+  },
+  "screenshot": "bottom-collapsed.png",
+  "captureTimestamp": 1796556060.265891,
+  "pixelAnalysis": {
+    "bands": [
+      {
+        "code": [
+          50,
+          255,
+          1
+        ],
+        "documentY": 724,
+        "height": 18,
+        "index": 7,
+        "pixelY": 278,
+        "viewportTop": 61.66666666666663
+      },
+      {
+        "code": [
+          56,
+          255,
+          0
+        ],
+        "documentY": 824,
+        "height": 18,
+        "index": 8,
+        "pixelY": 578,
+        "viewportTop": 61.66666666666663
+      },
+      {
+        "code": [
+          63,
+          255,
+          0
+        ],
+        "documentY": 924,
+        "height": 18,
+        "index": 9,
+        "pixelY": 878,
+        "viewportTop": 61.66666666666674
+      },
+      {
+        "code": [
+          70,
+          255,
+          0
+        ],
+        "documentY": 1024,
+        "height": 18,
+        "index": 10,
+        "pixelY": 1178,
+        "viewportTop": 61.66666666666674
+      },
+      {
+        "code": [
+          77,
+          255,
+          0
+        ],
+        "documentY": 1124,
+        "height": 18,
+        "index": 11,
+        "pixelY": 1478,
+        "viewportTop": 61.66666666666674
+      },
+      {
+        "code": [
+          84,
+          255,
+          0
+        ],
+        "documentY": 1224,
+        "height": 18,
+        "index": 12,
+        "pixelY": 1778,
+        "viewportTop": 61.66666666666663
+      },
+      {
+        "code": [
+          91,
+          255,
+          0
+        ],
+        "documentY": 1324,
+        "height": 18,
+        "index": 13,
+        "pixelY": 2078,
+        "viewportTop": 61.66666666666663
+      },
+      {
+        "code": [
+          98,
+          255,
+          0
+        ],
+        "documentY": 1424,
+        "height": 18,
+        "index": 14,
+        "pixelY": 2378,
+        "viewportTop": 61.66666666666663
+      }
+    ],
+    "consensusCount": 8,
+    "height": 2622,
+    "viewportTop": 61.66666666666667,
+    "width": 1206
+  },
+  "bodyDocumentTop": 12,
+  "viewportTop": 61.66666666666667,
+  "viewportBottom": 815.6666666666666,
+  "bottomOccupied": 58.33333333333337,
+  "toolbarDelta": 100
+}

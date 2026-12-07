@@ -1,0 +1,270 @@
+{
+  "groundTruth": "Compact",
+  "state": "expanded",
+  "sample": {
+    "run": "iPhone-11-Pro-1796601283-compact-scroll",
+    "timestamp": "2026-12-06T23:59:09.070Z",
+    "locked": false,
+    "cover": true,
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+    "platform": "iPhone",
+    "language": "en-US",
+    "standalone": false,
+    "browserMode": true,
+    "screen": {
+      "width": 375,
+      "height": 812,
+      "availWidth": 375,
+      "availHeight": 812,
+      "orientation": "portrait-primary",
+      "angle": 0
+    },
+    "dpr": 3,
+    "portrait": true,
+    "inner": {
+      "width": 375,
+      "height": 670
+    },
+    "outer": {
+      "width": 375,
+      "height": 812
+    },
+    "client": {
+      "width": 375,
+      "height": 670
+    },
+    "scroll": {
+      "x": 0,
+      "y": 0,
+      "width": 375,
+      "height": 2155
+    },
+    "visual": {
+      "width": 375,
+      "height": 670,
+      "offsetLeft": 0,
+      "offsetTop": 0,
+      "pageLeft": 0,
+      "pageTop": 0,
+      "scale": 1
+    },
+    "bodyRect": {
+      "x": 0,
+      "y": 12,
+      "width": 375,
+      "height": 2130,
+      "top": 12,
+      "right": 375,
+      "bottom": 2142,
+      "left": 0
+    },
+    "svh": 670,
+    "svw": 375,
+    "lvh": 710,
+    "lvw": 375,
+    "dvh": 670,
+    "dvw": 375,
+    "vh": 710,
+    "vw": 375,
+    "safe-area-inset-top": 0,
+    "safe-area-inset-bottom": 0,
+    "safe-area-inset-left": 0,
+    "safe-area-inset-right": 0,
+    "safe-area-max-inset-top": null,
+    "safe-area-max-inset-bottom": null,
+    "safe-area-max-inset-left": null,
+    "safe-area-max-inset-right": null,
+    "serverTimestamp": 1796601549.085181
+  },
+  "screenshot": "compact-expanded.png",
+  "captureTimestamp": 1796601548.978007,
+  "pixelAnalysis": {
+    "bands": [
+      {
+        "code": [
+          0,
+          255,
+          0
+        ],
+        "documentY": 24,
+        "height": 18,
+        "index": 0,
+        "pixelY": 240,
+        "viewportTop": 44
+      },
+      {
+        "code": [
+          7,
+          255,
+          0
+        ],
+        "documentY": 124,
+        "height": 18,
+        "index": 1,
+        "pixelY": 540,
+        "viewportTop": 44
+      },
+      {
+        "code": [
+          14,
+          255,
+          0
+        ],
+        "documentY": 224,
+        "height": 18,
+        "index": 2,
+        "pixelY": 840,
+        "viewportTop": 44
+      },
+      {
+        "code": [
+          21,
+          255,
+          0
+        ],
+        "documentY": 324,
+        "height": 18,
+        "index": 3,
+        "pixelY": 1140,
+        "viewportTop": 44
+      },
+      {
+        "code": [
+          28,
+          255,
+          0
+        ],
+        "documentY": 424,
+        "height": 18,
+        "index": 4,
+        "pixelY": 1440,
+        "viewportTop": 44
+      },
+      {
+        "code": [
+          35,
+          255,
+          0
+        ],
+        "documentY": 524,
+        "height": 18,
+        "index": 5,
+        "pixelY": 1740,
+        "viewportTop": 44
+      },
+      {
+        "code": [
+          43,
+          255,
+          1
+        ],
+        "documentY": 624,
+        "height": 18,
+        "index": 6,
+        "pixelY": 2040,
+        "viewportTop": 44
+      }
+    ],
+    "consensusCount": 7,
+    "height": 2436,
+    "viewportTop": 44,
+    "width": 1125
+  },
+  "captureScale": 3,
+  "bodyDocumentTop": 12,
+  "viewportTop": 44,
+  "viewportBottom": 714,
+  "bottomOccupied": 98,
+  "toolbarDelta": 40,
+  "reachedLargeViewport": false,
+  "browserUI": [
+    {
+      "AXLabel": null,
+      "AXUniqueId": "SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=F25AD26A-5A2B-4D08-BEC7-330F73483852&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false",
+      "type": "Group",
+      "frame": {
+        "x": 0,
+        "width": 375,
+        "height": 812,
+        "y": 0
+      }
+    },
+    {
+      "AXLabel": null,
+      "AXUniqueId": "CapsuleViewController",
+      "type": "Group",
+      "frame": {
+        "height": 812,
+        "y": 0,
+        "width": 375,
+        "x": 0
+      }
+    },
+    {
+      "AXLabel": "Back",
+      "AXUniqueId": "BackButton",
+      "type": "Button",
+      "frame": {
+        "y": 730,
+        "x": 34,
+        "height": 48,
+        "width": 48
+      }
+    },
+    {
+      "AXLabel": null,
+      "AXUniqueId": "CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false",
+      "type": "Group",
+      "frame": {
+        "height": 48,
+        "x": 90,
+        "width": 195,
+        "y": 730
+      }
+    },
+    {
+      "AXLabel": "Page Menu",
+      "AXUniqueId": "PageFormatMenuButton",
+      "type": "Button",
+      "frame": {
+        "height": 40,
+        "y": 734,
+        "x": 94,
+        "width": 40
+      }
+    },
+    {
+      "AXLabel": "Address",
+      "AXUniqueId": "TabBarItemTitle",
+      "type": "TextField",
+      "frame": {
+        "height": 20.33333333333337,
+        "x": 154.66666666666669,
+        "y": 744,
+        "width": 66
+      }
+    },
+    {
+      "AXLabel": "refresh",
+      "AXUniqueId": "ReloadButton",
+      "type": "Button",
+      "frame": {
+        "height": 21,
+        "x": 254.33333333333334,
+        "y": 743.6666666666666,
+        "width": 17.666666666666657
+      }
+    },
+    {
+      "AXLabel": "More",
+      "AXUniqueId": "MoreMenuButton",
+      "type": "Button",
+      "frame": {
+        "y": 730,
+        "height": 48,
+        "width": 48,
+        "x": 293
+      }
+    }
+  ]
+}

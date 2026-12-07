@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 17",
+    "type": "iPhone-17",
+    "width": 402,
+    "height": 874,
+    "dpr": 3
+  },
+  "udid": "ED39DD85-CDFE-4A1C-B8D9-7CCECE893AAE",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 874,
+    "logicalWidth": 402,
+    "nativeHeight": 2622,
+    "nativeScale": 3,
+    "nativeWidth": 1206,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 62
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

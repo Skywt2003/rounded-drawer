@@ -1,0 +1,796 @@
+2026-12-06 11:22:37 COPIED AND DELETED iPhone-17-Pro 28544476-C962-47AC-B2C4-12A2E5530C61
+2026-12-06 19:22:39 iPhone 17 Pro Max start 39F7DE47-A7E7-4541-A82E-F924DECDED2E
+2026-12-06 19:22:42 Waiting for fully booted state
+Traceback (most recent call last):
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 267, in <module>
+    log(f'{model["name"]} {mode}: verified files already present');continue
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 244, in main
+    uid=run(SIM+['create','RoundedDrawer research '+model['name'],'com.apple.CoreSimulator.SimDeviceType.'+model['type'],RUNTIME]).strip()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 2005, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1189, in wait
+    return self._wait(timeout=timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1909, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['xcrun', 'simctl', 'bootstatus', '39F7DE47-A7E7-4541-A82E-F924DECDED2E', '-b']' timed out after 479.999817417 seconds
+2026-12-06 11:30:43 Retry same active model: iPhone-17-Pro-Max
+2026-12-06 19:30:44 reusing active research device 39F7DE47-A7E7-4541-A82E-F924DECDED2E
+2026-12-06 19:30:44 iPhone 17 Pro Max start 39F7DE47-A7E7-4541-A82E-F924DECDED2E
+2026-12-06 19:30:46 Waiting for fully booted state
+Traceback (most recent call last):
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 281, in <module>
+    if __name__=='__main__':main()
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 260, in main
+    d.native()
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 77, in native
+    self.sim('launch','net.skywt.drawer-collection-native',timeout=120)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 41, in sim
+    def sim(self,*args,timeout=45,check=True):return run(SIM+[args[0],self.udid,*args[1:]],timeout,check)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 18, in run
+    r=subprocess.run([str(x) for x in args],capture_output=True,text=True,timeout=timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1980, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1178, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['xcrun', 'simctl', 'launch', '39F7DE47-A7E7-4541-A82E-F924DECDED2E', 'net.skywt.drawer-collection-native']' timed out after 120 seconds
+2026-12-06 11:38:29 Traceback (most recent call last):
+  File "/home/skywt/Codes/rounded-drawer/tools/safari-collection/controller.py", line 79, in main
+    if rc:raise RuntimeError(f'Collection failed twice for {model}; stopped without creating another device')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Collection failed twice for iPhone-17-Pro-Max; stopped without creating another device
+
+2026-12-06 12:12:48 Skip completed iPhone-17-Pro
+2026-12-06 20:12:48 reusing active research device 39F7DE47-A7E7-4541-A82E-F924DECDED2E
+2026-12-06 20:12:48 iPhone 17 Pro Max start 39F7DE47-A7E7-4541-A82E-F924DECDED2E
+2026-12-06 20:12:49 Waiting for fully booted state
+2026-12-06 20:12:58 iPhone 17 Pro Max: native 440×956 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 62}
+2026-12-06 20:15:09 iPhone 17 Pro Max: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 20:15:25 iPhone 17 Pro Max Compact locked: svh=796 lvh=835.984375 dvh=796 visual=796 top=62 bottom=98
+2026-12-06 20:15:29 iPhone 17 Pro Max Compact expanded: svh=796 lvh=835.984375 dvh=796 visual=796 top=62 bottom=98
+2026-12-06 20:15:36 iPhone 17 Pro Max Compact collapsed: svh=796 lvh=835.984375 dvh=835.984375 visual=836 top=62 bottom=58
+2026-12-06 20:15:44 iPhone 17 Pro Max Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 20:15:54 iPhone 17 Pro Max: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 20:16:01 iPhone 17 Pro Max Bottom locked: svh=736 lvh=835.984375 dvh=736 visual=736 top=62 bottom=158
+2026-12-06 20:16:05 iPhone 17 Pro Max Bottom expanded: svh=736 lvh=835.984375 dvh=736 visual=736 top=62 bottom=158
+2026-12-06 20:16:12 iPhone 17 Pro Max Bottom collapsed: svh=736 lvh=835.984375 dvh=835.984375 visual=836 top=61.666666666666664 bottom=58.33333333333337
+2026-12-06 20:16:20 iPhone 17 Pro Max Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 20:16:33 iPhone 17 Pro Max: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 20:16:39 iPhone 17 Pro Max Top locked: svh=742 lvh=956 dvh=742 visual=742 top=122 bottom=92
+2026-12-06 20:16:44 iPhone 17 Pro Max Top expanded: svh=742 lvh=956 dvh=742 visual=742 top=122 bottom=92
+2026-12-06 20:16:58 iPhone 17 Pro Max Top collapsed: svh=742 lvh=956 dvh=850 visual=850 top=106 bottom=0
+2026-12-06 20:17:06 iPhone 17 Pro Max Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 20:17:06 COMPLETE iPhone 17 Pro Max 39F7DE47-A7E7-4541-A82E-F924DECDED2E
+2026-12-06 12:17:14 COPIED AND DELETED iPhone-17-Pro-Max 39F7DE47-A7E7-4541-A82E-F924DECDED2E
+2026-12-06 20:17:16 iPhone 17 start ED39DD85-CDFE-4A1C-B8D9-7CCECE893AAE
+2026-12-06 20:17:18 Waiting for fully booted state
+2026-12-06 20:22:45 iPhone 17: native 402×874 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 62}
+2026-12-06 20:26:00 iPhone 17: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+Traceback (most recent call last):
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 301, in <module>
+    if __name__=='__main__':main()
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 288, in main
+    d.collect_mode(mode,prefix)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 231, in collect_mode
+    self.wait_sample(run_id,timeout=60)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 164, in wait_sample
+    return wait_for(read,timeout,.5)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 30, in wait_for
+    raise RuntimeError('Timed out waiting for state'+(f': {last}' if last else ''))
+RuntimeError: Timed out waiting for state
+2026-12-06 12:27:02 Retry same active model: iPhone-17
+2026-12-06 20:27:03 reusing active research device ED39DD85-CDFE-4A1C-B8D9-7CCECE893AAE
+2026-12-06 20:27:03 iPhone 17 start ED39DD85-CDFE-4A1C-B8D9-7CCECE893AAE
+2026-12-06 20:27:08 Waiting for fully booted state
+2026-12-06 20:27:10 iPhone 17: reusing verified native measurements
+2026-12-06 20:28:07 iPhone 17: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 20:28:21 iPhone 17 Compact locked: svh=714 lvh=754 dvh=714 visual=714 top=62 bottom=98
+2026-12-06 20:28:52 iPhone 17 Compact expanded: svh=714 lvh=754 dvh=714 visual=714 top=62 bottom=98
+2026-12-06 20:29:09 iPhone 17 Compact collapsed: svh=714 lvh=754 dvh=754 visual=754 top=62.33333333333335 bottom=57.66666666666663
+2026-12-06 20:29:43 iPhone 17 Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 20:30:16 iPhone 17: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 20:30:24 iPhone 17 Bottom locked: svh=654 lvh=754 dvh=654 visual=654 top=62 bottom=158
+2026-12-06 20:30:30 iPhone 17 Bottom expanded: svh=654 lvh=754 dvh=654 visual=654 top=62 bottom=158
+2026-12-06 20:30:39 iPhone 17 Bottom collapsed: svh=654 lvh=754 dvh=754 visual=754 top=62 bottom=58
+2026-12-06 20:30:49 iPhone 17 Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 20:31:04 iPhone 17: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 20:31:14 iPhone 17 Top locked: svh=660 lvh=874 dvh=660 visual=660 top=122 bottom=92
+2026-12-06 20:31:21 iPhone 17 Top expanded: svh=660 lvh=874 dvh=660 visual=660 top=122 bottom=92
+2026-12-06 20:31:39 iPhone 17 Top collapsed: svh=660 lvh=874 dvh=768 visual=768 top=106 bottom=0
+2026-12-06 20:31:46 iPhone 17 Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 20:31:46 COMPLETE iPhone 17 ED39DD85-CDFE-4A1C-B8D9-7CCECE893AAE
+2026-12-06 12:31:54 COPIED AND DELETED iPhone-17 ED39DD85-CDFE-4A1C-B8D9-7CCECE893AAE
+2026-12-06 20:31:56 iPhone 17e start D83E47B0-9085-494F-BDEB-D9A9B4950489
+2026-12-06 20:31:59 Waiting for fully booted state
+2026-12-06 20:42:22 iPhone 17e: native 390×844 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 47}
+2026-12-06 20:43:42 iPhone 17e: Settings verified Compact {'Bottom': 0, 'Compact': 2067, 'Top': 0}
+2026-12-06 20:43:48 iPhone 17e Compact locked: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-06 20:43:53 iPhone 17e Compact expanded: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-06 20:44:01 iPhone 17e Compact collapsed: svh=699 lvh=739 dvh=739 visual=739 top=47 bottom=58
+2026-12-06 20:44:09 iPhone 17e Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 20:44:18 iPhone 17e: Settings verified Bottom {'Bottom': 2488, 'Compact': 0, 'Top': 0}
+2026-12-06 20:44:22 iPhone 17e Bottom locked: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-06 20:44:26 iPhone 17e Bottom expanded: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-06 20:44:33 iPhone 17e Bottom collapsed: svh=645 lvh=739 dvh=739 visual=739 top=47 bottom=58
+2026-12-06 20:44:40 iPhone 17e Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-06 20:44:50 iPhone 17e: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2401}
+2026-12-06 20:44:54 iPhone 17e Top locked: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-06 20:44:58 iPhone 17e Top expanded: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-06 20:45:13 iPhone 17e Top collapsed: svh=645 lvh=843.984375 dvh=753 visual=753 top=91 bottom=0
+2026-12-06 20:45:21 iPhone 17e Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 20:45:21 COMPLETE iPhone 17e D83E47B0-9085-494F-BDEB-D9A9B4950489
+2026-12-06 12:45:28 COPIED AND DELETED iPhone-17e D83E47B0-9085-494F-BDEB-D9A9B4950489
+2026-12-06 20:45:30 iPhone Air start F5E689D5-C8C6-4BF4-A697-E5D1319C6C5C
+2026-12-06 20:45:32 Waiting for fully booted state
+2026-12-06 20:50:13 iPhone Air: native 420×912 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 68}
+2026-12-06 20:52:01 iPhone Air: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 20:52:11 iPhone Air Compact locked: svh=746 lvh=786 dvh=746 visual=746 top=68 bottom=98
+2026-12-06 20:52:17 iPhone Air Compact expanded: svh=746 lvh=786 dvh=746 visual=746 top=68 bottom=98
+2026-12-06 20:52:25 iPhone Air Compact collapsed: svh=746 lvh=786 dvh=786 visual=786 top=68 bottom=58
+2026-12-06 20:52:33 iPhone Air Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 20:52:45 iPhone Air: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 20:52:49 iPhone Air Bottom locked: svh=686 lvh=786 dvh=686 visual=686 top=68 bottom=158
+2026-12-06 20:52:53 iPhone Air Bottom expanded: svh=686 lvh=786 dvh=686 visual=686 top=68 bottom=158
+2026-12-06 20:53:00 iPhone Air Bottom collapsed: svh=686 lvh=786 dvh=786 visual=786 top=68 bottom=58
+2026-12-06 20:53:08 iPhone Air Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 20:53:21 iPhone Air: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 20:53:26 iPhone Air Top locked: svh=692 lvh=912 dvh=692 visual=692 top=128 bottom=92
+2026-12-06 20:53:31 iPhone Air Top expanded: svh=692 lvh=912 dvh=692 visual=692 top=128 bottom=92
+2026-12-06 20:53:47 iPhone Air Top collapsed: svh=692 lvh=912 dvh=800 visual=800 top=112 bottom=0
+2026-12-06 20:53:54 iPhone Air Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 20:53:54 COMPLETE iPhone Air F5E689D5-C8C6-4BF4-A697-E5D1319C6C5C
+2026-12-06 12:54:01 COPIED AND DELETED iPhone-Air F5E689D5-C8C6-4BF4-A697-E5D1319C6C5C
+2026-12-06 20:54:02 iPhone 16 Pro start 62DCE34A-8F42-480A-8197-F72947F16693
+2026-12-06 20:54:05 Waiting for fully booted state
+2026-12-06 20:56:48 iPhone 16 Pro: native 402×874 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 62}
+2026-12-06 20:58:52 iPhone 16 Pro: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 20:59:01 iPhone 16 Pro Compact locked: svh=714 lvh=754 dvh=714 visual=714 top=62 bottom=98
+2026-12-06 20:59:06 iPhone 16 Pro Compact expanded: svh=714 lvh=754 dvh=714 visual=714 top=62 bottom=98
+2026-12-06 20:59:12 iPhone 16 Pro Compact collapsed: svh=714 lvh=754 dvh=754 visual=754 top=62.33333333333333 bottom=57.66666666666663
+2026-12-06 20:59:20 iPhone 16 Pro Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 20:59:29 iPhone 16 Pro: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 20:59:34 iPhone 16 Pro Bottom locked: svh=654 lvh=754 dvh=654 visual=654 top=62 bottom=158
+2026-12-06 20:59:38 iPhone 16 Pro Bottom expanded: svh=654 lvh=754 dvh=654 visual=654 top=62 bottom=158
+2026-12-06 20:59:44 iPhone 16 Pro Bottom collapsed: svh=654 lvh=754 dvh=754 visual=754 top=62.33333333333334 bottom=57.66666666666663
+2026-12-06 20:59:51 iPhone 16 Pro Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 21:00:02 iPhone 16 Pro: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 21:00:07 iPhone 16 Pro Top locked: svh=660 lvh=874 dvh=660 visual=660 top=122 bottom=92
+2026-12-06 21:00:12 iPhone 16 Pro Top expanded: svh=660 lvh=874 dvh=660 visual=660 top=122 bottom=92
+2026-12-06 21:00:28 iPhone 16 Pro Top collapsed: svh=660 lvh=874 dvh=768 visual=768 top=106 bottom=0
+2026-12-06 21:00:34 iPhone 16 Pro Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 21:00:34 COMPLETE iPhone 16 Pro 62DCE34A-8F42-480A-8197-F72947F16693
+2026-12-06 13:00:41 COPIED AND DELETED iPhone-16-Pro 62DCE34A-8F42-480A-8197-F72947F16693
+2026-12-06 21:00:42 iPhone 16 Pro Max start 7C2612A0-A1B4-482C-9858-51A7A6B1D310
+2026-12-06 21:00:45 Waiting for fully booted state
+2026-12-06 21:03:23 iPhone 16 Pro Max: native 440×956 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 62}
+2026-12-06 21:05:32 iPhone 16 Pro Max: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 21:05:42 iPhone 16 Pro Max Compact locked: svh=796 lvh=835.984375 dvh=796 visual=796 top=62 bottom=98
+2026-12-06 21:05:47 iPhone 16 Pro Max Compact expanded: svh=796 lvh=835.984375 dvh=796 visual=796 top=62 bottom=98
+2026-12-06 21:05:54 iPhone 16 Pro Max Compact collapsed: svh=796 lvh=835.984375 dvh=835.984375 visual=836 top=61.666666666666664 bottom=58.33333333333337
+2026-12-06 21:06:01 iPhone 16 Pro Max Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 21:06:12 iPhone 16 Pro Max: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 21:06:16 iPhone 16 Pro Max Bottom locked: svh=736 lvh=835.984375 dvh=736 visual=736 top=62 bottom=158
+2026-12-06 21:06:20 iPhone 16 Pro Max Bottom expanded: svh=736 lvh=835.984375 dvh=736 visual=736 top=62 bottom=158
+2026-12-06 21:06:27 iPhone 16 Pro Max Bottom collapsed: svh=736 lvh=835.984375 dvh=835.984375 visual=836 top=61.66666666666666 bottom=58.33333333333337
+2026-12-06 21:06:33 iPhone 16 Pro Max Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 21:06:43 iPhone 16 Pro Max: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 21:06:47 iPhone 16 Pro Max Top locked: svh=742 lvh=956 dvh=742 visual=742 top=122 bottom=92
+2026-12-06 21:06:51 iPhone 16 Pro Max Top expanded: svh=742 lvh=956 dvh=742 visual=742 top=122 bottom=92
+2026-12-06 21:07:06 iPhone 16 Pro Max Top collapsed: svh=742 lvh=956 dvh=850 visual=850 top=106 bottom=0
+2026-12-06 21:07:12 iPhone 16 Pro Max Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 21:07:12 COMPLETE iPhone 16 Pro Max 7C2612A0-A1B4-482C-9858-51A7A6B1D310
+2026-12-06 13:07:18 COPIED AND DELETED iPhone-16-Pro-Max 7C2612A0-A1B4-482C-9858-51A7A6B1D310
+2026-12-06 21:07:20 iPhone 16 start 369CA8E1-4821-48F4-93C1-0A5DED3D8CF1
+2026-12-06 21:07:22 Waiting for fully booted state
+2026-12-06 21:10:34 iPhone 16: native 393×852 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 59}
+2026-12-06 21:12:01 iPhone 16: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 21:12:10 iPhone 16 Compact locked: svh=695 lvh=735 dvh=695 visual=695 top=59 bottom=98
+2026-12-06 21:12:15 iPhone 16 Compact expanded: svh=695 lvh=735 dvh=695 visual=695 top=59 bottom=98
+2026-12-06 21:12:23 iPhone 16 Compact collapsed: svh=695 lvh=735 dvh=735 visual=735 top=59 bottom=58
+2026-12-06 21:12:31 iPhone 16 Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 21:12:41 iPhone 16: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 21:12:47 iPhone 16 Bottom locked: svh=635 lvh=735 dvh=635 visual=635 top=59 bottom=158
+2026-12-06 21:12:50 iPhone 16 Bottom expanded: svh=635 lvh=735 dvh=635 visual=635 top=59 bottom=158
+2026-12-06 21:12:57 iPhone 16 Bottom collapsed: svh=635 lvh=735 dvh=735 visual=735 top=59 bottom=58
+2026-12-06 21:13:03 iPhone 16 Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 21:13:12 iPhone 16: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 21:13:17 iPhone 16 Top locked: svh=641 lvh=852 dvh=641 visual=641 top=119 bottom=92
+2026-12-06 21:13:21 iPhone 16 Top expanded: svh=641 lvh=852 dvh=641 visual=641 top=119 bottom=92
+2026-12-06 21:13:34 iPhone 16 Top collapsed: svh=641 lvh=852 dvh=749 visual=749 top=103 bottom=0
+2026-12-06 21:13:41 iPhone 16 Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 21:13:41 COMPLETE iPhone 16 369CA8E1-4821-48F4-93C1-0A5DED3D8CF1
+2026-12-06 13:13:48 COPIED AND DELETED iPhone-16 369CA8E1-4821-48F4-93C1-0A5DED3D8CF1
+2026-12-06 21:13:49 iPhone 16 Plus start BE8423ED-6596-4D9F-A1AC-9BD55A9FFA67
+2026-12-06 21:13:51 Waiting for fully booted state
+2026-12-06 21:17:01 iPhone 16 Plus: native 430×932 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 59}
+2026-12-06 21:18:42 iPhone 16 Plus: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 21:18:50 iPhone 16 Plus Compact locked: svh=775 lvh=814.984375 dvh=775 visual=775 top=59 bottom=98
+2026-12-06 21:18:54 iPhone 16 Plus Compact expanded: svh=775 lvh=814.984375 dvh=775 visual=775 top=59 bottom=98
+2026-12-06 21:19:01 iPhone 16 Plus Compact collapsed: svh=775 lvh=814.984375 dvh=814.984375 visual=815 top=59.33333333333333 bottom=57.66666666666663
+2026-12-06 21:19:08 iPhone 16 Plus Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 21:19:19 iPhone 16 Plus: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 21:19:24 iPhone 16 Plus Bottom locked: svh=715 lvh=814.984375 dvh=715 visual=715 top=59 bottom=158
+2026-12-06 21:19:29 iPhone 16 Plus Bottom expanded: svh=715 lvh=814.984375 dvh=715 visual=715 top=59 bottom=158
+2026-12-06 21:19:35 iPhone 16 Plus Bottom collapsed: svh=715 lvh=814.984375 dvh=814.984375 visual=815 top=58.66666666666666 bottom=58.33333333333337
+2026-12-06 21:19:41 iPhone 16 Plus Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 21:19:50 iPhone 16 Plus: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 21:19:54 iPhone 16 Plus Top locked: svh=721 lvh=932 dvh=721 visual=721 top=119 bottom=92
+2026-12-06 21:19:58 iPhone 16 Plus Top expanded: svh=721 lvh=932 dvh=721 visual=721 top=119 bottom=92
+2026-12-06 21:20:13 iPhone 16 Plus Top collapsed: svh=721 lvh=932 dvh=829 visual=829 top=103 bottom=0
+2026-12-06 21:20:19 iPhone 16 Plus Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 21:20:19 COMPLETE iPhone 16 Plus BE8423ED-6596-4D9F-A1AC-9BD55A9FFA67
+2026-12-06 13:20:25 COPIED AND DELETED iPhone-16-Plus BE8423ED-6596-4D9F-A1AC-9BD55A9FFA67
+2026-12-06 21:20:27 iPhone 16e start 38C7750B-4FFB-45F3-BCB1-0E93D6DE3A06
+2026-12-06 21:20:29 Waiting for fully booted state
+2026-12-06 21:23:13 iPhone 16e: native 390×844 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 47}
+2026-12-06 21:24:50 iPhone 16e: Settings verified Compact {'Bottom': 0, 'Compact': 2067, 'Top': 0}
+2026-12-06 21:24:56 iPhone 16e Compact locked: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-06 21:25:00 iPhone 16e Compact expanded: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-06 21:25:07 iPhone 16e Compact collapsed: svh=699 lvh=739 dvh=739 visual=739 top=47 bottom=58
+2026-12-06 21:25:16 iPhone 16e Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 21:25:26 iPhone 16e: Settings verified Bottom {'Bottom': 2488, 'Compact': 0, 'Top': 0}
+2026-12-06 21:25:31 iPhone 16e Bottom locked: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-06 21:25:34 iPhone 16e Bottom expanded: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-06 21:25:40 iPhone 16e Bottom collapsed: svh=645 lvh=739 dvh=739 visual=739 top=47 bottom=58
+2026-12-06 21:25:47 iPhone 16e Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-06 21:25:57 iPhone 16e: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2401}
+2026-12-06 21:26:02 iPhone 16e Top locked: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-06 21:26:06 iPhone 16e Top expanded: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-06 21:26:20 iPhone 16e Top collapsed: svh=645 lvh=843.984375 dvh=753 visual=753 top=91 bottom=0
+2026-12-06 21:26:26 iPhone 16e Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 21:26:26 COMPLETE iPhone 16e 38C7750B-4FFB-45F3-BCB1-0E93D6DE3A06
+2026-12-06 13:26:33 COPIED AND DELETED iPhone-16e 38C7750B-4FFB-45F3-BCB1-0E93D6DE3A06
+2026-12-06 21:26:34 iPhone 15 Pro start 8391BB55-4625-4225-AD85-E2D063172B22
+2026-12-06 21:26:37 Waiting for fully booted state
+2026-12-06 21:29:26 iPhone 15 Pro: native 393×852 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 59}
+2026-12-06 21:31:03 iPhone 15 Pro: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 21:31:15 iPhone 15 Pro Compact locked: svh=695 lvh=735 dvh=695 visual=695 top=59 bottom=98
+2026-12-06 21:31:20 iPhone 15 Pro Compact expanded: svh=695 lvh=735 dvh=695 visual=695 top=59 bottom=98
+2026-12-06 21:31:26 iPhone 15 Pro Compact collapsed: svh=695 lvh=735 dvh=735 visual=735 top=59.33333333333333 bottom=57.66666666666663
+2026-12-06 21:31:32 iPhone 15 Pro Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 21:31:43 iPhone 15 Pro: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 21:31:48 iPhone 15 Pro Bottom locked: svh=635 lvh=735 dvh=635 visual=635 top=59 bottom=158
+2026-12-06 21:31:52 iPhone 15 Pro Bottom expanded: svh=635 lvh=735 dvh=635 visual=635 top=59 bottom=158
+2026-12-06 21:31:58 iPhone 15 Pro Bottom collapsed: svh=635 lvh=735 dvh=735 visual=735 top=59.33333333333333 bottom=57.66666666666663
+2026-12-06 21:32:05 iPhone 15 Pro Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 21:32:13 iPhone 15 Pro: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 21:32:18 iPhone 15 Pro Top locked: svh=641 lvh=852 dvh=641 visual=641 top=119 bottom=92
+2026-12-06 21:32:22 iPhone 15 Pro Top expanded: svh=641 lvh=852 dvh=641 visual=641 top=119 bottom=92
+2026-12-06 21:32:36 iPhone 15 Pro Top collapsed: svh=641 lvh=852 dvh=749 visual=749 top=103 bottom=0
+2026-12-06 21:32:42 iPhone 15 Pro Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 21:32:42 COMPLETE iPhone 15 Pro 8391BB55-4625-4225-AD85-E2D063172B22
+2026-12-06 13:32:48 COPIED AND DELETED iPhone-15-Pro 8391BB55-4625-4225-AD85-E2D063172B22
+2026-12-06 21:32:50 iPhone 15 Pro Max start 7A780F3B-C0D2-4CC7-8AF9-3071ABD51A49
+2026-12-06 21:32:52 Waiting for fully booted state
+2026-12-06 21:35:42 iPhone 15 Pro Max: native 430×932 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 59}
+2026-12-06 21:37:22 iPhone 15 Pro Max: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 21:37:29 iPhone 15 Pro Max Compact locked: svh=775 lvh=814.984375 dvh=775 visual=775 top=59 bottom=98
+2026-12-06 21:37:33 iPhone 15 Pro Max Compact expanded: svh=775 lvh=814.984375 dvh=775 visual=775 top=59 bottom=98
+2026-12-06 21:37:39 iPhone 15 Pro Max Compact collapsed: svh=775 lvh=814.984375 dvh=814.984375 visual=815 top=59 bottom=58
+2026-12-06 21:37:46 iPhone 15 Pro Max Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 21:37:55 iPhone 15 Pro Max: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 21:37:59 iPhone 15 Pro Max Bottom locked: svh=715 lvh=814.984375 dvh=715 visual=715 top=59 bottom=158
+2026-12-06 21:38:03 iPhone 15 Pro Max Bottom expanded: svh=715 lvh=814.984375 dvh=715 visual=715 top=59 bottom=158
+2026-12-06 21:38:10 iPhone 15 Pro Max Bottom collapsed: svh=715 lvh=814.984375 dvh=814.984375 visual=815 top=59.33333333333334 bottom=57.66666666666663
+2026-12-06 21:38:18 iPhone 15 Pro Max Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 21:38:28 iPhone 15 Pro Max: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 21:38:32 iPhone 15 Pro Max Top locked: svh=721 lvh=932 dvh=721 visual=721 top=119 bottom=92
+2026-12-06 21:38:36 iPhone 15 Pro Max Top expanded: svh=721 lvh=932 dvh=721 visual=721 top=119 bottom=92
+2026-12-06 21:38:50 iPhone 15 Pro Max Top collapsed: svh=721 lvh=932 dvh=829 visual=829 top=103 bottom=0
+2026-12-06 21:38:56 iPhone 15 Pro Max Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 21:38:56 COMPLETE iPhone 15 Pro Max 7A780F3B-C0D2-4CC7-8AF9-3071ABD51A49
+2026-12-06 13:39:02 COPIED AND DELETED iPhone-15-Pro-Max 7A780F3B-C0D2-4CC7-8AF9-3071ABD51A49
+2026-12-06 21:39:04 iPhone 15 start F3F82506-6E10-41FE-AA9B-D52A3B733154
+2026-12-06 21:39:06 Waiting for fully booted state
+2026-12-06 21:41:48 iPhone 15: native 393×852 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 59}
+2026-12-06 21:43:19 iPhone 15: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 21:43:25 iPhone 15 Compact locked: svh=695 lvh=735 dvh=695 visual=695 top=59 bottom=98
+2026-12-06 21:43:29 iPhone 15 Compact expanded: svh=695 lvh=735 dvh=695 visual=695 top=59 bottom=98
+2026-12-06 21:43:35 iPhone 15 Compact collapsed: svh=695 lvh=735 dvh=734.984375 visual=735 top=58.66666666666667 bottom=58.33333333333337
+2026-12-06 21:43:42 iPhone 15 Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 21:43:52 iPhone 15: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 21:43:57 iPhone 15 Bottom locked: svh=635 lvh=735 dvh=635 visual=635 top=59 bottom=158
+2026-12-06 21:44:02 iPhone 15 Bottom expanded: svh=635 lvh=735 dvh=635 visual=635 top=59 bottom=158
+2026-12-06 21:44:11 iPhone 15 Bottom collapsed: svh=635 lvh=735 dvh=735 visual=735 top=59.33333333333335 bottom=57.66666666666663
+2026-12-06 21:44:18 iPhone 15 Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 21:44:28 iPhone 15: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 21:44:32 iPhone 15 Top locked: svh=641 lvh=852 dvh=641 visual=641 top=119 bottom=92
+2026-12-06 21:44:36 iPhone 15 Top expanded: svh=641 lvh=852 dvh=641 visual=641 top=119 bottom=92
+2026-12-06 21:44:50 iPhone 15 Top collapsed: svh=641 lvh=852 dvh=749 visual=749 top=103 bottom=0
+2026-12-06 21:44:57 iPhone 15 Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 21:44:57 COMPLETE iPhone 15 F3F82506-6E10-41FE-AA9B-D52A3B733154
+2026-12-06 13:45:03 COPIED AND DELETED iPhone-15 F3F82506-6E10-41FE-AA9B-D52A3B733154
+2026-12-06 21:45:05 iPhone 15 Plus start D4AFE793-B2FC-4FA4-981B-4BA67FEFDCA3
+2026-12-06 21:45:07 Waiting for fully booted state
+2026-12-06 21:47:43 iPhone 15 Plus: native 430×932 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 59}
+2026-12-06 21:49:12 iPhone 15 Plus: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 21:49:19 iPhone 15 Plus Compact locked: svh=775 lvh=814.984375 dvh=775 visual=775 top=59 bottom=98
+2026-12-06 21:49:25 iPhone 15 Plus Compact expanded: svh=775 lvh=814.984375 dvh=775 visual=775 top=59 bottom=98
+2026-12-06 21:49:33 iPhone 15 Plus Compact collapsed: svh=775 lvh=814.984375 dvh=814.984375 visual=815 top=59 bottom=58
+2026-12-06 21:49:41 iPhone 15 Plus Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 21:49:52 iPhone 15 Plus: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 21:49:58 iPhone 15 Plus Bottom locked: svh=715 lvh=814.984375 dvh=715 visual=715 top=59 bottom=158
+2026-12-06 21:50:03 iPhone 15 Plus Bottom expanded: svh=715 lvh=814.984375 dvh=715 visual=715 top=59 bottom=158
+2026-12-06 21:50:09 iPhone 15 Plus Bottom collapsed: svh=715 lvh=814.984375 dvh=814.984375 visual=815 top=59 bottom=58
+2026-12-06 21:50:15 iPhone 15 Plus Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 21:50:25 iPhone 15 Plus: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 21:50:30 iPhone 15 Plus Top locked: svh=721 lvh=932 dvh=721 visual=721 top=119 bottom=92
+2026-12-06 21:50:35 iPhone 15 Plus Top expanded: svh=721 lvh=932 dvh=721 visual=721 top=119 bottom=92
+2026-12-06 21:50:50 iPhone 15 Plus Top collapsed: svh=721 lvh=932 dvh=829 visual=829 top=103 bottom=0
+2026-12-06 21:50:55 iPhone 15 Plus Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 21:50:55 COMPLETE iPhone 15 Plus D4AFE793-B2FC-4FA4-981B-4BA67FEFDCA3
+2026-12-06 13:51:02 COPIED AND DELETED iPhone-15-Plus D4AFE793-B2FC-4FA4-981B-4BA67FEFDCA3
+2026-12-06 21:51:03 iPhone 14 Pro start 2E4D2601-3C2E-4C23-8568-5C4D2456DC2C
+2026-12-06 21:51:06 Waiting for fully booted state
+2026-12-06 21:53:58 iPhone 14 Pro: native 393×852 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 59}
+2026-12-06 21:55:20 iPhone 14 Pro: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 21:55:32 iPhone 14 Pro Compact locked: svh=695 lvh=735 dvh=695 visual=695 top=59 bottom=98
+2026-12-06 21:55:37 iPhone 14 Pro Compact expanded: svh=695 lvh=735 dvh=695 visual=695 top=59 bottom=98
+2026-12-06 21:55:43 iPhone 14 Pro Compact collapsed: svh=695 lvh=735 dvh=735 visual=735 top=59.33333333333334 bottom=57.66666666666663
+2026-12-06 21:55:51 iPhone 14 Pro Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 21:56:02 iPhone 14 Pro: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 21:56:06 iPhone 14 Pro Bottom locked: svh=635 lvh=735 dvh=635 visual=635 top=59 bottom=158
+2026-12-06 21:56:10 iPhone 14 Pro Bottom expanded: svh=635 lvh=735 dvh=635 visual=635 top=59 bottom=158
+2026-12-06 21:56:17 iPhone 14 Pro Bottom collapsed: svh=635 lvh=735 dvh=734.984375 visual=735 top=58.66666666666666 bottom=58.33333333333337
+2026-12-06 21:56:22 iPhone 14 Pro Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 21:56:31 iPhone 14 Pro: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 21:56:35 iPhone 14 Pro Top locked: svh=641 lvh=852 dvh=641 visual=641 top=119 bottom=92
+2026-12-06 21:56:39 iPhone 14 Pro Top expanded: svh=641 lvh=852 dvh=641 visual=641 top=119 bottom=92
+2026-12-06 21:56:52 iPhone 14 Pro Top collapsed: svh=641 lvh=852 dvh=749 visual=749 top=103 bottom=0
+2026-12-06 21:56:59 iPhone 14 Pro Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 21:56:59 COMPLETE iPhone 14 Pro 2E4D2601-3C2E-4C23-8568-5C4D2456DC2C
+2026-12-06 13:57:06 COPIED AND DELETED iPhone-14-Pro 2E4D2601-3C2E-4C23-8568-5C4D2456DC2C
+2026-12-06 21:57:07 iPhone 14 Pro Max start 4C2CA6C8-052F-47AF-B71F-28EF8ABD1196
+2026-12-06 21:57:10 Waiting for fully booted state
+2026-12-06 22:00:06 iPhone 14 Pro Max: native 430×932 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 59}
+2026-12-06 22:01:39 iPhone 14 Pro Max: Settings verified Compact {'Bottom': 0, 'Compact': 2016, 'Top': 0}
+2026-12-06 22:01:44 iPhone 14 Pro Max Compact locked: svh=775 lvh=814.984375 dvh=775 visual=775 top=59 bottom=98
+2026-12-06 22:01:48 iPhone 14 Pro Max Compact expanded: svh=775 lvh=814.984375 dvh=775 visual=775 top=59 bottom=98
+2026-12-06 22:01:54 iPhone 14 Pro Max Compact collapsed: svh=775 lvh=814.984375 dvh=814.984375 visual=815 top=59.33333333333333 bottom=57.66666666666663
+2026-12-06 22:02:01 iPhone 14 Pro Max Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 22:02:11 iPhone 14 Pro Max: Settings verified Bottom {'Bottom': 2437, 'Compact': 0, 'Top': 0}
+2026-12-06 22:02:16 iPhone 14 Pro Max Bottom locked: svh=715 lvh=814.984375 dvh=715 visual=715 top=59 bottom=158
+2026-12-06 22:02:20 iPhone 14 Pro Max Bottom expanded: svh=715 lvh=814.984375 dvh=715 visual=715 top=59 bottom=158
+2026-12-06 22:02:26 iPhone 14 Pro Max Bottom collapsed: svh=715 lvh=814.984375 dvh=814.984375 visual=815 top=58.66666666666667 bottom=58.33333333333337
+2026-12-06 22:02:33 iPhone 14 Pro Max Bottom: Demo inference=unknown, enable=False, gap=166
+2026-12-06 22:02:41 iPhone 14 Pro Max: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2350}
+2026-12-06 22:02:45 iPhone 14 Pro Max Top locked: svh=721 lvh=932 dvh=721 visual=721 top=119 bottom=92
+2026-12-06 22:02:49 iPhone 14 Pro Max Top expanded: svh=721 lvh=932 dvh=721 visual=721 top=119 bottom=92
+2026-12-06 22:03:03 iPhone 14 Pro Max Top collapsed: svh=721 lvh=932 dvh=829 visual=829 top=103 bottom=0
+2026-12-06 22:03:09 iPhone 14 Pro Max Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 22:03:09 COMPLETE iPhone 14 Pro Max 4C2CA6C8-052F-47AF-B71F-28EF8ABD1196
+2026-12-06 14:03:16 COPIED AND DELETED iPhone-14-Pro-Max 4C2CA6C8-052F-47AF-B71F-28EF8ABD1196
+2026-12-06 22:03:17 iPhone 14 start 8E5B17A8-E285-412A-BF9B-00341EB52EA8
+2026-12-06 22:03:19 Waiting for fully booted state
+2026-12-06 22:06:03 iPhone 14: native 390×844 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 47}
+2026-12-06 22:07:39 iPhone 14: Settings verified Compact {'Bottom': 0, 'Compact': 2067, 'Top': 0}
+2026-12-06 22:07:46 iPhone 14 Compact locked: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-06 22:07:50 iPhone 14 Compact expanded: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-06 22:07:56 iPhone 14 Compact collapsed: svh=699 lvh=739 dvh=739 visual=739 top=47 bottom=58
+2026-12-06 22:08:04 iPhone 14 Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 22:08:13 iPhone 14: Settings verified Bottom {'Bottom': 2488, 'Compact': 0, 'Top': 0}
+2026-12-06 22:08:18 iPhone 14 Bottom locked: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-06 22:08:21 iPhone 14 Bottom expanded: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-06 22:08:27 iPhone 14 Bottom collapsed: svh=645 lvh=739 dvh=739 visual=739 top=47 bottom=58
+2026-12-06 22:08:34 iPhone 14 Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-06 22:08:43 iPhone 14: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2401}
+2026-12-06 22:08:47 iPhone 14 Top locked: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-06 22:08:51 iPhone 14 Top expanded: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-06 22:09:05 iPhone 14 Top collapsed: svh=645 lvh=843.984375 dvh=753 visual=753 top=91 bottom=0
+2026-12-06 22:09:11 iPhone 14 Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 22:09:11 COMPLETE iPhone 14 8E5B17A8-E285-412A-BF9B-00341EB52EA8
+2026-12-06 14:09:18 COPIED AND DELETED iPhone-14 8E5B17A8-E285-412A-BF9B-00341EB52EA8
+2026-12-06 22:09:20 iPhone 14 Plus start 4453B791-89F3-465E-BA1D-39C5C4CC311A
+2026-12-06 22:09:22 Waiting for fully booted state
+2026-12-06 22:12:01 iPhone 14 Plus: native 428×926 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 47}
+2026-12-06 22:13:31 iPhone 14 Plus: Settings verified Compact {'Bottom': 0, 'Compact': 2067, 'Top': 0}
+2026-12-06 22:13:39 iPhone 14 Plus Compact locked: svh=781 lvh=821 dvh=781 visual=781 top=47 bottom=98
+2026-12-06 22:13:44 iPhone 14 Plus Compact expanded: svh=781 lvh=821 dvh=781 visual=781 top=47 bottom=98
+2026-12-06 22:13:51 iPhone 14 Plus Compact collapsed: svh=781 lvh=821 dvh=821 visual=821 top=47 bottom=58
+2026-12-06 22:13:59 iPhone 14 Plus Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 22:14:10 iPhone 14 Plus: Settings verified Bottom {'Bottom': 2488, 'Compact': 0, 'Top': 0}
+2026-12-06 22:14:14 iPhone 14 Plus Bottom locked: svh=727 lvh=821 dvh=727 visual=727 top=47 bottom=152
+2026-12-06 22:14:18 iPhone 14 Plus Bottom expanded: svh=727 lvh=821 dvh=727 visual=727 top=47 bottom=152
+2026-12-06 22:14:24 iPhone 14 Plus Bottom collapsed: svh=727 lvh=821 dvh=821 visual=821 top=47 bottom=58
+2026-12-06 22:14:32 iPhone 14 Plus Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-06 22:14:42 iPhone 14 Plus: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2401}
+2026-12-06 22:14:46 iPhone 14 Plus Top locked: svh=727 lvh=926 dvh=727 visual=727 top=107 bottom=92
+2026-12-06 22:14:50 iPhone 14 Plus Top expanded: svh=727 lvh=926 dvh=727 visual=727 top=107 bottom=92
+2026-12-06 22:15:05 iPhone 14 Plus Top collapsed: svh=727 lvh=926 dvh=835 visual=835 top=91 bottom=0
+2026-12-06 22:15:11 iPhone 14 Plus Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 22:15:11 COMPLETE iPhone 14 Plus 4453B791-89F3-465E-BA1D-39C5C4CC311A
+2026-12-06 14:15:18 COPIED AND DELETED iPhone-14-Plus 4453B791-89F3-465E-BA1D-39C5C4CC311A
+2026-12-06 22:15:20 iPhone 13 Pro start 8C241374-DE2C-459A-9CE2-51041B492399
+2026-12-06 22:15:22 Waiting for fully booted state
+2026-12-06 22:18:46 iPhone 13 Pro: native 390×844 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 47}
+2026-12-06 22:20:44 iPhone 13 Pro: Settings verified Compact {'Bottom': 0, 'Compact': 2067, 'Top': 0}
+2026-12-06 22:20:53 iPhone 13 Pro Compact locked: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-06 22:20:57 iPhone 13 Pro Compact expanded: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-06 22:21:05 iPhone 13 Pro Compact collapsed: svh=699 lvh=739 dvh=739 visual=739 top=47.33333333333333 bottom=57.66666666666663
+2026-12-06 22:21:14 iPhone 13 Pro Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 22:21:26 iPhone 13 Pro: Settings verified Bottom {'Bottom': 2488, 'Compact': 0, 'Top': 0}
+2026-12-06 22:21:31 iPhone 13 Pro Bottom locked: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-06 22:21:35 iPhone 13 Pro Bottom expanded: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-06 22:21:41 iPhone 13 Pro Bottom collapsed: svh=645 lvh=739 dvh=739 visual=739 top=47.333333333333336 bottom=57.66666666666663
+2026-12-06 22:21:50 iPhone 13 Pro Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-06 22:22:04 iPhone 13 Pro: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2401}
+2026-12-06 22:22:12 iPhone 13 Pro Top locked: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-06 22:22:17 iPhone 13 Pro Top expanded: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-06 22:22:33 iPhone 13 Pro Top collapsed: svh=645 lvh=843.984375 dvh=753 visual=753 top=91 bottom=0
+2026-12-06 22:22:41 iPhone 13 Pro Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 22:22:41 COMPLETE iPhone 13 Pro 8C241374-DE2C-459A-9CE2-51041B492399
+2026-12-06 14:22:48 COPIED AND DELETED iPhone-13-Pro 8C241374-DE2C-459A-9CE2-51041B492399
+2026-12-06 22:22:50 iPhone 13 Pro Max start DA1B0F99-7E4C-48FA-9C95-37225CA39B54
+2026-12-06 22:22:52 Waiting for fully booted state
+2026-12-06 22:25:53 iPhone 13 Pro Max: native 428×926 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 47}
+2026-12-06 22:27:49 iPhone 13 Pro Max: Settings verified Compact {'Bottom': 0, 'Compact': 2067, 'Top': 0}
+2026-12-06 22:27:56 iPhone 13 Pro Max Compact locked: svh=781 lvh=821 dvh=781 visual=781 top=47 bottom=98
+2026-12-06 22:28:01 iPhone 13 Pro Max Compact expanded: svh=781 lvh=821 dvh=781 visual=781 top=47 bottom=98
+2026-12-06 22:28:08 iPhone 13 Pro Max Compact collapsed: svh=781 lvh=821 dvh=820.984375 visual=821 top=46.66666666666666 bottom=58.33333333333337
+2026-12-06 22:28:16 iPhone 13 Pro Max Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 22:28:26 iPhone 13 Pro Max: Settings verified Bottom {'Bottom': 2488, 'Compact': 0, 'Top': 0}
+2026-12-06 22:28:30 iPhone 13 Pro Max Bottom locked: svh=727 lvh=821 dvh=727 visual=727 top=47 bottom=152
+2026-12-06 22:28:34 iPhone 13 Pro Max Bottom expanded: svh=727 lvh=821 dvh=727 visual=727 top=47 bottom=152
+2026-12-06 22:28:40 iPhone 13 Pro Max Bottom collapsed: svh=727 lvh=821 dvh=821 visual=821 top=47.33333333333334 bottom=57.66666666666663
+2026-12-06 22:28:47 iPhone 13 Pro Max Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-06 22:28:56 iPhone 13 Pro Max: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2401}
+2026-12-06 22:29:02 iPhone 13 Pro Max Top locked: svh=727 lvh=926 dvh=727 visual=727 top=107 bottom=92
+2026-12-06 22:29:06 iPhone 13 Pro Max Top expanded: svh=727 lvh=926 dvh=727 visual=727 top=107 bottom=92
+2026-12-06 22:29:19 iPhone 13 Pro Max Top collapsed: svh=727 lvh=926 dvh=835 visual=835 top=91 bottom=0
+2026-12-06 22:29:26 iPhone 13 Pro Max Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 22:29:26 COMPLETE iPhone 13 Pro Max DA1B0F99-7E4C-48FA-9C95-37225CA39B54
+2026-12-06 14:29:32 COPIED AND DELETED iPhone-13-Pro-Max DA1B0F99-7E4C-48FA-9C95-37225CA39B54
+2026-12-06 22:29:34 iPhone 13 start EC857D1E-150C-4170-86FE-F0897039B969
+2026-12-06 22:29:36 Waiting for fully booted state
+2026-12-06 22:32:39 iPhone 13: native 390×844 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 47}
+2026-12-06 22:34:23 iPhone 13: Settings verified Compact {'Bottom': 0, 'Compact': 2067, 'Top': 0}
+2026-12-06 22:34:34 iPhone 13 Compact locked: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-06 22:34:38 iPhone 13 Compact expanded: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-06 22:34:46 iPhone 13 Compact collapsed: svh=699 lvh=739 dvh=739 visual=739 top=47 bottom=58
+2026-12-06 22:34:55 iPhone 13 Compact: Demo inference=compact, enable=True, gap=8
+2026-12-06 22:35:11 iPhone 13: Settings verified Bottom {'Bottom': 2488, 'Compact': 0, 'Top': 0}
+2026-12-06 22:35:20 iPhone 13 Bottom locked: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-06 22:35:26 iPhone 13 Bottom expanded: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-06 22:35:34 iPhone 13 Bottom collapsed: svh=645 lvh=739 dvh=739 visual=739 top=47 bottom=58
+2026-12-06 22:35:43 iPhone 13 Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-06 22:35:59 iPhone 13: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2401}
+2026-12-06 22:36:07 iPhone 13 Top locked: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-06 22:36:13 iPhone 13 Top expanded: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-06 22:36:28 iPhone 13 Top collapsed: svh=645 lvh=843.984375 dvh=753 visual=753 top=91 bottom=0
+2026-12-06 22:36:36 iPhone 13 Top: Demo inference=unknown, enable=False, gap=100
+2026-12-06 22:36:36 COMPLETE iPhone 13 EC857D1E-150C-4170-86FE-F0897039B969
+2026-12-06 14:36:42 COPIED AND DELETED iPhone-13 EC857D1E-150C-4170-86FE-F0897039B969
+2026-12-06 22:36:44 iPhone 13 mini start 3ABD1E9E-45D2-47BE-98B3-2A871ECD2074
+2026-12-06 22:36:46 Waiting for fully booted state
+2026-12-06 22:39:25 iPhone 13 mini: native 375×812 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 50}
+2026-12-06 22:41:01 iPhone 13 mini: Settings verified Compact {'Bottom': 0, 'Compact': 1544, 'Top': 0}
+Traceback (most recent call last):
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 301, in <module>
+    if __name__=='__main__':main()
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 288, in main
+    d.collect_mode(mode,prefix)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 233, in collect_mode
+    locked=self.capture_viewport(run_id,mode,'locked',self.expanded(run_id))
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 191, in capture_viewport
+    raise RuntimeError(f'No consistent screenshot marker offsets for {file}: {pixel}')
+RuntimeError: No consistent screenshot marker offsets for compact-locked.png: {'bands': [{'code': [0, 255, 0], 'documentY': 24, 'height': 16, 'index': 0, 'pixelY': 214, 'viewportTop': 47.33333333333333}, {'code': [7, 255, 0], 'documentY': 124, 'height': 16, 'index': 1, 'pixelY': 502, 'viewportTop': 43.33333333333334}, {'code': [14, 255, 0], 'documentY': 224, 'height': 17, 'index': 2, 'pixelY': 790, 'viewportTop': 39.333333333333314}, {'code': [21, 255, 0], 'documentY': 324, 'height': 17, 'index': 3, 'pixelY': 1078, 'viewportTop': 35.333333333333314}, {'code': [28, 255, 0], 'documentY': 424, 'height': 17, 'index': 4, 'pixelY': 1366, 'viewportTop': 31.333333333333314}, {'code': [35, 255, 0], 'documentY': 524, 'height': 17, 'index': 5, 'pixelY': 1654, 'viewportTop': 27.33333333333337}, {'code': [42, 255, 0], 'documentY': 624, 'height': 16, 'index': 6, 'pixelY': 1943, 'viewportTop': 23.66666666666663}], 'consensusCount': 1, 'height': 2340, 'viewportTop': None, 'width': 1080}
+2026-12-06 14:41:08 Retry same active model: iPhone-13-mini
+2026-12-06 22:41:09 reusing active research device 3ABD1E9E-45D2-47BE-98B3-2A871ECD2074
+2026-12-06 22:41:09 iPhone 13 mini start 3ABD1E9E-45D2-47BE-98B3-2A871ECD2074
+2026-12-06 22:41:10 Waiting for fully booted state
+2026-12-06 22:41:11 iPhone 13 mini: reusing verified native measurements
+2026-12-06 22:41:25 iPhone 13 mini: Settings verified Compact {'Bottom': 0, 'Compact': 1544, 'Top': 0}
+Traceback (most recent call last):
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 301, in <module>
+    if __name__=='__main__':main()
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 288, in main
+    d.collect_mode(mode,prefix)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 233, in collect_mode
+    locked=self.capture_viewport(run_id,mode,'locked',self.expanded(run_id))
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 191, in capture_viewport
+    raise RuntimeError(f'No consistent screenshot marker offsets for {file}: {pixel}')
+RuntimeError: No consistent screenshot marker offsets for compact-locked.png: {'bands': [{'code': [0, 255, 0], 'documentY': 24, 'height': 16, 'index': 0, 'pixelY': 214, 'viewportTop': 47.33333333333333}, {'code': [7, 255, 0], 'documentY': 124, 'height': 16, 'index': 1, 'pixelY': 502, 'viewportTop': 43.33333333333334}, {'code': [14, 255, 0], 'documentY': 224, 'height': 17, 'index': 2, 'pixelY': 790, 'viewportTop': 39.333333333333314}, {'code': [21, 255, 0], 'documentY': 324, 'height': 17, 'index': 3, 'pixelY': 1078, 'viewportTop': 35.333333333333314}, {'code': [28, 255, 0], 'documentY': 424, 'height': 17, 'index': 4, 'pixelY': 1366, 'viewportTop': 31.333333333333314}, {'code': [35, 255, 0], 'documentY': 524, 'height': 17, 'index': 5, 'pixelY': 1654, 'viewportTop': 27.33333333333337}, {'code': [42, 255, 0], 'documentY': 624, 'height': 16, 'index': 6, 'pixelY': 1943, 'viewportTop': 23.66666666666663}], 'consensusCount': 1, 'height': 2340, 'viewportTop': None, 'width': 1080}
+2026-12-06 14:41:31 Traceback (most recent call last):
+  File "/home/skywt/Codes/rounded-drawer/tools/safari-collection/controller.py", line 79, in main
+    if rc:raise RuntimeError(f'Collection failed twice for {model}; stopped without creating another device')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Collection failed twice for iPhone-13-mini; stopped without creating another device
+
+2026-12-06 23:28:15 Skip completed iPhone-17-Pro
+2026-12-06 23:28:15 Skip completed iPhone-17-Pro-Max
+2026-12-06 23:28:15 Skip completed iPhone-17
+2026-12-06 23:28:15 Skip completed iPhone-17e
+2026-12-06 23:28:15 Skip completed iPhone-Air
+2026-12-06 23:28:15 Skip completed iPhone-16-Pro
+2026-12-06 23:28:15 Skip completed iPhone-16-Pro-Max
+2026-12-06 23:28:15 Skip completed iPhone-16
+2026-12-06 23:28:15 Skip completed iPhone-16-Plus
+2026-12-06 23:28:15 Skip completed iPhone-16e
+2026-12-06 23:28:15 Skip completed iPhone-15-Pro
+2026-12-06 23:28:15 Skip completed iPhone-15-Pro-Max
+2026-12-06 23:28:15 Skip completed iPhone-15
+2026-12-06 23:28:15 Skip completed iPhone-15-Plus
+2026-12-06 23:28:15 Skip completed iPhone-14-Pro
+2026-12-06 23:28:15 Skip completed iPhone-14-Pro-Max
+2026-12-06 23:28:15 Skip completed iPhone-14
+2026-12-06 23:28:15 Skip completed iPhone-14-Plus
+2026-12-06 23:28:15 Skip completed iPhone-13-Pro
+2026-12-06 23:28:15 Skip completed iPhone-13-Pro-Max
+2026-12-06 23:28:15 Skip completed iPhone-13
+2026-12-07 07:28:16 reusing active research device 3ABD1E9E-45D2-47BE-98B3-2A871ECD2074
+2026-12-07 07:28:16 iPhone 13 mini start 3ABD1E9E-45D2-47BE-98B3-2A871ECD2074
+2026-12-07 07:28:16 Waiting for fully booted state
+2026-12-07 07:28:17 iPhone 13 mini: reusing verified native measurements
+2026-12-07 07:28:32 iPhone 13 mini: Settings verified Compact {'Bottom': 0, 'Compact': 1919, 'Top': 0}
+2026-12-07 07:28:37 iPhone 13 mini Compact locked: svh=664 lvh=704 dvh=664 visual=664 top=50.35515873015874 bottom=97.64484126984121
+2026-12-07 07:28:40 iPhone 13 mini Compact expanded: svh=664 lvh=704 dvh=664 visual=664 top=50.35912698412701 bottom=97.64087301587301
+2026-12-07 07:28:47 iPhone 13 mini Compact collapsed: svh=664 lvh=704 dvh=703.984375 visual=704 top=50.05555555555558 bottom=57.94444444444446
+2026-12-07 07:28:55 iPhone 13 mini Compact: Demo inference=compact, enable=True, gap=7.6448412698412085
+2026-12-07 07:29:05 iPhone 13 mini: Settings verified Bottom {'Bottom': 2314, 'Compact': 0, 'Top': 0}
+2026-12-07 07:29:09 iPhone 13 mini Bottom locked: svh=610 lvh=704 dvh=610 visual=610 top=50.305555555555564 bottom=151.69444444444446
+2026-12-07 07:29:13 iPhone 13 mini Bottom expanded: svh=610 lvh=704 dvh=610 visual=610 top=50.34259259259262 bottom=151.6574074074074
+2026-12-07 07:29:20 iPhone 13 mini Bottom collapsed: svh=610 lvh=704 dvh=704 visual=704 top=50.73015873015874 bottom=57.26984126984121
+2026-12-07 07:29:26 iPhone 13 mini Bottom: Demo inference=unknown, enable=False, gap=159.69444444444446
+2026-12-07 07:29:36 iPhone 13 mini: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2083}
+2026-12-07 07:29:40 iPhone 13 mini Top locked: svh=610 lvh=812 dvh=610 visual=610 top=110.31712962962963 bottom=91.68287037037032
+2026-12-07 07:29:44 iPhone 13 mini Top expanded: svh=610 lvh=812 dvh=610 visual=610 top=110.35416666666669 bottom=91.64583333333326
+2026-12-07 07:29:57 iPhone 13 mini Top collapsed: svh=610 lvh=812 dvh=718 visual=718 top=94.40079365079366 bottom=-0.4007936507936165
+2026-12-07 07:30:04 iPhone 13 mini Top: Demo inference=unknown, enable=False, gap=99.68287037037032
+2026-12-07 07:30:04 COMPLETE iPhone 13 mini 3ABD1E9E-45D2-47BE-98B3-2A871ECD2074
+2026-12-06 23:30:10 COPIED AND DELETED iPhone-13-mini 3ABD1E9E-45D2-47BE-98B3-2A871ECD2074
+2026-12-07 07:30:12 iPhone 12 Pro start C4228F79-B60C-4FD1-8338-EB5039832F64
+2026-12-07 07:30:14 Waiting for fully booted state
+2026-12-07 07:32:51 iPhone 12 Pro: native 390×844 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 47}
+2026-12-07 07:34:24 iPhone 12 Pro: Settings verified Compact {'Bottom': 0, 'Compact': 2067, 'Top': 0}
+2026-12-07 07:34:31 iPhone 12 Pro Compact locked: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-07 07:34:36 iPhone 12 Pro Compact expanded: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-07 07:34:44 iPhone 12 Pro Compact collapsed: svh=699 lvh=739 dvh=738.984375 visual=739 top=46.66666666666668 bottom=58.33333333333337
+2026-12-07 07:34:52 iPhone 12 Pro Compact: Demo inference=compact, enable=True, gap=8
+2026-12-07 07:35:03 iPhone 12 Pro: Settings verified Bottom {'Bottom': 2488, 'Compact': 0, 'Top': 0}
+2026-12-07 07:35:08 iPhone 12 Pro Bottom locked: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-07 07:35:12 iPhone 12 Pro Bottom expanded: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-07 07:35:20 iPhone 12 Pro Bottom collapsed: svh=645 lvh=739 dvh=739 visual=739 top=47.33333333333333 bottom=57.66666666666663
+2026-12-07 07:35:29 iPhone 12 Pro Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-07 07:35:39 iPhone 12 Pro: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2401}
+2026-12-07 07:35:44 iPhone 12 Pro Top locked: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-07 07:35:49 iPhone 12 Pro Top expanded: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-07 07:36:02 iPhone 12 Pro Top collapsed: svh=645 lvh=843.984375 dvh=753 visual=753 top=91 bottom=0
+2026-12-07 07:36:10 iPhone 12 Pro Top: Demo inference=unknown, enable=False, gap=100
+2026-12-07 07:36:10 COMPLETE iPhone 12 Pro C4228F79-B60C-4FD1-8338-EB5039832F64
+2026-12-06 23:36:17 COPIED AND DELETED iPhone-12-Pro C4228F79-B60C-4FD1-8338-EB5039832F64
+2026-12-07 07:36:18 iPhone 12 Pro Max start 1B79A389-E3D8-456D-A93B-14657ED59040
+2026-12-07 07:36:20 Waiting for fully booted state
+2026-12-07 07:39:07 iPhone 12 Pro Max: native 428×926 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 47}
+2026-12-07 07:40:43 iPhone 12 Pro Max: Settings verified Compact {'Bottom': 0, 'Compact': 2067, 'Top': 0}
+2026-12-07 07:40:53 iPhone 12 Pro Max Compact locked: svh=781 lvh=821 dvh=781 visual=781 top=47 bottom=98
+2026-12-07 07:40:58 iPhone 12 Pro Max Compact expanded: svh=781 lvh=821 dvh=781 visual=781 top=47 bottom=98
+2026-12-07 07:41:05 iPhone 12 Pro Max Compact collapsed: svh=781 lvh=821 dvh=820.984375 visual=821 top=46.666666666666664 bottom=58.33333333333337
+2026-12-07 07:41:12 iPhone 12 Pro Max Compact: Demo inference=compact, enable=True, gap=8
+2026-12-07 07:41:24 iPhone 12 Pro Max: Settings verified Bottom {'Bottom': 2488, 'Compact': 0, 'Top': 0}
+2026-12-07 07:41:29 iPhone 12 Pro Max Bottom locked: svh=727 lvh=821 dvh=727 visual=727 top=47 bottom=152
+2026-12-07 07:41:34 iPhone 12 Pro Max Bottom expanded: svh=727 lvh=821 dvh=727 visual=727 top=47 bottom=152
+2026-12-07 07:41:41 iPhone 12 Pro Max Bottom collapsed: svh=727 lvh=821 dvh=821 visual=821 top=47.333333333333336 bottom=57.66666666666663
+2026-12-07 07:41:48 iPhone 12 Pro Max Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-07 07:41:59 iPhone 12 Pro Max: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2401}
+2026-12-07 07:42:05 iPhone 12 Pro Max Top locked: svh=727 lvh=926 dvh=727 visual=727 top=107 bottom=92
+2026-12-07 07:42:10 iPhone 12 Pro Max Top expanded: svh=727 lvh=926 dvh=727 visual=727 top=107 bottom=92
+2026-12-07 07:42:26 iPhone 12 Pro Max Top collapsed: svh=727 lvh=926 dvh=835 visual=835 top=91 bottom=0
+2026-12-07 07:42:34 iPhone 12 Pro Max Top: Demo inference=unknown, enable=False, gap=100
+2026-12-07 07:42:34 COMPLETE iPhone 12 Pro Max 1B79A389-E3D8-456D-A93B-14657ED59040
+2026-12-06 23:42:42 COPIED AND DELETED iPhone-12-Pro-Max 1B79A389-E3D8-456D-A93B-14657ED59040
+2026-12-07 07:42:43 iPhone 12 start 40A1C8C6-8935-4185-B7D8-73346BF91224
+2026-12-07 07:42:45 Waiting for fully booted state
+2026-12-07 07:45:17 iPhone 12: native 390×844 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 47}
+2026-12-07 07:46:42 iPhone 12: Settings verified Compact {'Bottom': 0, 'Compact': 2067, 'Top': 0}
+2026-12-07 07:46:49 iPhone 12 Compact locked: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-07 07:46:53 iPhone 12 Compact expanded: svh=699 lvh=739 dvh=699 visual=699 top=47 bottom=98
+2026-12-07 07:47:01 iPhone 12 Compact collapsed: svh=699 lvh=739 dvh=738.984375 visual=739 top=46.666666666666664 bottom=58.33333333333337
+2026-12-07 07:47:10 iPhone 12 Compact: Demo inference=compact, enable=True, gap=8
+2026-12-07 07:47:22 iPhone 12: Settings verified Bottom {'Bottom': 2488, 'Compact': 0, 'Top': 0}
+2026-12-07 07:47:28 iPhone 12 Bottom locked: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-07 07:47:33 iPhone 12 Bottom expanded: svh=645 lvh=739 dvh=645 visual=645 top=47 bottom=152
+2026-12-07 07:47:40 iPhone 12 Bottom collapsed: svh=645 lvh=739 dvh=739 visual=739 top=47.333333333333336 bottom=57.66666666666663
+2026-12-07 07:47:48 iPhone 12 Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-07 07:48:00 iPhone 12: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2401}
+2026-12-07 07:48:05 iPhone 12 Top locked: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-07 07:48:10 iPhone 12 Top expanded: svh=645 lvh=843.984375 dvh=645 visual=645 top=107 bottom=92
+2026-12-07 07:48:25 iPhone 12 Top collapsed: svh=645 lvh=843.984375 dvh=753 visual=753 top=91 bottom=0
+2026-12-07 07:48:32 iPhone 12 Top: Demo inference=unknown, enable=False, gap=100
+2026-12-07 07:48:32 COMPLETE iPhone 12 40A1C8C6-8935-4185-B7D8-73346BF91224
+2026-12-06 23:48:38 COPIED AND DELETED iPhone-12 40A1C8C6-8935-4185-B7D8-73346BF91224
+2026-12-07 07:48:39 iPhone 12 mini start D0EF88D0-B081-47D3-BD46-B0854B480C17
+2026-12-07 07:48:42 Waiting for fully booted state
+2026-12-07 07:51:24 iPhone 12 mini: native 375×812 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 50}
+2026-12-07 07:52:56 iPhone 12 mini: Settings verified Compact {'Bottom': 0, 'Compact': 1911, 'Top': 0}
+2026-12-07 07:53:04 iPhone 12 mini Compact locked: svh=664 lvh=704 dvh=664 visual=664 top=50.35515873015874 bottom=97.64484126984121
+2026-12-07 07:53:09 iPhone 12 mini Compact expanded: svh=664 lvh=704 dvh=664 visual=664 top=50.35912698412701 bottom=97.64087301587301
+2026-12-07 07:53:15 iPhone 12 mini Compact collapsed: svh=664 lvh=704 dvh=704 visual=704 top=50.7361111111111 bottom=57.263888888888914
+2026-12-07 07:53:23 iPhone 12 mini Compact: Demo inference=compact, enable=True, gap=7.6448412698412085
+2026-12-07 07:53:34 iPhone 12 mini: Settings verified Bottom {'Bottom': 2310, 'Compact': 0, 'Top': 0}
+2026-12-07 07:53:39 iPhone 12 mini Bottom locked: svh=610 lvh=704 dvh=610 visual=610 top=50.305555555555564 bottom=151.69444444444446
+2026-12-07 07:53:43 iPhone 12 mini Bottom expanded: svh=610 lvh=704 dvh=610 visual=610 top=50.34259259259262 bottom=151.6574074074074
+2026-12-07 07:53:50 iPhone 12 mini Bottom collapsed: svh=610 lvh=704 dvh=703.984375 visual=704 top=50.025793650793666 bottom=57.97420634920638
+2026-12-07 07:53:56 iPhone 12 mini Bottom: Demo inference=unknown, enable=False, gap=159.69444444444446
+2026-12-07 07:54:06 iPhone 12 mini: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2123}
+2026-12-07 07:54:11 iPhone 12 mini Top locked: svh=610 lvh=812 dvh=610 visual=610 top=110.31712962962963 bottom=91.68287037037032
+2026-12-07 07:54:15 iPhone 12 mini Top expanded: svh=610 lvh=812 dvh=610 visual=610 top=110.35416666666669 bottom=91.64583333333326
+2026-12-07 07:54:28 iPhone 12 mini Top collapsed: svh=610 lvh=812 dvh=718 visual=718 top=94.40079365079366 bottom=-0.4007936507936165
+2026-12-07 07:54:35 iPhone 12 mini Top: Demo inference=unknown, enable=False, gap=99.68287037037032
+2026-12-07 07:54:35 COMPLETE iPhone 12 mini D0EF88D0-B081-47D3-BD46-B0854B480C17
+2026-12-06 23:54:41 COPIED AND DELETED iPhone-12-mini D0EF88D0-B081-47D3-BD46-B0854B480C17
+2026-12-07 07:54:43 iPhone 11 Pro start CB9EAD8D-8EA4-46AF-8229-85D73ED3C4D5
+2026-12-07 07:54:45 Waiting for fully booted state
+2026-12-07 07:57:23 iPhone 11 Pro: native 375×812 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 44}
+2026-12-07 07:58:54 iPhone 11 Pro: Settings verified Compact {'Bottom': 0, 'Compact': 2067, 'Top': 0}
+2026-12-07 07:59:06 iPhone 11 Pro Compact locked: svh=670 lvh=710 dvh=670 visual=670 top=44 bottom=98
+2026-12-07 07:59:10 iPhone 11 Pro Compact expanded: svh=670 lvh=710 dvh=670 visual=670 top=44 bottom=98
+2026-12-07 07:59:17 iPhone 11 Pro Compact collapsed: svh=670 lvh=710 dvh=710 visual=710 top=44 bottom=58
+2026-12-07 07:59:24 iPhone 11 Pro Compact: Demo inference=compact, enable=True, gap=8
+2026-12-07 07:59:36 iPhone 11 Pro: Settings verified Bottom {'Bottom': 2488, 'Compact': 0, 'Top': 0}
+2026-12-07 07:59:41 iPhone 11 Pro Bottom locked: svh=616 lvh=710 dvh=616 visual=616 top=44 bottom=152
+2026-12-07 07:59:44 iPhone 11 Pro Bottom expanded: svh=616 lvh=710 dvh=616 visual=616 top=44 bottom=152
+2026-12-07 07:59:50 iPhone 11 Pro Bottom collapsed: svh=616 lvh=710 dvh=710 visual=710 top=44 bottom=58
+2026-12-07 07:59:57 iPhone 11 Pro Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-07 08:00:07 iPhone 11 Pro: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2401}
+2026-12-07 08:00:12 iPhone 11 Pro Top locked: svh=616 lvh=812 dvh=616 visual=616 top=104 bottom=92
+2026-12-07 08:00:16 iPhone 11 Pro Top expanded: svh=616 lvh=812 dvh=616 visual=616 top=104 bottom=92
+2026-12-07 08:00:30 iPhone 11 Pro Top collapsed: svh=616 lvh=812 dvh=724 visual=724 top=88 bottom=0
+2026-12-07 08:00:36 iPhone 11 Pro Top: Demo inference=unknown, enable=False, gap=100
+2026-12-07 08:00:36 COMPLETE iPhone 11 Pro CB9EAD8D-8EA4-46AF-8229-85D73ED3C4D5
+2026-12-07 00:00:43 COPIED AND DELETED iPhone-11-Pro CB9EAD8D-8EA4-46AF-8229-85D73ED3C4D5
+2026-12-07 08:00:44 iPhone 11 Pro Max start CDAA6348-A7DF-4497-8E97-39C3376B695D
+2026-12-07 08:00:47 Waiting for fully booted state
+2026-12-07 08:03:31 iPhone 11 Pro Max: native 414×896 @3, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 44}
+2026-12-07 08:04:54 iPhone 11 Pro Max: Settings verified Compact {'Bottom': 0, 'Compact': 2067, 'Top': 0}
+2026-12-07 08:05:01 iPhone 11 Pro Max Compact locked: svh=754 lvh=794 dvh=754 visual=754 top=44 bottom=98
+2026-12-07 08:05:05 iPhone 11 Pro Max Compact expanded: svh=754 lvh=794 dvh=754 visual=754 top=44 bottom=98
+2026-12-07 08:05:12 iPhone 11 Pro Max Compact collapsed: svh=754 lvh=794 dvh=793.984375 visual=794 top=43.66666666666666 bottom=58.33333333333337
+2026-12-07 08:05:20 iPhone 11 Pro Max Compact: Demo inference=compact, enable=True, gap=8
+2026-12-07 08:05:31 iPhone 11 Pro Max: Settings verified Bottom {'Bottom': 2488, 'Compact': 0, 'Top': 0}
+2026-12-07 08:05:36 iPhone 11 Pro Max Bottom locked: svh=700 lvh=794 dvh=700 visual=700 top=44 bottom=152
+2026-12-07 08:05:39 iPhone 11 Pro Max Bottom expanded: svh=700 lvh=794 dvh=700 visual=700 top=44 bottom=152
+2026-12-07 08:05:45 iPhone 11 Pro Max Bottom collapsed: svh=700 lvh=794 dvh=793.984375 visual=794 top=43.66666666666667 bottom=58.33333333333337
+2026-12-07 08:05:52 iPhone 11 Pro Max Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-07 08:06:02 iPhone 11 Pro Max: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 2401}
+2026-12-07 08:06:07 iPhone 11 Pro Max Top locked: svh=700 lvh=896 dvh=700 visual=700 top=104 bottom=92
+2026-12-07 08:06:11 iPhone 11 Pro Max Top expanded: svh=700 lvh=896 dvh=700 visual=700 top=104 bottom=92
+2026-12-07 08:06:24 iPhone 11 Pro Max Top collapsed: svh=700 lvh=896 dvh=808 visual=808 top=88 bottom=0
+2026-12-07 08:06:31 iPhone 11 Pro Max Top: Demo inference=unknown, enable=False, gap=100
+2026-12-07 08:06:31 COMPLETE iPhone 11 Pro Max CDAA6348-A7DF-4497-8E97-39C3376B695D
+2026-12-07 00:06:38 COPIED AND DELETED iPhone-11-Pro-Max CDAA6348-A7DF-4497-8E97-39C3376B695D
+2026-12-07 08:06:39 iPhone 11 start 508942AB-9647-4CB9-AD1F-DA9CCFB372B6
+2026-12-07 08:06:42 Waiting for fully booted state
+2026-12-07 08:09:22 iPhone 11: native 414×896 @2, safeArea={'bottom': 34, 'left': 0, 'right': 0, 'top': 48}
+2026-12-07 08:10:46 iPhone 11: Settings verified Compact {'Bottom': 0, 'Compact': 914, 'Top': 0}
+2026-12-07 08:10:56 iPhone 11 Compact locked: svh=750 lvh=790 dvh=750 visual=750 top=48 bottom=98
+2026-12-07 08:11:01 iPhone 11 Compact expanded: svh=750 lvh=790 dvh=750 visual=750 top=48 bottom=98
+2026-12-07 08:11:08 iPhone 11 Compact collapsed: svh=750 lvh=790 dvh=790 visual=790 top=47 bottom=59
+2026-12-07 08:11:16 iPhone 11 Compact: Demo inference=compact, enable=True, gap=8
+2026-12-07 08:11:27 iPhone 11: Settings verified Bottom {'Bottom': 1101, 'Compact': 0, 'Top': 0}
+2026-12-07 08:11:32 iPhone 11 Bottom locked: svh=696 lvh=790 dvh=696 visual=696 top=48 bottom=152
+2026-12-07 08:11:36 iPhone 11 Bottom expanded: svh=696 lvh=790 dvh=696 visual=696 top=48 bottom=152
+2026-12-07 08:11:43 iPhone 11 Bottom collapsed: svh=696 lvh=790 dvh=790 visual=790 top=48.5 bottom=57.5
+2026-12-07 08:11:50 iPhone 11 Bottom: Demo inference=unknown, enable=False, gap=160
+2026-12-07 08:11:59 iPhone 11: Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 1063}
+2026-12-07 08:12:04 iPhone 11 Top locked: svh=696 lvh=896 dvh=696 visual=696 top=108 bottom=92
+2026-12-07 08:12:08 iPhone 11 Top expanded: svh=696 lvh=896 dvh=696 visual=696 top=108 bottom=92
+2026-12-07 08:12:21 iPhone 11 Top collapsed: svh=696 lvh=896 dvh=804 visual=804 top=92 bottom=0
+2026-12-07 08:12:28 iPhone 11 Top: Demo inference=unknown, enable=False, gap=100
+2026-12-07 08:12:28 COMPLETE iPhone 11 508942AB-9647-4CB9-AD1F-DA9CCFB372B6
+2026-12-07 00:12:34 COPIED AND DELETED iPhone-11 508942AB-9647-4CB9-AD1F-DA9CCFB372B6
+2026-12-07 08:12:36 iPhone SE (2nd generation) start E506D8CE-FB9F-479B-9551-DDD4A0885C4B
+2026-12-07 08:12:38 Waiting for fully booted state
+2026-12-07 08:15:26 iPhone SE (2nd generation): native 375×667 @2, safeArea={'bottom': 0, 'left': 0, 'right': 0, 'top': 20}
+Traceback (most recent call last):
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 301, in <module>
+    if __name__=='__main__':main()
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 288, in main
+    d.collect_mode(mode,prefix)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 228, in collect_mode
+    self.select(mode)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 132, in select
+    modes=self.open_settings()
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 130, in open_settings
+    raise RuntimeError('Safari Tabs settings not reached')
+RuntimeError: Safari Tabs settings not reached
+2026-12-07 00:17:29 Retry same active model: iPhone-SE--2nd-generation-
+2026-12-07 08:17:30 reusing active research device E506D8CE-FB9F-479B-9551-DDD4A0885C4B
+2026-12-07 08:17:30 iPhone SE (2nd generation) start E506D8CE-FB9F-479B-9551-DDD4A0885C4B
+2026-12-07 08:17:30 Waiting for fully booted state
+2026-12-07 08:17:31 iPhone SE (2nd generation): reusing verified native measurements
+Traceback (most recent call last):
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 301, in <module>
+    if __name__=='__main__':main()
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 288, in main
+    d.collect_mode(mode,prefix)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 228, in collect_mode
+    self.select(mode)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 132, in select
+    modes=self.open_settings()
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 130, in open_settings
+    raise RuntimeError('Safari Tabs settings not reached')
+RuntimeError: Safari Tabs settings not reached
+2026-12-07 00:18:40 Traceback (most recent call last):
+  File "/home/skywt/Codes/rounded-drawer/tools/safari-collection/controller.py", line 79, in main
+    if rc:raise RuntimeError(f'Collection failed twice for {model}; stopped without creating another device')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Collection failed twice for iPhone-SE--2nd-generation-; stopped without creating another device
+
+2026-12-07 00:58:32 Skip completed iPhone-17-Pro
+2026-12-07 00:58:32 Skip completed iPhone-17-Pro-Max
+2026-12-07 00:58:32 Skip completed iPhone-17
+2026-12-07 00:58:32 Skip completed iPhone-17e
+2026-12-07 00:58:32 Skip completed iPhone-Air
+2026-12-07 00:58:32 Skip completed iPhone-16-Pro
+2026-12-07 00:58:32 Skip completed iPhone-16-Pro-Max
+2026-12-07 00:58:32 Skip completed iPhone-16
+2026-12-07 00:58:32 Skip completed iPhone-16-Plus
+2026-12-07 00:58:32 Skip completed iPhone-16e
+2026-12-07 00:58:32 Skip completed iPhone-15-Pro
+2026-12-07 00:58:32 Skip completed iPhone-15-Pro-Max
+2026-12-07 00:58:32 Skip completed iPhone-15
+2026-12-07 00:58:32 Skip completed iPhone-15-Plus
+2026-12-07 00:58:32 Skip completed iPhone-14-Pro
+2026-12-07 00:58:32 Skip completed iPhone-14-Pro-Max
+2026-12-07 00:58:32 Skip completed iPhone-14
+2026-12-07 00:58:32 Skip completed iPhone-14-Plus
+2026-12-07 00:58:32 Skip completed iPhone-13-Pro
+2026-12-07 00:58:32 Skip completed iPhone-13-Pro-Max
+2026-12-07 00:58:32 Skip completed iPhone-13
+2026-12-07 00:58:32 Skip completed iPhone-13-mini
+2026-12-07 00:58:32 Skip completed iPhone-12-Pro
+2026-12-07 00:58:32 Skip completed iPhone-12-Pro-Max
+2026-12-07 00:58:32 Skip completed iPhone-12
+2026-12-07 00:58:32 Skip completed iPhone-12-mini
+2026-12-07 00:58:32 Skip completed iPhone-11-Pro
+2026-12-07 00:58:32 Skip completed iPhone-11-Pro-Max
+2026-12-07 00:58:32 Skip completed iPhone-11
+2026-12-07 08:58:32 reusing active research device E506D8CE-FB9F-479B-9551-DDD4A0885C4B
+2026-12-07 08:58:32 iPhone SE (2nd generation) start E506D8CE-FB9F-479B-9551-DDD4A0885C4B
+2026-12-07 08:58:33 Waiting for fully booted state
+2026-12-07 08:58:34 iPhone SE (2nd generation): reusing verified native measurements
+2026-12-07 08:58:49 iPhone SE (2nd generation): Settings verified Compact {'Bottom': 0, 'Compact': 1429, 'Top': 0}
+2026-12-07 08:58:54 iPhone SE (2nd generation) Compact locked: svh=549 lvh=589 dvh=549 visual=549 top=20 bottom=98
+2026-12-07 08:58:57 iPhone SE (2nd generation) Compact expanded: svh=549 lvh=589 dvh=549 visual=549 top=20 bottom=98
+2026-12-07 08:59:02 iPhone SE (2nd generation) Compact collapsed: svh=549 lvh=589 dvh=589 visual=589 top=20 bottom=58
+2026-12-07 08:59:07 iPhone SE (2nd generation) Compact: Demo inference=compact, enable=True, gap=8
+2026-12-07 08:59:14 iPhone SE (2nd generation): Settings verified Bottom {'Bottom': 1639, 'Compact': 0, 'Top': 0}
+2026-12-07 08:59:18 iPhone SE (2nd generation) Bottom locked: svh=494.984375 lvh=589 dvh=494.984375 visual=495 top=20 bottom=152
+2026-12-07 08:59:21 iPhone SE (2nd generation) Bottom expanded: svh=494.984375 lvh=589 dvh=494.984375 visual=495 top=20 bottom=152
+2026-12-07 08:59:26 iPhone SE (2nd generation) Bottom collapsed: svh=494.984375 lvh=589 dvh=589 visual=589 top=20.5 bottom=57.5
+2026-12-07 08:59:32 iPhone SE (2nd generation) Bottom: Demo inference=unknown, enable=False, gap=160.03125
+2026-12-07 08:59:39 iPhone SE (2nd generation): Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 1570}
+2026-12-07 08:59:43 iPhone SE (2nd generation) Top locked: svh=494.984375 lvh=667 dvh=494.984375 visual=495 top=80 bottom=92
+2026-12-07 08:59:46 iPhone SE (2nd generation) Top expanded: svh=494.984375 lvh=667 dvh=494.984375 visual=495 top=80 bottom=92
+2026-12-07 08:59:58 iPhone SE (2nd generation) Top collapsed: svh=494.984375 lvh=667 dvh=603 visual=603 top=64 bottom=0
+2026-12-07 09:00:03 iPhone SE (2nd generation) Top: Demo inference=unknown, enable=False, gap=100.03125
+2026-12-07 09:00:03 COMPLETE iPhone SE (2nd generation) E506D8CE-FB9F-479B-9551-DDD4A0885C4B
+2026-12-07 01:00:09 COPIED AND DELETED iPhone-SE--2nd-generation- E506D8CE-FB9F-479B-9551-DDD4A0885C4B
+2026-12-07 09:00:11 iPhone SE (3rd generation) start 2BCA09B6-07EC-4D85-82BD-83001FFC06C6
+2026-12-07 09:00:13 Waiting for fully booted state
+2026-12-07 09:03:15 iPhone SE (3rd generation): native 375×667 @2, safeArea={'bottom': 0, 'left': 0, 'right': 0, 'top': 20}
+2026-12-07 09:05:25 iPhone SE (3rd generation): Settings verified Compact {'Bottom': 0, 'Compact': 1429, 'Top': 0}
+2026-12-07 09:05:33 iPhone SE (3rd generation) Compact locked: svh=549 lvh=589 dvh=549 visual=549 top=20 bottom=98
+2026-12-07 09:05:37 iPhone SE (3rd generation) Compact expanded: svh=549 lvh=589 dvh=549 visual=549 top=20 bottom=98
+2026-12-07 09:05:43 iPhone SE (3rd generation) Compact collapsed: svh=549 lvh=589 dvh=589 visual=589 top=20.5 bottom=57.5
+2026-12-07 09:05:49 iPhone SE (3rd generation) Compact: Demo inference=compact, enable=True, gap=8
+2026-12-07 09:05:58 iPhone SE (3rd generation): Settings verified Bottom {'Bottom': 1639, 'Compact': 0, 'Top': 0}
+2026-12-07 09:06:03 iPhone SE (3rd generation) Bottom locked: svh=494.984375 lvh=589 dvh=494.984375 visual=495 top=20 bottom=152
+2026-12-07 09:06:08 iPhone SE (3rd generation) Bottom expanded: svh=494.984375 lvh=589 dvh=494.984375 visual=495 top=20 bottom=152
+2026-12-07 09:06:14 iPhone SE (3rd generation) Bottom collapsed: svh=494.984375 lvh=589 dvh=589 visual=589 top=20 bottom=58
+2026-12-07 09:06:21 iPhone SE (3rd generation) Bottom: Demo inference=unknown, enable=False, gap=160.03125
+2026-12-07 09:06:32 iPhone SE (3rd generation): Settings verified Top {'Bottom': 0, 'Compact': 0, 'Top': 1570}
+2026-12-07 09:06:38 iPhone SE (3rd generation) Top locked: svh=494.984375 lvh=667 dvh=494.984375 visual=495 top=80 bottom=92
+2026-12-07 09:06:43 iPhone SE (3rd generation) Top expanded: svh=494.984375 lvh=667 dvh=494.984375 visual=495 top=80 bottom=92
+2026-12-07 09:06:57 iPhone SE (3rd generation) Top collapsed: svh=494.984375 lvh=667 dvh=603 visual=603 top=64 bottom=0
+2026-12-07 09:07:04 iPhone SE (3rd generation) Top: Demo inference=unknown, enable=False, gap=100.03125
+2026-12-07 09:07:04 COMPLETE iPhone SE (3rd generation) 2BCA09B6-07EC-4D85-82BD-83001FFC06C6
+2026-12-07 01:07:12 COPIED AND DELETED iPhone-SE-3rd-generation 2BCA09B6-07EC-4D85-82BD-83001FFC06C6
+2026-12-07 01:07:12 All collection devices completed and deleted

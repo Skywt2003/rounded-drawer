@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 288, in main
+    d.collect_mode(mode,prefix)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 233, in collect_mode
+    locked=self.capture_viewport(run_id,mode,'locked',self.expanded(run_id))
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 191, in capture_viewport
+    raise RuntimeError(f'No consistent screenshot marker offsets for {file}: {pixel}')
+RuntimeError: No consistent screenshot marker offsets for compact-locked.png: {'bands': [{'code': [0, 255, 0], 'documentY': 24, 'height': 16, 'index': 0, 'pixelY': 214, 'viewportTop': 47.33333333333333}, {'code': [7, 255, 0], 'documentY': 124, 'height': 16, 'index': 1, 'pixelY': 502, 'viewportTop': 43.33333333333334}, {'code': [14, 255, 0], 'documentY': 224, 'height': 17, 'index': 2, 'pixelY': 790, 'viewportTop': 39.333333333333314}, {'code': [21, 255, 0], 'documentY': 324, 'height': 17, 'index': 3, 'pixelY': 1078, 'viewportTop': 35.333333333333314}, {'code': [28, 255, 0], 'documentY': 424, 'height': 17, 'index': 4, 'pixelY': 1366, 'viewportTop': 31.333333333333314}, {'code': [35, 255, 0], 'documentY': 524, 'height': 17, 'index': 5, 'pixelY': 1654, 'viewportTop': 27.33333333333337}, {'code': [42, 255, 0], 'documentY': 624, 'height': 16, 'index': 6, 'pixelY': 1943, 'viewportTop': 23.66666666666663}], 'consensusCount': 1, 'height': 2340, 'viewportTop': None, 'width': 1080}

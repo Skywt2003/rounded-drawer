@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 16",
+    "type": "iPhone-16",
+    "width": 393,
+    "height": 852,
+    "dpr": 3
+  },
+  "udid": "369CA8E1-4821-48F4-93C1-0A5DED3D8CF1",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 852,
+    "logicalWidth": 393,
+    "nativeHeight": 2556,
+    "nativeScale": 3,
+    "nativeWidth": 1179,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 59
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

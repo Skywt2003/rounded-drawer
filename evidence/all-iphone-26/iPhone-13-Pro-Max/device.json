@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 13 Pro Max",
+    "type": "iPhone-13-Pro-Max",
+    "width": 428,
+    "height": 926,
+    "dpr": 3
+  },
+  "udid": "DA1B0F99-7E4C-48FA-9C95-37225CA39B54",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 926,
+    "logicalWidth": 428,
+    "nativeHeight": 2778,
+    "nativeScale": 3,
+    "nativeWidth": 1284,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 47
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

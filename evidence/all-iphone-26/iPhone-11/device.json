@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 11",
+    "type": "iPhone-11",
+    "width": 414,
+    "height": 896,
+    "dpr": 2
+  },
+  "udid": "508942AB-9647-4CB9-AD1F-DA9CCFB372B6",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 896,
+    "logicalWidth": 414,
+    "nativeHeight": 1792,
+    "nativeScale": 2,
+    "nativeWidth": 828,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 48
+    },
+    "scale": 2,
+    "systemVersion": "26.5"
+  }
+}

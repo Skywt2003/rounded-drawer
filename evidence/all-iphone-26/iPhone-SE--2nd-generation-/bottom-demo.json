@@ -1,0 +1,129 @@
+{
+  "groundTruth": "Bottom",
+  "closed": {
+    "run": "iPhone-SE--2nd-generation--1796605112-bottom-demo",
+    "kind": "demo",
+    "timestamp": "2026-12-07T00:59:28.121Z",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+    "screen": {
+      "width": 375,
+      "height": 667
+    },
+    "dpr": 2,
+    "mode": "unknown",
+    "underToolbar": false,
+    "open": false,
+    "trigger": {
+      "x": 113.984375,
+      "y": 297,
+      "width": 147.03125,
+      "height": 44,
+      "top": 297,
+      "right": 261.015625,
+      "bottom": 341,
+      "left": 113.984375
+    },
+    "close": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "popup": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "visibility": "hidden",
+    "transform": "none",
+    "path": "",
+    "diagnostics": [
+      "Inferred model\niPhone 6 / iPhone 6s / iPhone 7 / iPhone 8 / iPhone SE (2nd generation) / iPhone SE (3rd generation)\n",
+      "Safari\nYes\n",
+      "Safari toolbar mode\nUnknown\n",
+      "Under-toolbar rendering\nNo\n"
+    ],
+    "visual": {
+      "width": 375,
+      "height": 495,
+      "pageTop": 0
+    },
+    "serverTimestamp": 1796605168.13086
+  },
+  "opened": {
+    "run": "iPhone-SE--2nd-generation--1796605112-bottom-demo",
+    "kind": "demo",
+    "timestamp": "2026-12-07T00:59:31.413Z",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+    "screen": {
+      "width": 375,
+      "height": 667
+    },
+    "dpr": 2,
+    "mode": "unknown",
+    "underToolbar": false,
+    "open": true,
+    "trigger": {
+      "x": 113.984375,
+      "y": 297,
+      "width": 147.03125,
+      "height": 44,
+      "top": 297,
+      "right": 261.015625,
+      "bottom": 341,
+      "left": 113.984375
+    },
+    "close": {
+      "x": 308,
+      "y": 254.484375,
+      "width": 44,
+      "height": 44,
+      "top": 254.484375,
+      "right": 352,
+      "bottom": 298.484375,
+      "left": 308
+    },
+    "popup": {
+      "x": 8,
+      "y": 239.484375,
+      "width": 359,
+      "height": 247.484375,
+      "top": 239.484375,
+      "right": 367,
+      "bottom": 486.96875,
+      "left": 8
+    },
+    "visibility": "visible",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "path": "M43 0 L316 0 C345.75 0 359 13.25 359 43 L359 204 C359 233.75 345.75 247 316 247 L43 247 C13.25 247 0 233.75 0 204 L0 43 C0 13.25 13.25 0 43 0 Z",
+    "diagnostics": [
+      "Inferred model\niPhone 6 / iPhone 6s / iPhone 7 / iPhone 8 / iPhone SE (2nd generation) / iPhone SE (3rd generation)\n",
+      "Safari\nYes\n",
+      "Safari toolbar mode\nUnknown\n",
+      "Under-toolbar rendering\nNo\n"
+    ],
+    "visual": {
+      "width": 375,
+      "height": 495,
+      "pageTop": 0
+    },
+    "serverTimestamp": 1796605171.425735
+  },
+  "estimatedScreenBoundsFromMeasuredOrigin": {
+    "top": 259.484375,
+    "bottom": 506.96875,
+    "left": 8,
+    "right": 367,
+    "bottomGap": 160.03125
+  },
+  "maskedScreenshot": "bottom-demo-open.png"
+}

@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 11 Pro",
+    "type": "iPhone-11-Pro",
+    "width": 375,
+    "height": 812,
+    "dpr": 3
+  },
+  "udid": "CB9EAD8D-8EA4-46AF-8229-85D73ED3C4D5",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 812,
+    "logicalWidth": 375,
+    "nativeHeight": 2436,
+    "nativeScale": 3,
+    "nativeWidth": 1125,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 44
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 15 Pro Max",
+    "type": "iPhone-15-Pro-Max",
+    "width": 430,
+    "height": 932,
+    "dpr": 3
+  },
+  "udid": "7A780F3B-C0D2-4CC7-8AF9-3071ABD51A49",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 932,
+    "logicalWidth": 430,
+    "nativeHeight": 2796,
+    "nativeScale": 3,
+    "nativeWidth": 1290,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 59
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

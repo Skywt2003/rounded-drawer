@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 17 Pro Max",
+    "type": "iPhone-17-Pro-Max",
+    "width": 440,
+    "height": 956,
+    "dpr": 3
+  },
+  "udid": "39F7DE47-A7E7-4541-A82E-F924DECDED2E",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 956,
+    "logicalWidth": 440,
+    "nativeHeight": 2868,
+    "nativeScale": 3,
+    "nativeWidth": 1320,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 62
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

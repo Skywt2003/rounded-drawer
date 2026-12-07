@@ -1,0 +1,12 @@
+evidence/drawer-fps/motion.csv
+  open: n=47, median inferred step=16.86ms (59.3fps), median PTS gap=15.00ms
+  close: n=12, median inferred step=16.82ms (59.5fps), median PTS gap=6.67ms
+evidence/drawer-fps/waapi.csv
+  open: n=46, median inferred step=16.90ms (59.2fps), median PTS gap=16.67ms
+  close: n=13, median inferred step=16.89ms (59.2fps), median PTS gap=11.67ms
+evidence/drawer-fps/css.csv
+  open: n=46, median inferred step=16.93ms (59.1fps), median PTS gap=14.17ms
+  close: n=12, median inferred step=16.94ms (59.0fps), median PTS gap=16.67ms
+evidence/drawer-fps/js.csv
+  open: n=45, median inferred step=16.92ms (59.1fps), median PTS gap=15.00ms
+  close: n=14, median inferred step=16.97ms (58.9fps), median PTS gap=11.67ms

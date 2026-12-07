@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 288, in main
+    d.collect_mode(mode,prefix)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 231, in collect_mode
+    self.wait_sample(run_id,timeout=60)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 164, in wait_sample
+    return wait_for(read,timeout,.5)
+  File "/private/tmp/rounded-drawer-collection/collect.py", line 30, in wait_for
+    raise RuntimeError('Timed out waiting for state'+(f': {last}' if last else ''))
+RuntimeError: Timed out waiting for state

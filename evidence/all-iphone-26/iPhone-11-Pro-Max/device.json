@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 11 Pro Max",
+    "type": "iPhone-11-Pro-Max",
+    "width": 414,
+    "height": 896,
+    "dpr": 3
+  },
+  "udid": "CDAA6348-A7DF-4497-8E97-39C3376B695D",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 896,
+    "logicalWidth": 414,
+    "nativeHeight": 2688,
+    "nativeScale": 3,
+    "nativeWidth": 1242,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 44
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

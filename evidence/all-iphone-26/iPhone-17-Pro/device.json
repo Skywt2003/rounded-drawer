@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 17 Pro",
+    "type": "iPhone-17-Pro",
+    "width": 402,
+    "height": 874,
+    "dpr": 3
+  },
+  "udid": "28544476-C962-47AC-B2C4-12A2E5530C61",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 874,
+    "logicalWidth": 402,
+    "nativeHeight": 2622,
+    "nativeScale": 3,
+    "nativeWidth": 1206,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 62
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

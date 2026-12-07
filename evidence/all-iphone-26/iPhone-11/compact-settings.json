@@ -1,0 +1,29 @@
+{
+  "groundTruth": "Compact",
+  "rects": {
+    "Compact": [
+      53.5,
+      401,
+      62.5,
+      137
+    ],
+    "Bottom": [
+      176,
+      401,
+      62.5,
+      137
+    ],
+    "Top": [
+      298.5,
+      401,
+      62.5,
+      137
+    ]
+  },
+  "bluePixelCounts": {
+    "Bottom": 0,
+    "Compact": 914,
+    "Top": 0
+  },
+  "verified": true
+}

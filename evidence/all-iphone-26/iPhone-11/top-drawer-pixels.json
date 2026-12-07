@@ -1,0 +1,19 @@
+{
+  "bottomEdgeCandidate": 795.5,
+  "bottomEdgeContrast": 98,
+  "bottomEdgeOpticallyIdentified": true,
+  "expectedBounds": {
+    "bottom": 796,
+    "bottomGap": 100,
+    "left": 8,
+    "right": 406,
+    "top": 448
+  },
+  "height": 1792,
+  "observedBottomGap": 100.5,
+  "observedLeft": 8,
+  "observedRight": 406,
+  "observedTop": 448,
+  "sideSampleY": 604.5,
+  "width": 828
+}

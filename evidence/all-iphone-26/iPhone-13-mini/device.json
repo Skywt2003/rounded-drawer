@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 13 mini",
+    "type": "iPhone-13-mini",
+    "width": 375,
+    "height": 812,
+    "dpr": 3
+  },
+  "udid": "3ABD1E9E-45D2-47BE-98B3-2A871ECD2074",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 812,
+    "logicalWidth": 375,
+    "nativeHeight": 2340,
+    "nativeScale": 2.88,
+    "nativeWidth": 1080,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 50
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

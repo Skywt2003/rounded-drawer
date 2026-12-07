@@ -1,0 +1,915 @@
+[
+  {
+    "model": "iPhone 17 Pro",
+    "width": 402,
+    "height": 874,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          74.89625,
+          39.58285,
+          18.22537,
+          7.832056
+        ],
+        "rmse": 0.053321,
+        "maxError": 0.11242,
+        "oppositeEdgeMaxDifference": 0.041667
+      },
+      "right": {
+        "parameters": [
+          74.89625,
+          39.58285,
+          18.22537,
+          7.832056
+        ],
+        "rmse": 0.053309,
+        "maxError": 0.11242,
+        "oppositeEdgeMaxDifference": 0.041667
+      }
+    }
+  },
+  {
+    "model": "iPhone 17 Pro Max",
+    "width": 440,
+    "height": 956,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          75.32375,
+          39.86195,
+          18.325614,
+          7.844158
+        ],
+        "rmse": 0.052756,
+        "maxError": 0.112038,
+        "oppositeEdgeMaxDifference": 0.084635
+      },
+      "right": {
+        "parameters": [
+          75.30375,
+          39.86195,
+          18.325614,
+          7.844158
+        ],
+        "rmse": 0.052729,
+        "maxError": 0.112909,
+        "oppositeEdgeMaxDifference": 0.084635
+      }
+    }
+  },
+  {
+    "model": "iPhone 17",
+    "width": 402,
+    "height": 874,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          74.89625,
+          39.58285,
+          18.22537,
+          7.832056
+        ],
+        "rmse": 0.053321,
+        "maxError": 0.11242,
+        "oppositeEdgeMaxDifference": 0.041667
+      },
+      "right": {
+        "parameters": [
+          74.89625,
+          39.58285,
+          18.22537,
+          7.832056
+        ],
+        "rmse": 0.053309,
+        "maxError": 0.11242,
+        "oppositeEdgeMaxDifference": 0.041667
+      }
+    }
+  },
+  {
+    "model": "iPhone 17e",
+    "width": 390,
+    "height": 844,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          57.60125,
+          30.10465,
+          13.878382,
+          5.90052
+        ],
+        "rmse": 0.043351,
+        "maxError": 0.096213,
+        "oppositeEdgeMaxDifference": 0.361111
+      },
+      "right": {
+        "parameters": [
+          57.65375,
+          30.21435,
+          13.878382,
+          5.99052
+        ],
+        "rmse": 0.0436,
+        "maxError": 0.097119,
+        "oppositeEdgeMaxDifference": 0.361111
+      }
+    }
+  },
+  {
+    "model": "iPhone Air",
+    "width": 420,
+    "height": 912,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          77.97625,
+          41.44685,
+          19.028176,
+          8.195034
+        ],
+        "rmse": 0.057393,
+        "maxError": 0.124232,
+        "oppositeEdgeMaxDifference": 0.236111
+      },
+      "right": {
+        "parameters": [
+          77.97625,
+          41.44685,
+          19.028176,
+          8.195034
+        ],
+        "rmse": 0.057564,
+        "maxError": 0.124232,
+        "oppositeEdgeMaxDifference": 0.058333
+      }
+    }
+  },
+  {
+    "model": "iPhone 16 Pro",
+    "width": 402,
+    "height": 874,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          74.89625,
+          39.58285,
+          18.22537,
+          7.832056
+        ],
+        "rmse": 0.053321,
+        "maxError": 0.11242,
+        "oppositeEdgeMaxDifference": 0.041667
+      },
+      "right": {
+        "parameters": [
+          74.89625,
+          39.58285,
+          18.22537,
+          7.832056
+        ],
+        "rmse": 0.053309,
+        "maxError": 0.11242,
+        "oppositeEdgeMaxDifference": 0.041667
+      }
+    }
+  },
+  {
+    "model": "iPhone 16 Pro Max",
+    "width": 440,
+    "height": 956,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          75.32375,
+          39.86195,
+          18.325614,
+          7.844158
+        ],
+        "rmse": 0.052756,
+        "maxError": 0.112038,
+        "oppositeEdgeMaxDifference": 0.084635
+      },
+      "right": {
+        "parameters": [
+          75.30375,
+          39.86195,
+          18.325614,
+          7.844158
+        ],
+        "rmse": 0.052729,
+        "maxError": 0.112909,
+        "oppositeEdgeMaxDifference": 0.084635
+      }
+    }
+  },
+  {
+    "model": "iPhone 16",
+    "width": 393,
+    "height": 852,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          66.41375,
+          35.36875,
+          16.165701,
+          7.056995
+        ],
+        "rmse": 0.047767,
+        "maxError": 0.104034,
+        "oppositeEdgeMaxDifference": 0.033333
+      },
+      "right": {
+        "parameters": [
+          66.38375,
+          35.31875,
+          16.165989,
+          7.017115
+        ],
+        "rmse": 0.047944,
+        "maxError": 0.105124,
+        "oppositeEdgeMaxDifference": 0.016667
+      }
+    }
+  },
+  {
+    "model": "iPhone 16 Plus",
+    "width": 430,
+    "height": 932,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          66.38375,
+          35.33875,
+          16.165701,
+          7.036995
+        ],
+        "rmse": 0.047909,
+        "maxError": 0.10466,
+        "oppositeEdgeMaxDifference": 0.025
+      },
+      "right": {
+        "parameters": [
+          66.41375,
+          35.36875,
+          16.165701,
+          7.056995
+        ],
+        "rmse": 0.047499,
+        "maxError": 0.099923,
+        "oppositeEdgeMaxDifference": 0.085917
+      }
+    }
+  },
+  {
+    "model": "iPhone 16e",
+    "width": 390,
+    "height": 844,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          57.60125,
+          30.10465,
+          13.878382,
+          5.90052
+        ],
+        "rmse": 0.043351,
+        "maxError": 0.096213,
+        "oppositeEdgeMaxDifference": 0.361111
+      },
+      "right": {
+        "parameters": [
+          57.65375,
+          30.21435,
+          13.878382,
+          5.99052
+        ],
+        "rmse": 0.0436,
+        "maxError": 0.097119,
+        "oppositeEdgeMaxDifference": 0.361111
+      }
+    }
+  },
+  {
+    "model": "iPhone 15 Pro",
+    "width": 393,
+    "height": 852,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          66.41375,
+          35.36875,
+          16.165701,
+          7.056995
+        ],
+        "rmse": 0.047767,
+        "maxError": 0.104034,
+        "oppositeEdgeMaxDifference": 0.033333
+      },
+      "right": {
+        "parameters": [
+          66.38375,
+          35.31875,
+          16.165989,
+          7.017115
+        ],
+        "rmse": 0.047944,
+        "maxError": 0.105124,
+        "oppositeEdgeMaxDifference": 0.016667
+      }
+    }
+  },
+  {
+    "model": "iPhone 15 Pro Max",
+    "width": 430,
+    "height": 932,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          66.38375,
+          35.33875,
+          16.165701,
+          7.036995
+        ],
+        "rmse": 0.047909,
+        "maxError": 0.10466,
+        "oppositeEdgeMaxDifference": 0.025
+      },
+      "right": {
+        "parameters": [
+          66.41375,
+          35.36875,
+          16.165701,
+          7.056995
+        ],
+        "rmse": 0.047499,
+        "maxError": 0.099923,
+        "oppositeEdgeMaxDifference": 0.085917
+      }
+    }
+  },
+  {
+    "model": "iPhone 15",
+    "width": 393,
+    "height": 852,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          66.41375,
+          35.36875,
+          16.165701,
+          7.056995
+        ],
+        "rmse": 0.047767,
+        "maxError": 0.104034,
+        "oppositeEdgeMaxDifference": 0.033333
+      },
+      "right": {
+        "parameters": [
+          66.38375,
+          35.31875,
+          16.165989,
+          7.017115
+        ],
+        "rmse": 0.047944,
+        "maxError": 0.105124,
+        "oppositeEdgeMaxDifference": 0.016667
+      }
+    }
+  },
+  {
+    "model": "iPhone 15 Plus",
+    "width": 430,
+    "height": 932,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          66.38375,
+          35.33875,
+          16.165701,
+          7.036995
+        ],
+        "rmse": 0.047909,
+        "maxError": 0.10466,
+        "oppositeEdgeMaxDifference": 0.025
+      },
+      "right": {
+        "parameters": [
+          66.41375,
+          35.36875,
+          16.165701,
+          7.056995
+        ],
+        "rmse": 0.047499,
+        "maxError": 0.099923,
+        "oppositeEdgeMaxDifference": 0.085917
+      }
+    }
+  },
+  {
+    "model": "iPhone 14 Pro",
+    "width": 393,
+    "height": 852,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          66.41375,
+          35.36875,
+          16.165701,
+          7.056995
+        ],
+        "rmse": 0.047767,
+        "maxError": 0.104034,
+        "oppositeEdgeMaxDifference": 0.033333
+      },
+      "right": {
+        "parameters": [
+          66.38375,
+          35.31875,
+          16.165989,
+          7.017115
+        ],
+        "rmse": 0.047944,
+        "maxError": 0.105124,
+        "oppositeEdgeMaxDifference": 0.016667
+      }
+    }
+  },
+  {
+    "model": "iPhone 14 Pro Max",
+    "width": 430,
+    "height": 932,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          66.38375,
+          35.33875,
+          16.165701,
+          7.036995
+        ],
+        "rmse": 0.047909,
+        "maxError": 0.10466,
+        "oppositeEdgeMaxDifference": 0.025
+      },
+      "right": {
+        "parameters": [
+          66.41375,
+          35.36875,
+          16.165701,
+          7.056995
+        ],
+        "rmse": 0.047499,
+        "maxError": 0.099923,
+        "oppositeEdgeMaxDifference": 0.085917
+      }
+    }
+  },
+  {
+    "model": "iPhone 14",
+    "width": 390,
+    "height": 844,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          57.60125,
+          30.10465,
+          13.878382,
+          5.90052
+        ],
+        "rmse": 0.043351,
+        "maxError": 0.096213,
+        "oppositeEdgeMaxDifference": 0.361111
+      },
+      "right": {
+        "parameters": [
+          57.65375,
+          30.21435,
+          13.878382,
+          5.99052
+        ],
+        "rmse": 0.0436,
+        "maxError": 0.097119,
+        "oppositeEdgeMaxDifference": 0.361111
+      }
+    }
+  },
+  {
+    "model": "iPhone 14 Plus",
+    "width": 428,
+    "height": 926,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          64.45375,
+          33.99235,
+          15.61649,
+          6.736326
+        ],
+        "rmse": 0.045517,
+        "maxError": 0.099407,
+        "oppositeEdgeMaxDifference": 0.266667
+      },
+      "right": {
+        "parameters": [
+          64.60625,
+          33.94205,
+          15.61649,
+          6.746326
+        ],
+        "rmse": 0.045621,
+        "maxError": 0.097717,
+        "oppositeEdgeMaxDifference": 0.266667
+      }
+    }
+  },
+  {
+    "model": "iPhone 13 Pro",
+    "width": 390,
+    "height": 844,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          57.60125,
+          30.10465,
+          13.878382,
+          5.90052
+        ],
+        "rmse": 0.043351,
+        "maxError": 0.096213,
+        "oppositeEdgeMaxDifference": 0.361111
+      },
+      "right": {
+        "parameters": [
+          57.65375,
+          30.21435,
+          13.878382,
+          5.99052
+        ],
+        "rmse": 0.0436,
+        "maxError": 0.097119,
+        "oppositeEdgeMaxDifference": 0.361111
+      }
+    }
+  },
+  {
+    "model": "iPhone 13 Pro Max",
+    "width": 428,
+    "height": 926,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          64.45375,
+          33.99235,
+          15.61649,
+          6.736326
+        ],
+        "rmse": 0.045517,
+        "maxError": 0.099407,
+        "oppositeEdgeMaxDifference": 0.266667
+      },
+      "right": {
+        "parameters": [
+          64.60625,
+          33.94205,
+          15.61649,
+          6.746326
+        ],
+        "rmse": 0.045621,
+        "maxError": 0.097717,
+        "oppositeEdgeMaxDifference": 0.266667
+      }
+    }
+  },
+  {
+    "model": "iPhone 13",
+    "width": 390,
+    "height": 844,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          57.60125,
+          30.10465,
+          13.878382,
+          5.90052
+        ],
+        "rmse": 0.043351,
+        "maxError": 0.096213,
+        "oppositeEdgeMaxDifference": 0.361111
+      },
+      "right": {
+        "parameters": [
+          57.65375,
+          30.21435,
+          13.878382,
+          5.99052
+        ],
+        "rmse": 0.0436,
+        "maxError": 0.097119,
+        "oppositeEdgeMaxDifference": 0.361111
+      }
+    }
+  },
+  {
+    "model": "iPhone 13 mini",
+    "width": 375,
+    "height": 812,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          53.85375,
+          27.99155,
+          12.882037,
+          5.532056
+        ],
+        "rmse": 0.040705,
+        "maxError": 0.091377,
+        "oppositeEdgeMaxDifference": 0.344444
+      },
+      "right": {
+        "parameters": [
+          53.67625,
+          28.06125,
+          12.872037,
+          5.482056
+        ],
+        "rmse": 0.042153,
+        "maxError": 0.09678,
+        "oppositeEdgeMaxDifference": 0.333333
+      }
+    }
+  },
+  {
+    "model": "iPhone 12 Pro",
+    "width": 390,
+    "height": 844,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          57.60125,
+          30.19465,
+          13.875159,
+          5.959167
+        ],
+        "rmse": 0.041638,
+        "maxError": 0.099964,
+        "oppositeEdgeMaxDifference": 0.119048
+      },
+      "right": {
+        "parameters": [
+          57.72125,
+          30.24465,
+          13.87404,
+          6.018697
+        ],
+        "rmse": 0.040733,
+        "maxError": 0.097632,
+        "oppositeEdgeMaxDifference": 0.09127
+      }
+    }
+  },
+  {
+    "model": "iPhone 12 Pro Max",
+    "width": 428,
+    "height": 926,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          64.52375,
+          33.88235,
+          15.611425,
+          6.664198
+        ],
+        "rmse": 0.046446,
+        "maxError": 0.099173,
+        "oppositeEdgeMaxDifference": 0.030303
+      },
+      "right": {
+        "parameters": [
+          64.51375,
+          33.99235,
+          15.610201,
+          6.743684
+        ],
+        "rmse": 0.045461,
+        "maxError": 0.095783,
+        "oppositeEdgeMaxDifference": 0.029412
+      }
+    }
+  },
+  {
+    "model": "iPhone 12",
+    "width": 390,
+    "height": 844,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          57.60125,
+          30.19465,
+          13.875159,
+          5.959167
+        ],
+        "rmse": 0.041638,
+        "maxError": 0.099964,
+        "oppositeEdgeMaxDifference": 0.119048
+      },
+      "right": {
+        "parameters": [
+          57.72125,
+          30.24465,
+          13.87404,
+          6.018697
+        ],
+        "rmse": 0.040733,
+        "maxError": 0.097632,
+        "oppositeEdgeMaxDifference": 0.09127
+      }
+    }
+  },
+  {
+    "model": "iPhone 12 mini",
+    "width": 375,
+    "height": 812,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          53.85375,
+          28.21155,
+          12.877212,
+          5.670029
+        ],
+        "rmse": 0.036836,
+        "maxError": 0.088338,
+        "oppositeEdgeMaxDifference": 0.055556
+      },
+      "right": {
+        "parameters": [
+          53.74375,
+          28.07155,
+          12.869375,
+          5.490937
+        ],
+        "rmse": 0.038454,
+        "maxError": 0.095445,
+        "oppositeEdgeMaxDifference": 0.055556
+      }
+    }
+  },
+  {
+    "model": "iPhone 11 Pro",
+    "width": 375,
+    "height": 812,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          45.04875,
+          25.05655,
+          11.524353,
+          5.131828
+        ],
+        "rmse": 0.041716,
+        "maxError": 0.086751,
+        "oppositeEdgeMaxDifference": 0.266667
+      },
+      "right": {
+        "parameters": [
+          45.08875,
+          25.07655,
+          11.524938,
+          5.162074
+        ],
+        "rmse": 0.041686,
+        "maxError": 0.086844,
+        "oppositeEdgeMaxDifference": 0.333333
+      }
+    }
+  },
+  {
+    "model": "iPhone 11 Pro Max",
+    "width": 414,
+    "height": 896,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          45.40625,
+          25.07685,
+          11.411429,
+          5.0144
+        ],
+        "rmse": 0.03333,
+        "maxError": 0.08274,
+        "oppositeEdgeMaxDifference": 0.083333
+      },
+      "right": {
+        "parameters": [
+          45.42625,
+          25.10685,
+          11.411429,
+          5.0344
+        ],
+        "rmse": 0.033401,
+        "maxError": 0.082724,
+        "oppositeEdgeMaxDifference": 0.083333
+      }
+    }
+  },
+  {
+    "model": "iPhone 11",
+    "width": 414,
+    "height": 896,
+    "density": 6,
+    "status": "measured",
+    "conservativeFits": {
+      "left": {
+        "parameters": [
+          48.33875,
+          26.59175,
+          12.158418,
+          5.248136
+        ],
+        "rmse": 0.039241,
+        "maxError": 0.090646,
+        "oppositeEdgeMaxDifference": 0.638889
+      },
+      "right": {
+        "parameters": [
+          48.32875,
+          26.59175,
+          12.158109,
+          5.238006
+        ],
+        "rmse": 0.03911,
+        "maxError": 0.089576,
+        "oppositeEdgeMaxDifference": 0.555556
+      }
+    }
+  },
+  {
+    "model": "iPhone SE (2nd generation)",
+    "width": 375,
+    "height": 667,
+    "density": 6,
+    "status": "mask-not-declared"
+  },
+  {
+    "model": "iPhone SE (3rd generation)",
+    "width": 375,
+    "height": 667,
+    "density": 6,
+    "status": "mask-not-declared"
+  }
+]

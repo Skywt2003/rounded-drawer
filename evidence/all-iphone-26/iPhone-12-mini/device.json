@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 12 mini",
+    "type": "iPhone-12-mini",
+    "width": 375,
+    "height": 812,
+    "dpr": 3
+  },
+  "udid": "D0EF88D0-B081-47D3-BD46-B0854B480C17",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 812,
+    "logicalWidth": 375,
+    "nativeHeight": 2340,
+    "nativeScale": 2.88,
+    "nativeWidth": 1080,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 50
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

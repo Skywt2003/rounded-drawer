@@ -1,0 +1,129 @@
+{
+  "groundTruth": "Bottom",
+  "closed": {
+    "run": "iPhone-16-1796562440-bottom-demo",
+    "kind": "demo",
+    "timestamp": "2026-12-06T13:12:58.409Z",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+    "screen": {
+      "width": 393,
+      "height": 852
+    },
+    "dpr": 3,
+    "mode": "unknown",
+    "underToolbar": false,
+    "open": false,
+    "trigger": {
+      "x": 122.984375,
+      "y": 329,
+      "width": 147.03125,
+      "height": 44,
+      "top": 329,
+      "right": 270.015625,
+      "bottom": 373,
+      "left": 122.984375
+    },
+    "close": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "popup": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "visibility": "hidden",
+    "transform": "none",
+    "path": "",
+    "diagnostics": [
+      "Inferred model\niPhone 14 Pro / iPhone 15 / iPhone 15 Pro / iPhone 16\n",
+      "Safari\nYes\n",
+      "Safari toolbar mode\nUnknown\n",
+      "Under-toolbar rendering\nNo\n"
+    ],
+    "visual": {
+      "width": 393,
+      "height": 635,
+      "pageTop": 0
+    },
+    "serverTimestamp": 1796562778.418741
+  },
+  "opened": {
+    "run": "iPhone-16-1796562440-bottom-demo",
+    "kind": "demo",
+    "timestamp": "2026-12-06T13:13:02.463Z",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+    "screen": {
+      "width": 393,
+      "height": 852
+    },
+    "dpr": 3,
+    "mode": "unknown",
+    "underToolbar": false,
+    "open": true,
+    "trigger": {
+      "x": 122.984375,
+      "y": 329,
+      "width": 147.03125,
+      "height": 44,
+      "top": 329,
+      "right": 270.015625,
+      "bottom": 373,
+      "left": 122.984375
+    },
+    "close": {
+      "x": 326,
+      "y": 324.5,
+      "width": 44,
+      "height": 44,
+      "top": 324.5,
+      "right": 370,
+      "bottom": 368.5,
+      "left": 326
+    },
+    "popup": {
+      "x": 8,
+      "y": 309.5,
+      "width": 377,
+      "height": 317.5,
+      "top": 309.5,
+      "right": 385,
+      "bottom": 627,
+      "left": 8
+    },
+    "visibility": "visible",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "path": "M43 0 L334 0 C363.75 0 377 13.25 377 43 L377 275 C377 304.75 363.75 318 334 318 L43 318 C13.25 318 0 304.75 0 275 L0 43 C0 13.25 13.25 0 43 0 Z",
+    "diagnostics": [
+      "Inferred model\niPhone 14 Pro / iPhone 15 / iPhone 15 Pro / iPhone 16\n",
+      "Safari\nYes\n",
+      "Safari toolbar mode\nUnknown\n",
+      "Under-toolbar rendering\nNo\n"
+    ],
+    "visual": {
+      "width": 393,
+      "height": 635,
+      "pageTop": 0
+    },
+    "serverTimestamp": 1796562782.472414
+  },
+  "estimatedScreenBoundsFromMeasuredOrigin": {
+    "top": 368.5,
+    "bottom": 686,
+    "left": 8,
+    "right": 385,
+    "bottomGap": 166
+  },
+  "maskedScreenshot": "bottom-demo-open.png"
+}

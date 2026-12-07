@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Safari toolbar geometry probe</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;background:#f4f4f4;color:#222;min-height:240vh}main{position:sticky;top:0;padding:12px;background:#eee}pre{white-space:pre-wrap;font:12px/1.25 monospace}button,a{font:inherit} .probe{position:absolute;visibility:hidden;width:0;pointer-events:none}
+</style>
+<main><h2>Safari toolbar probe</h2><button id="fit">Toggle viewport-fit</button> <button id="lock">Toggle scroll lock</button><pre id="output"></pre><p>Scroll to collapse toolbar, then return to top.</p></main>
+<script type="module" src="/src/toolbar-probe.ts"></script>
+</html>

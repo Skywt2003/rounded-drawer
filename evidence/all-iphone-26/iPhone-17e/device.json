@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 17e",
+    "type": "iPhone-17e",
+    "width": 390,
+    "height": 844,
+    "dpr": 3
+  },
+  "udid": "D83E47B0-9085-494F-BDEB-D9A9B4950489",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 844,
+    "logicalWidth": 390,
+    "nativeHeight": 2532,
+    "nativeScale": 3,
+    "nativeWidth": 1170,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 47
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

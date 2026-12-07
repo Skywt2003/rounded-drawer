@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 14 Plus",
+    "type": "iPhone-14-Plus",
+    "width": 428,
+    "height": 926,
+    "dpr": 3
+  },
+  "udid": "4453B791-89F3-465E-BA1D-39C5C4CC311A",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 926,
+    "logicalWidth": 428,
+    "nativeHeight": 2778,
+    "nativeScale": 3,
+    "nativeWidth": 1284,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 47
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

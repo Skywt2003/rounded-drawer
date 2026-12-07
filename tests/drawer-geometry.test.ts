@@ -1,0 +1,117 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { inferIPhone } from '../src/lib/iphone-corners.ts';
+import { screenCornerProfiles } from '../src/lib/screen-corner-profiles.ts';
+import { getDrawerCornerProfile, getSafariTopInset, inferSafariToolbarMode, insetScreenCorner, drawerPath } from '../src/lib/drawer-geometry.ts';
+const detect = (width: number,height: number,dpr=3,ua='iPhone') => inferIPhone({width,height,dpr,userAgent:ua});
+const near = (a: number,b: number) => assert.ok(Math.abs(a-b)<1e-6,`${a} vs ${b}`);
+
+const safari = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) Version/26.5 Mobile/15E148 Safari/604.1';
+const portraitSafari = { userAgent: safari, portrait: true };
+
+test('portrait Safari has a top inset for every iOS 26 iPhone screen profile', () => {
+  const profiles = [
+    [375, 667, 2, 20], [375, 812, 3, 50], [390, 844, 3, 47], [393, 852, 3, 59],
+    [402, 874, 3, 62], [414, 896, 2, 48], [414, 896, 3, 44], [420, 912, 3, 68],
+    [428, 926, 3, 47], [430, 932, 3, 59], [440, 956, 3, 62],
+  ];
+  for (const [width, height, dpr, top] of profiles) {
+    assert.equal(getSafariTopInset(detect(width, height, dpr), portraitSafari), top);
+  }
+  const shared = detect(375, 812);
+  assert.equal(getSafariTopInset(shared, { ...portraitSafari, largeViewportHeight: 704 }), 50);
+  assert.equal(getSafariTopInset(shared, { ...portraitSafari, largeViewportHeight: 710 }), 44);
+});
+
+test('Safari under-toolbar placement falls back outside its supported profiles', () => {
+  for (const [width, height, dpr] of [[466, 678, 3], [669, 951, 3], [320, 568, 2], [400, 900, 3]]) {
+    assert.equal(getSafariTopInset(detect(width, height, dpr), portraitSafari), null);
+  }
+  const device = detect(402, 874);
+  assert.equal(getSafariTopInset(device, { ...portraitSafari, portrait: false }), null);
+  assert.equal(getSafariTopInset(device, { ...portraitSafari, userAgent: safari.replace('26.5', '18.6') }), null);
+  assert.equal(getSafariTopInset(device, { ...portraitSafari, userAgent: safari.replace('Version/', 'CriOS/') }), null);
+});
+
+test('select separate measured profiles even when display radius agrees', () => {
+  const air=getDrawerCornerProfile(detect(420,912));
+  const pro=getDrawerCornerProfile(detect(402,874));
+  assert.equal(air.id,'iPhone Air');
+  assert.equal(pro.id,'iPhone 17 Pro');
+  assert.notDeepEqual(air.left,pro.left);
+  assert.equal(getDrawerCornerProfile(detect(375,812)).id,'iPhone 13 mini');
+  assert.equal(getDrawerCornerProfile(detect(375,812)).status,'estimated');
+  assert.equal(getDrawerCornerProfile(detect(375,667,2)).status,'square');
+  assert.equal(getDrawerCornerProfile(detect(466,678)).id,'iPhone Duo (cover screen)');
+  assert.equal(getDrawerCornerProfile(detect(466,678,3,'Android')).status,'fallback');
+});
+
+test('all measured profiles yield valid paths and tangent-matched inset curves', () => {
+  for (const profile of Object.values(screenCornerProfiles)) {
+    for (const spec of [profile.left,profile.right]) {
+      const shape=insetScreenCorner(spec);
+      if (shape.extent===0) { assert.equal(shape.segments.length,0); continue; }
+      const p=shape.segments;
+      const last = p.at(-1);
+      assert.ok(last);
+      near(p[0][0][0],0);
+      near(p[0][0][1],spec[0]-8);
+      near(last[3][0],spec[0]-8);
+      near(last[3][1],0);
+      near(p[0][1][0],0); // tangent to left edge
+      near(last[2][1],0); // tangent to bottom edge
+      for(let i=1;i<p.length;i++) {
+        for(let axis=0;axis<2;axis++) {
+          near(p[i-1][3][axis],p[i][0][axis]);
+          near(p[i-1][3][axis]-p[i-1][2][axis],p[i][1][axis]-p[i][0][axis]);
+        }
+      }
+    }
+    for (const [w,h] of [[404,456],[32,40]]) {
+      const d=drawerPath(w,h,profile);
+      assert.ok(d.startsWith('M'));
+      assert.ok(d.endsWith('Z'));
+      assert.doesNotMatch(d,/NaN|Infinity|undefined/);
+    }
+  }
+});
+
+test('top corners are continuous even for square screens; invalid size returns no path', () => {
+  const profile=getDrawerCornerProfile(detect(375,667,2));
+  assert.equal(insetScreenCorner(profile.left).extent,0);
+  assert.match(drawerPath(359,333,profile),/L359 333 L0 333/);
+  assert.equal(drawerPath(0,333,profile),'');
+});
+
+test('Compact inference matches the measured simulator and physical phone signatures', () => {
+  const metrics = { ...portraitSafari, scale: 1, standalone: false };
+  for (const [width, height, small, large] of [[402, 874, 714, 754], [375, 812, 664, 704]]) {
+    const device = detect(width, height);
+    assert.equal(inferSafariToolbarMode(device, {
+      ...metrics, viewportWidth: width, smallViewportHeight: small, largeViewportHeight: large
+    }), 'compact');
+  }
+});
+
+test('unmatched toolbar geometry, unsupported contexts and zoom fail closed', () => {
+  const device = detect(402, 874);
+  const measured = { ...portraitSafari, scale: 1, standalone: false, viewportWidth: 402,
+    smallViewportHeight: 714, largeViewportHeight: 754 };
+  for (const changes of [
+    { smallViewportHeight: 640 }, // outside all measured signatures
+    { smallViewportHeight: 654, largeViewportHeight: 694 }, // same delta, wrong large viewport
+    { smallViewportHeight: 652, largeViewportHeight: 874 }, // synthetic top layout
+    { smallViewportHeight: 0 }, { largeViewportHeight: NaN }, { smallViewportHeight: undefined },
+    { scale: 1.1 }, { viewportWidth: 390 }, { standalone: true }, { portrait: false },
+    { userAgent: safari.replace('26.5', '18.6') },
+    { userAgent: safari.replace('Version/', 'CriOS/') },
+  ]) assert.equal(inferSafariToolbarMode(device, { ...measured, ...changes }), 'unknown');
+  assert.equal(inferSafariToolbarMode(detect(402, 874, 3, 'Android'), measured), 'unknown');
+});
+
+test('ordinary viewport drawer uses a device-independent four-corner contour', () => {
+  const pro = getDrawerCornerProfile(detect(402, 874));
+  const square = getDrawerCornerProfile(detect(375, 667, 2));
+  assert.equal(drawerPath(386, 357, pro, 8, false, false), drawerPath(386, 357, square, 8, false, false));
+  assert.notEqual(drawerPath(386, 357, pro, 8, false, false), drawerPath(386, 357, pro, 8, false, true));
+});

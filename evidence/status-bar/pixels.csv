@@ -1,0 +1,5 @@
+variant,status_bar_x50_y165,first_page_x50_y205,page_x50_y300,page_x50_y1100,bottom_x600_y2565
+4px-edge-open,#f2f2f7,#a5a5a8,#a5a5a8,#a5a5a8,#ececf0
+root-background-open,#a5a5a8,#a5a5a8,#a5a5a8,#a5a5a8,#acacaf
+12px-clip-open,#a5a5a8,#a5a5a8,#a5a5a8,#a5a5a8,#ececf0
+12px-clip-closed,#f2f2f7,#f2f2f7,#f2f2f7,#f2f2f7,#eaeaef

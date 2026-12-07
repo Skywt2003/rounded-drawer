@@ -1,0 +1,94 @@
+model,type,groundTruth,inferredMode,underToolbar,expectedPhysicalBottomGapFromDOM,screenTopFromMeasuredOrigin,screenLeftFromDOM,screenRightFromDOM,screenshot,evidence
+iPhone 11,iPhone-11,compact,compact,True,8,440,8,406,iPhone-11/compact-demo-open.png,iPhone-11/compact-demo.json
+iPhone 11,iPhone-11,bottom,unknown,False,160,388,8,406,iPhone-11/bottom-demo-open.png,iPhone-11/bottom-demo.json
+iPhone 11,iPhone-11,top,unknown,False,100,448,8,406,iPhone-11/top-demo-open.png,iPhone-11/top-demo.json
+iPhone 11 Pro,iPhone-11-Pro,compact,compact,True,8,398,8,367,iPhone-11-Pro/compact-demo-open.png,iPhone-11-Pro/compact-demo.json
+iPhone 11 Pro,iPhone-11-Pro,bottom,unknown,False,160,344,8,367,iPhone-11-Pro/bottom-demo-open.png,iPhone-11-Pro/bottom-demo.json
+iPhone 11 Pro,iPhone-11-Pro,top,unknown,False,100,404,8,367,iPhone-11-Pro/top-demo-open.png,iPhone-11-Pro/top-demo.json
+iPhone 11 Pro Max,iPhone-11-Pro-Max,compact,compact,True,8,440,8,406,iPhone-11-Pro-Max/compact-demo-open.png,iPhone-11-Pro-Max/compact-demo.json
+iPhone 11 Pro Max,iPhone-11-Pro-Max,bottom,unknown,False,160,386,8,406,iPhone-11-Pro-Max/bottom-demo-open.png,iPhone-11-Pro-Max/bottom-demo.json
+iPhone 11 Pro Max,iPhone-11-Pro-Max,top,unknown,False,100,446,8,406,iPhone-11-Pro-Max/top-demo-open.png,iPhone-11-Pro-Max/top-demo.json
+iPhone 12,iPhone-12,compact,compact,True,8,414,8,382,iPhone-12/compact-demo-open.png,iPhone-12/compact-demo.json
+iPhone 12,iPhone-12,bottom,unknown,False,160,361.5,8,382,iPhone-12/bottom-demo-open.png,iPhone-12/bottom-demo.json
+iPhone 12,iPhone-12,top,unknown,False,100,421.5,8,382,iPhone-12/top-demo-open.png,iPhone-12/top-demo.json
+iPhone 12 Pro,iPhone-12-Pro,compact,compact,True,8,414,8,382,iPhone-12-Pro/compact-demo-open.png,iPhone-12-Pro/compact-demo.json
+iPhone 12 Pro,iPhone-12-Pro,bottom,unknown,False,160,361.5,8,382,iPhone-12-Pro/bottom-demo-open.png,iPhone-12-Pro/bottom-demo.json
+iPhone 12 Pro,iPhone-12-Pro,top,unknown,False,100,421.5,8,382,iPhone-12-Pro/top-demo-open.png,iPhone-12-Pro/top-demo.json
+iPhone 12 Pro Max,iPhone-12-Pro-Max,compact,compact,True,8,455,8,420,iPhone-12-Pro-Max/compact-demo-open.png,iPhone-12-Pro-Max/compact-demo.json
+iPhone 12 Pro Max,iPhone-12-Pro-Max,bottom,unknown,False,160,402.5,8,420,iPhone-12-Pro-Max/bottom-demo-open.png,iPhone-12-Pro-Max/bottom-demo.json
+iPhone 12 Pro Max,iPhone-12-Pro-Max,top,unknown,False,100,462.5,8,420,iPhone-12-Pro-Max/top-demo-open.png,iPhone-12-Pro-Max/top-demo.json
+iPhone 12 mini,iPhone-12-mini,compact,compact,True,7.6448412698412085,398.35515873015873,8,367,iPhone-12-mini/compact-demo-open.png,iPhone-12-mini/compact-demo.json
+iPhone 12 mini,iPhone-12-mini,bottom,unknown,False,159.69444444444446,347.30555555555554,8,367,iPhone-12-mini/bottom-demo-open.png,iPhone-12-mini/bottom-demo.json
+iPhone 12 mini,iPhone-12-mini,top,unknown,False,99.68287037037032,407.3171296296296,8,367,iPhone-12-mini/top-demo-open.png,iPhone-12-mini/top-demo.json
+iPhone 13,iPhone-13,compact,compact,True,8,414,8,382,iPhone-13/compact-demo-open.png,iPhone-13/compact-demo.json
+iPhone 13,iPhone-13,bottom,unknown,False,160,361.5,8,382,iPhone-13/bottom-demo-open.png,iPhone-13/bottom-demo.json
+iPhone 13,iPhone-13,top,unknown,False,100,421.5,8,382,iPhone-13/top-demo-open.png,iPhone-13/top-demo.json
+iPhone 13 Pro,iPhone-13-Pro,compact,compact,True,8,414,8,382,iPhone-13-Pro/compact-demo-open.png,iPhone-13-Pro/compact-demo.json
+iPhone 13 Pro,iPhone-13-Pro,bottom,unknown,False,160,361.5,8,382,iPhone-13-Pro/bottom-demo-open.png,iPhone-13-Pro/bottom-demo.json
+iPhone 13 Pro,iPhone-13-Pro,top,unknown,False,100,421.5,8,382,iPhone-13-Pro/top-demo-open.png,iPhone-13-Pro/top-demo.json
+iPhone 13 Pro Max,iPhone-13-Pro-Max,compact,compact,True,8,455,8,420,iPhone-13-Pro-Max/compact-demo-open.png,iPhone-13-Pro-Max/compact-demo.json
+iPhone 13 Pro Max,iPhone-13-Pro-Max,bottom,unknown,False,160,402.5,8,420,iPhone-13-Pro-Max/bottom-demo-open.png,iPhone-13-Pro-Max/bottom-demo.json
+iPhone 13 Pro Max,iPhone-13-Pro-Max,top,unknown,False,100,462.5,8,420,iPhone-13-Pro-Max/top-demo-open.png,iPhone-13-Pro-Max/top-demo.json
+iPhone 13 mini,iPhone-13-mini,compact,compact,True,7.6448412698412085,398.35515873015873,8,367,iPhone-13-mini/compact-demo-open.png,iPhone-13-mini/compact-demo.json
+iPhone 13 mini,iPhone-13-mini,bottom,unknown,False,159.69444444444446,347.30555555555554,8,367,iPhone-13-mini/bottom-demo-open.png,iPhone-13-mini/bottom-demo.json
+iPhone 13 mini,iPhone-13-mini,top,unknown,False,99.68287037037032,407.3171296296296,8,367,iPhone-13-mini/top-demo-open.png,iPhone-13-mini/top-demo.json
+iPhone 14,iPhone-14,compact,compact,True,8,414,8,382,iPhone-14/compact-demo-open.png,iPhone-14/compact-demo.json
+iPhone 14,iPhone-14,bottom,unknown,False,160,361.5,8,382,iPhone-14/bottom-demo-open.png,iPhone-14/bottom-demo.json
+iPhone 14,iPhone-14,top,unknown,False,100,421.5,8,382,iPhone-14/top-demo-open.png,iPhone-14/top-demo.json
+iPhone 14 Plus,iPhone-14-Plus,compact,compact,True,8,455,8,420,iPhone-14-Plus/compact-demo-open.png,iPhone-14-Plus/compact-demo.json
+iPhone 14 Plus,iPhone-14-Plus,bottom,unknown,False,160,402.5,8,420,iPhone-14-Plus/bottom-demo-open.png,iPhone-14-Plus/bottom-demo.json
+iPhone 14 Plus,iPhone-14-Plus,top,unknown,False,100,462.5,8,420,iPhone-14-Plus/top-demo-open.png,iPhone-14-Plus/top-demo.json
+iPhone 14 Pro,iPhone-14-Pro,compact,compact,True,8,418,8,385,iPhone-14-Pro/compact-demo-open.png,iPhone-14-Pro/compact-demo.json
+iPhone 14 Pro,iPhone-14-Pro,bottom,unknown,False,166,368.5,8,385,iPhone-14-Pro/bottom-demo-open.png,iPhone-14-Pro/bottom-demo.json
+iPhone 14 Pro,iPhone-14-Pro,top,unknown,False,100,431.5,8,385,iPhone-14-Pro/top-demo-open.png,iPhone-14-Pro/top-demo.json
+iPhone 14 Pro Max,iPhone-14-Pro-Max,compact,compact,True,8,458,8,422,iPhone-14-Pro-Max/compact-demo-open.png,iPhone-14-Pro-Max/compact-demo.json
+iPhone 14 Pro Max,iPhone-14-Pro-Max,bottom,unknown,False,166,408.5,8,422,iPhone-14-Pro-Max/bottom-demo-open.png,iPhone-14-Pro-Max/bottom-demo.json
+iPhone 14 Pro Max,iPhone-14-Pro-Max,top,unknown,False,100,471.5,8,422,iPhone-14-Pro-Max/top-demo-open.png,iPhone-14-Pro-Max/top-demo.json
+iPhone 15,iPhone-15,compact,compact,True,8,418,8,385,iPhone-15/compact-demo-open.png,iPhone-15/compact-demo.json
+iPhone 15,iPhone-15,bottom,unknown,False,166,368.5,8,385,iPhone-15/bottom-demo-open.png,iPhone-15/bottom-demo.json
+iPhone 15,iPhone-15,top,unknown,False,100,431.5,8,385,iPhone-15/top-demo-open.png,iPhone-15/top-demo.json
+iPhone 15 Plus,iPhone-15-Plus,compact,compact,True,8,458,8,422,iPhone-15-Plus/compact-demo-open.png,iPhone-15-Plus/compact-demo.json
+iPhone 15 Plus,iPhone-15-Plus,bottom,unknown,False,166,408.5,8,422,iPhone-15-Plus/bottom-demo-open.png,iPhone-15-Plus/bottom-demo.json
+iPhone 15 Plus,iPhone-15-Plus,top,unknown,False,100,471.5,8,422,iPhone-15-Plus/top-demo-open.png,iPhone-15-Plus/top-demo.json
+iPhone 15 Pro,iPhone-15-Pro,compact,compact,True,8,418,8,385,iPhone-15-Pro/compact-demo-open.png,iPhone-15-Pro/compact-demo.json
+iPhone 15 Pro,iPhone-15-Pro,bottom,unknown,False,166,368.5,8,385,iPhone-15-Pro/bottom-demo-open.png,iPhone-15-Pro/bottom-demo.json
+iPhone 15 Pro,iPhone-15-Pro,top,unknown,False,100,431.5,8,385,iPhone-15-Pro/top-demo-open.png,iPhone-15-Pro/top-demo.json
+iPhone 15 Pro Max,iPhone-15-Pro-Max,compact,compact,True,8,458,8,422,iPhone-15-Pro-Max/compact-demo-open.png,iPhone-15-Pro-Max/compact-demo.json
+iPhone 15 Pro Max,iPhone-15-Pro-Max,bottom,unknown,False,166,408.5,8,422,iPhone-15-Pro-Max/bottom-demo-open.png,iPhone-15-Pro-Max/bottom-demo.json
+iPhone 15 Pro Max,iPhone-15-Pro-Max,top,unknown,False,100,471.5,8,422,iPhone-15-Pro-Max/top-demo-open.png,iPhone-15-Pro-Max/top-demo.json
+iPhone 16,iPhone-16,compact,compact,True,8,418,8,385,iPhone-16/compact-demo-open.png,iPhone-16/compact-demo.json
+iPhone 16,iPhone-16,bottom,unknown,False,166,368.5,8,385,iPhone-16/bottom-demo-open.png,iPhone-16/bottom-demo.json
+iPhone 16,iPhone-16,top,unknown,False,100,431.5,8,385,iPhone-16/top-demo-open.png,iPhone-16/top-demo.json
+iPhone 16 Plus,iPhone-16-Plus,compact,compact,True,8,458,8,422,iPhone-16-Plus/compact-demo-open.png,iPhone-16-Plus/compact-demo.json
+iPhone 16 Plus,iPhone-16-Plus,bottom,unknown,False,166,408.5,8,422,iPhone-16-Plus/bottom-demo-open.png,iPhone-16-Plus/bottom-demo.json
+iPhone 16 Plus,iPhone-16-Plus,top,unknown,False,100,471.5,8,422,iPhone-16-Plus/top-demo-open.png,iPhone-16-Plus/top-demo.json
+iPhone 16 Pro,iPhone-16-Pro,compact,compact,True,8,429,8,394,iPhone-16-Pro/compact-demo-open.png,iPhone-16-Pro/compact-demo.json
+iPhone 16 Pro,iPhone-16-Pro,bottom,unknown,False,166,381,8,394,iPhone-16-Pro/bottom-demo-open.png,iPhone-16-Pro/bottom-demo.json
+iPhone 16 Pro,iPhone-16-Pro,top,unknown,False,100,444,8,394,iPhone-16-Pro/top-demo-open.png,iPhone-16-Pro/top-demo.json
+iPhone 16 Pro Max,iPhone-16-Pro-Max,compact,compact,True,8,470,8,432,iPhone-16-Pro-Max/compact-demo-open.png,iPhone-16-Pro-Max/compact-demo.json
+iPhone 16 Pro Max,iPhone-16-Pro-Max,bottom,unknown,False,166,422,8,432,iPhone-16-Pro-Max/bottom-demo-open.png,iPhone-16-Pro-Max/bottom-demo.json
+iPhone 16 Pro Max,iPhone-16-Pro-Max,top,unknown,False,100,485,8,432,iPhone-16-Pro-Max/top-demo-open.png,iPhone-16-Pro-Max/top-demo.json
+iPhone 16e,iPhone-16e,compact,compact,True,8,414,8,382,iPhone-16e/compact-demo-open.png,iPhone-16e/compact-demo.json
+iPhone 16e,iPhone-16e,bottom,unknown,False,160,361.5,8,382,iPhone-16e/bottom-demo-open.png,iPhone-16e/bottom-demo.json
+iPhone 16e,iPhone-16e,top,unknown,False,100,421.5,8,382,iPhone-16e/top-demo-open.png,iPhone-16e/top-demo.json
+iPhone 17,iPhone-17,compact,compact,True,8,429,8,394,iPhone-17/compact-demo-open.png,iPhone-17/compact-demo.json
+iPhone 17,iPhone-17,bottom,unknown,False,166,381,8,394,iPhone-17/bottom-demo-open.png,iPhone-17/bottom-demo.json
+iPhone 17,iPhone-17,top,unknown,False,100,444,8,394,iPhone-17/top-demo-open.png,iPhone-17/top-demo.json
+iPhone 17 Pro,iPhone-17-Pro,compact,compact,True,8,429,8,394,iPhone-17-Pro/compact-demo-open.png,iPhone-17-Pro/compact-demo.json
+iPhone 17 Pro,iPhone-17-Pro,bottom,unknown,False,166,381,8,394,iPhone-17-Pro/bottom-demo-open.png,iPhone-17-Pro/bottom-demo.json
+iPhone 17 Pro,iPhone-17-Pro,top,unknown,False,100,444,8,394,iPhone-17-Pro/top-demo-open.png,iPhone-17-Pro/top-demo.json
+iPhone 17 Pro Max,iPhone-17-Pro-Max,compact,compact,True,8,470,8,432,iPhone-17-Pro-Max/compact-demo-open.png,iPhone-17-Pro-Max/compact-demo.json
+iPhone 17 Pro Max,iPhone-17-Pro-Max,bottom,unknown,False,166,422,8,432,iPhone-17-Pro-Max/bottom-demo-open.png,iPhone-17-Pro-Max/bottom-demo.json
+iPhone 17 Pro Max,iPhone-17-Pro-Max,top,unknown,False,100,485,8,432,iPhone-17-Pro-Max/top-demo-open.png,iPhone-17-Pro-Max/top-demo.json
+iPhone 17e,iPhone-17e,compact,compact,True,8,414,8,382,iPhone-17e/compact-demo-open.png,iPhone-17e/compact-demo.json
+iPhone 17e,iPhone-17e,bottom,unknown,False,160,361.5,8,382,iPhone-17e/bottom-demo-open.png,iPhone-17e/bottom-demo.json
+iPhone 17e,iPhone-17e,top,unknown,False,100,421.5,8,382,iPhone-17e/top-demo-open.png,iPhone-17e/top-demo.json
+iPhone Air,iPhone-Air,compact,compact,True,8,448,8,412,iPhone-Air/compact-demo-open.png,iPhone-Air/compact-demo.json
+iPhone Air,iPhone-Air,bottom,unknown,False,166,403,8,412,iPhone-Air/bottom-demo-open.png,iPhone-Air/bottom-demo.json
+iPhone Air,iPhone-Air,top,unknown,False,100,466,8,412,iPhone-Air/top-demo-open.png,iPhone-Air/top-demo.json
+iPhone SE (2nd generation),iPhone-SE--2nd-generation-,compact,compact,True,8,325.5,8,367,iPhone-SE--2nd-generation-/compact-demo-open.png,iPhone-SE--2nd-generation-/compact-demo.json
+iPhone SE (2nd generation),iPhone-SE--2nd-generation-,bottom,unknown,False,160.03125,259.484375,8,367,iPhone-SE--2nd-generation-/bottom-demo-open.png,iPhone-SE--2nd-generation-/bottom-demo.json
+iPhone SE (2nd generation),iPhone-SE--2nd-generation-,top,unknown,False,100.03125,319.484375,8,367,iPhone-SE--2nd-generation-/top-demo-open.png,iPhone-SE--2nd-generation-/top-demo.json
+iPhone SE (3rd generation),iPhone-SE-3rd-generation,compact,compact,True,8,325.5,8,367,iPhone-SE-3rd-generation/compact-demo-open.png,iPhone-SE-3rd-generation/compact-demo.json
+iPhone SE (3rd generation),iPhone-SE-3rd-generation,bottom,unknown,False,160.03125,259.484375,8,367,iPhone-SE-3rd-generation/bottom-demo-open.png,iPhone-SE-3rd-generation/bottom-demo.json
+iPhone SE (3rd generation),iPhone-SE-3rd-generation,top,unknown,False,100.03125,319.484375,8,367,iPhone-SE-3rd-generation/top-demo-open.png,iPhone-SE-3rd-generation/top-demo.json

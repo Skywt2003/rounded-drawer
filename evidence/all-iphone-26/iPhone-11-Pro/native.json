@@ -1,0 +1,15 @@
+{
+  "logicalHeight" : 812,
+  "logicalWidth" : 375,
+  "nativeHeight" : 2436,
+  "nativeScale" : 3,
+  "nativeWidth" : 1125,
+  "safeArea" : {
+    "bottom" : 34,
+    "left" : 0,
+    "right" : 0,
+    "top" : 44
+  },
+  "scale" : 3,
+  "systemVersion" : "26.5"
+}

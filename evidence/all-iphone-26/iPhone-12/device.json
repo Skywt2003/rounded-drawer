@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 12",
+    "type": "iPhone-12",
+    "width": 390,
+    "height": 844,
+    "dpr": 3
+  },
+  "udid": "40A1C8C6-8935-4185-B7D8-73346BF91224",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 844,
+    "logicalWidth": 390,
+    "nativeHeight": 2532,
+    "nativeScale": 3,
+    "nativeWidth": 1170,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 47
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone SE (2nd generation)",
+    "type": "iPhone-SE--2nd-generation-",
+    "width": 375,
+    "height": 667,
+    "dpr": 2
+  },
+  "udid": "E506D8CE-FB9F-479B-9551-DDD4A0885C4B",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 667,
+    "logicalWidth": 375,
+    "nativeHeight": 1334,
+    "nativeScale": 2,
+    "nativeWidth": 750,
+    "safeArea": {
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "top": 20
+    },
+    "scale": 2,
+    "systemVersion": "26.5"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 14 Pro",
+    "type": "iPhone-14-Pro",
+    "width": 393,
+    "height": 852,
+    "dpr": 3
+  },
+  "udid": "2E4D2601-3C2E-4C23-8568-5C4D2456DC2C",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 852,
+    "logicalWidth": 393,
+    "nativeHeight": 2556,
+    "nativeScale": 3,
+    "nativeWidth": 1179,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 59
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

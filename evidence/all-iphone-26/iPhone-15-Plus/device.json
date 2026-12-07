@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 15 Plus",
+    "type": "iPhone-15-Plus",
+    "width": 430,
+    "height": 932,
+    "dpr": 3
+  },
+  "udid": "D4AFE793-B2FC-4FA4-981B-4BA67FEFDCA3",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 932,
+    "logicalWidth": 430,
+    "nativeHeight": 2796,
+    "nativeScale": 3,
+    "nativeWidth": 1290,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 59
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone Air",
+    "type": "iPhone-Air",
+    "width": 420,
+    "height": 912,
+    "dpr": 3
+  },
+  "udid": "F5E689D5-C8C6-4BF4-A697-E5D1319C6C5C",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 912,
+    "logicalWidth": 420,
+    "nativeHeight": 2736,
+    "nativeScale": 3,
+    "nativeWidth": 1260,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 68
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

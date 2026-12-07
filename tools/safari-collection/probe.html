@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Safari data collection</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#e9ecf0;color:#17212d;font:13px system-ui}body{min-height:300vh;position:relative}body.locked{min-height:100dvh;height:100dvh;overflow:hidden}h1{font-size:18px;margin:12px 38px}main{padding:0 38px}pre{white-space:pre-wrap;font-size:11px}#markers{position:absolute;inset:0;overflow:hidden;pointer-events:none}.marker{position:absolute;left:12px;width:8px;height:6px;background:#ff00db}.marker i{position:absolute;left:8px;width:7px;height:6px;display:block}.marker span{position:absolute;left:17px;top:-5px;font-size:9px;color:#17212d}.measure{position:absolute;visibility:hidden;pointer-events:none;width:0;height:0}html.locked{overflow:hidden}
+</style>
+<div id="markers"></div><h1>Safari viewport collection</h1><main><p id="status"></p><pre id="data"></pre><p>Scroll naturally to collapse toolbar.</p></main>
+<script type="module">
+const params=new URLSearchParams(location.search);
+const id=params.get('run')??'preview';
+const locked=params.get('layout')==='locked';
+if(params.get('cover')==='no')document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1';
+if(locked){document.documentElement.classList.add('locked');document.body.classList.add('locked')}
+const holders={};
+for(const unit of ['sv','lv','dv','v']) for(const axis of ['h','w']) {
+  const key=unit+axis; const element=document.createElement('div'); element.className='measure'; element.style[axis==='h'?'height':'width']='100'+key; document.body.append(element); holders[key]=[element,axis==='h'?'height':'width'];
+}
+for(const prefix of ['safe-area-inset','safe-area-max-inset']) for(const side of ['top','bottom','left','right']){
+ const key=prefix+'-'+side; const element=document.createElement('div');element.className='measure';element.style.height='env('+key+', 9999px)';document.body.append(element);holders[key]=[element,'height'];
+}
+const markers=document.querySelector('#markers');
+for(let y=24,i=0;y<3600;y+=100,i++){const m=document.createElement('div');m.className='marker';m.style.top=y+'px';m.innerHTML='<i style="background:rgb('+(i*7)+',255,0)"></i><span>'+y+'</span>';markers.append(m)}
+function snapshot(){
+ const v=window.visualViewport;
+ const doc=document.documentElement;
+ const measured=Object.fromEntries(Object.entries(holders).map(([key,[el,axis]])=>{const n=el.getBoundingClientRect()[axis];return [key,n===9999?null:n]}));
+ return {run:id,timestamp:new Date().toISOString(),locked,cover:params.get('cover')!=='no',userAgent:navigator.userAgent,platform:navigator.platform,language:navigator.language,standalone:navigator.standalone??null,browserMode:matchMedia('(display-mode: browser)').matches,
+ screen:{width:screen.width,height:screen.height,availWidth:screen.availWidth,availHeight:screen.availHeight,orientation:screen.orientation?.type??null,angle:screen.orientation?.angle??null},dpr:devicePixelRatio,portrait:matchMedia('(orientation: portrait)').matches,
+ inner:{width:innerWidth,height:innerHeight},outer:{width:outerWidth,height:outerHeight},client:{width:doc.clientWidth,height:doc.clientHeight},scroll:{x:scrollX,y:scrollY,width:doc.scrollWidth,height:doc.scrollHeight},visual:v?{width:v.width,height:v.height,offsetLeft:v.offsetLeft,offsetTop:v.offsetTop,pageLeft:v.pageLeft,pageTop:v.pageTop,scale:v.scale}:null,bodyRect:document.body.getBoundingClientRect().toJSON(),...measured};
+}
+let busy=false;
+async function report(){
+ const d=snapshot();document.querySelector('#status').textContent=id+' / '+(locked?'locked':'scrollable');document.querySelector('#data').textContent=JSON.stringify({screen:d.screen,inner:d.inner,visual:d.visual,svh:d.svh,lvh:d.lvh,dvh:d.dvh,scroll:d.scroll},null,1);
+ if(busy||id==='preview')return;busy=true;
+ try{await fetch('/sample',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true});}catch(e){document.querySelector('#status').textContent+=' (send failed)'}finally{busy=false}
+}
+report();setInterval(report,500);addEventListener('resize',report);addEventListener('scroll',report);visualViewport?.addEventListener('resize',report);
+</script>
+</html>

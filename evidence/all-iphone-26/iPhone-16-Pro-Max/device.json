@@ -1,0 +1,27 @@
+{
+  "model": {
+    "name": "iPhone 16 Pro Max",
+    "type": "iPhone-16-Pro-Max",
+    "width": 440,
+    "height": 956,
+    "dpr": 3
+  },
+  "udid": "7C2612A0-A1B4-482C-9858-51A7A6B1D310",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+  "build": "23F77",
+  "native": {
+    "logicalHeight": 956,
+    "logicalWidth": 440,
+    "nativeHeight": 2868,
+    "nativeScale": 3,
+    "nativeWidth": 1320,
+    "safeArea": {
+      "bottom": 34,
+      "left": 0,
+      "right": 0,
+      "top": 62
+    },
+    "scale": 3,
+    "systemVersion": "26.5"
+  }
+}

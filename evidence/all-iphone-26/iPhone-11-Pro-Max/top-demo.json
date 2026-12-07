@@ -1,0 +1,129 @@
+{
+  "groundTruth": "Top",
+  "closed": {
+    "run": "iPhone-11-Pro-Max-1796601644-top-demo",
+    "kind": "demo",
+    "timestamp": "2026-12-07T00:06:26.070Z",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+    "screen": {
+      "width": 414,
+      "height": 896
+    },
+    "dpr": 3,
+    "mode": "unknown",
+    "underToolbar": false,
+    "open": false,
+    "trigger": {
+      "x": 133.484375,
+      "y": 311,
+      "width": 147.03125,
+      "height": 44,
+      "top": 311,
+      "right": 280.515625,
+      "bottom": 355,
+      "left": 133.484375
+    },
+    "close": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "popup": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "visibility": "hidden",
+    "transform": "none",
+    "path": "",
+    "diagnostics": [
+      "Inferred model\niPhone XS Max / iPhone 11 Pro Max\n",
+      "Safari\nYes\n",
+      "Safari toolbar mode\nUnknown\n",
+      "Under-toolbar rendering\nNo\n"
+    ],
+    "visual": {
+      "width": 414,
+      "height": 700,
+      "pageTop": 0
+    },
+    "serverTimestamp": 1796601986.0813298
+  },
+  "opened": {
+    "run": "iPhone-11-Pro-Max-1796601644-top-demo",
+    "kind": "demo",
+    "timestamp": "2026-12-07T00:06:30.381Z",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+    "screen": {
+      "width": 414,
+      "height": 896
+    },
+    "dpr": 3,
+    "mode": "unknown",
+    "underToolbar": false,
+    "open": true,
+    "trigger": {
+      "x": 133.484375,
+      "y": 311,
+      "width": 147.03125,
+      "height": 44,
+      "top": 311,
+      "right": 280.515625,
+      "bottom": 355,
+      "left": 133.484375
+    },
+    "close": {
+      "x": 347,
+      "y": 357,
+      "width": 44,
+      "height": 44,
+      "top": 357,
+      "right": 391,
+      "bottom": 401,
+      "left": 347
+    },
+    "popup": {
+      "x": 8,
+      "y": 342,
+      "width": 398,
+      "height": 350,
+      "top": 342,
+      "right": 406,
+      "bottom": 692,
+      "left": 8
+    },
+    "visibility": "visible",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "path": "M43 0 L355 0 C384.75 0 398 13.25 398 43 L398 307 C398 336.75 384.75 350 355 350 L43 350 C13.25 350 0 336.75 0 307 L0 43 C0 13.25 13.25 0 43 0 Z",
+    "diagnostics": [
+      "Inferred model\niPhone XS Max / iPhone 11 Pro Max\n",
+      "Safari\nYes\n",
+      "Safari toolbar mode\nUnknown\n",
+      "Under-toolbar rendering\nNo\n"
+    ],
+    "visual": {
+      "width": 414,
+      "height": 700,
+      "pageTop": 0
+    },
+    "serverTimestamp": 1796601990.390972
+  },
+  "estimatedScreenBoundsFromMeasuredOrigin": {
+    "top": 446,
+    "bottom": 796,
+    "left": 8,
+    "right": 406,
+    "bottomGap": 100
+  },
+  "maskedScreenshot": "top-demo-open.png"
+}
