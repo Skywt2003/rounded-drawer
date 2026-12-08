@@ -14,13 +14,13 @@ pnpm test
 pnpm build
 ```
 
-The internal dev domain is http://drawer-test.dev.skywt/ and Vite uses port 4345. The static build in `dist/` includes the demo, device data pages and [Safari toolbar probe](toolbar-probe.html?locked).
+The internal dev domain is http://drawer-test.dev.skywt/ and Vite uses port 4345. The static build in `dist/` includes the demo and [Safari toolbar probe](toolbar-probe.html?locked).
 
 ## Current demo
 
 The main page retains the original SVG geometry and absolute root document placement in eligible Compact, Bottom and Top Safari, and uses a viewport-clipped fallback for other browsers. Base UI handles focus, dismissal, and swipe interaction. Its transform transition samples the measured 400/42 spring as a CSS easing.
 
-The UI lists inferred iPhone model candidates, Safari UA classification, inferred toolbar mode, and whether under-toolbar rendering is enabled. The eligibility adapter (`src/lib/detection.ts`) requires a known model corner profile (including square screens), Safari, and one of the three recognized toolbar modes. Non-Safari is not applicable; Safari with unmatched geometry is unknown. Compact, Bottom and Top are inferred from both measured viewport bounds for the known screen profile. The dataset is published on /devices, with a separate raw-data page for each of the 31 measured models. The `?top=…` override affects only an already eligible screen-relative layout. Append `?record` to run three drawer cycles automatically.
+The UI lists inferred iPhone model candidates, Safari UA classification, inferred toolbar mode, and whether under-toolbar rendering is enabled. The eligibility adapter (`src/lib/detection.ts`) requires a known model corner profile (including square screens), Safari, and one of the three recognized toolbar modes. Non-Safari is not applicable; Safari with unmatched geometry is unknown. Compact, Bottom and Top are inferred from both measured viewport bounds for the known screen profile. The raw dataset for all 31 measured models is retained in the repository under `evidence/all-iphone-26/`. The `?top=…` override affects only an already eligible screen-relative layout. Append `?record` to run three drawer cycles automatically.
 
 Theme follows the system by default, with light/dark overrides, and language defaults to Chinese for a Chinese locale and English otherwise. Both choices persist in localStorage. The dark theme's main fills were sampled from a separate native UIKit app on the iPhone 17 Pro simulator (iOS 26.5): background `#1c1c1e`, drawer `#2e2e2f`, close control `#232324`. [Closed sample](evidence/drawer-dark-closed.png) and [open sample](evidence/drawer-dark-open.png). These are sampled surface colors, not a reproduction of the native Liquid Glass material.
 
@@ -37,7 +37,6 @@ Verified the React demo itself on iPhone 17 Pro / iOS 26.5 Simulator Safari Comp
 │   ├── toolbar-probe.ts             Browser viewport measurement
 │   ├── locales.ts                  Localized strings
 │   ├── components/                  Drawer and preference controls
-│   ├── pages/                       Device measurement pages
 │   └── lib/                         Browser detection, geometry and spring functions
 ├── tests/                           Node regression tests
 ├── tools/
@@ -48,7 +47,7 @@ Verified the React demo itself on iPhone 17 Pro / iOS 26.5 Simulator Safari Comp
 ├── package.json, pnpm-lock.yaml      Dependencies and scripts
 ├── pnpm-workspace.yaml               pnpm install configuration
 ├── tsconfig.json                    Strict TypeScript configuration
-└── vite.config.ts                   Build entries and device data publishing
+└── vite.config.ts                   Build entries
 ```
 
 The HTML entry points live at the root so the demo and toolbar probe URLs work in development and static builds.
@@ -85,7 +84,7 @@ blue values: light `#0088ff`, dark `#0091ff`.
 
 The new classification is based on iOS 26.5 simulator geometry, with one
 physical iPhone 12 mini Compact sample previously recorded on iOS 27.2.1.
-The complete raw evidence is available on `/devices`, including native
+The complete raw evidence is available in [evidence/all-iphone-26/](evidence/all-iphone-26/), including native
 measurements, corner fits and samples, viewport records, drawer validations,
 raw time series, and screenshot links.
 

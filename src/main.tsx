@@ -1,12 +1,10 @@
-import { useLayoutEffect, useEffect, useState, lazy, Suspense } from 'react';
+import { useLayoutEffect, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { detectEnvironment } from './lib/detection.ts';
 import { PreferenceTabs, usePreference, useTheme, type Theme } from './components/preferences.tsx';
 import { messages, type Language } from './locales.ts';
 import { DemoDrawer } from './components/demo-drawer.tsx';
 import './styles.css';
-
-const DevicesPage = lazy(() => import('./pages/devices.tsx'));
 
 function ThemeIcon({ kind }: { kind: Theme }) {
   return <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -19,9 +17,7 @@ function ThemeIcon({ kind }: { kind: Theme }) {
 function App() {
   const [theme, setTheme] = usePreference<Theme>('drawer-theme', ['system', 'light', 'dark'], 'system');
   const [lang, setLang] = usePreference<Language>('drawer-language', ['zh', 'en'], navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
-  const path = location.pathname;
-  const devicePage = path === '/devices' || path.startsWith('/devices/');
-  const [env, setEnv] = useState(() => devicePage ? null : detectEnvironment());
+  const [env, setEnv] = useState(detectEnvironment);
   useTheme(theme);
   const t = messages[lang];
   useEffect(() => {
@@ -36,7 +32,6 @@ function App() {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   }, [lang]);
   useEffect(() => {
-    if (devicePage) return;
     const refresh = () => setEnv(detectEnvironment());
     refresh();
     addEventListener('resize', refresh);
@@ -51,7 +46,6 @@ function App() {
     };
   }, []);
   useLayoutEffect(() => {
-    if (!env) return;
     const root = document.documentElement;
     root.classList.toggle('drawer-under-toolbar', env.underToolbar);
     root.dataset.safariToolbarMode = env.mode;
@@ -59,7 +53,6 @@ function App() {
     root.style.setProperty('--visible-bottom', env.underToolbar && env.visibleBottom !== null ? env.visibleBottom + 'px' : '100dvh');
     root.style.setProperty('--half-screen', env.underToolbar ? env.device.height / 2 + 'px' : '50dvh');
   }, [env]);
-  if (!env) return <Suspense fallback={<main><p>{t.loading}</p></main>}><DevicesPage t={t} path={path}/></Suspense>;
   const boolean = (value: boolean) => <span className={value ? 'yes' : 'no'}>{value ? t.yes : t.no}</span>;
   return <main>
     <header><h1>{t.title}</h1></header>
@@ -73,7 +66,6 @@ function App() {
       </dl>
     </section>
     <DemoDrawer env={env} t={t}/>
-    <a className="devices-link" href="/devices">{t.devices}</a>
     <footer className="settings">
       <PreferenceTabs label={t.theme} value={theme} onChange={setTheme} options={[[ 'system', <ThemeIcon kind="system"/>, t.system ], ['light', <ThemeIcon kind="light"/>, t.light], ['dark', <ThemeIcon kind="dark"/>, t.dark]]}/>
       <PreferenceTabs label={t.language} value={lang} onChange={setLang} options={[[ 'en', 'En', 'English' ], ['zh', '中', '中文']]}/>
