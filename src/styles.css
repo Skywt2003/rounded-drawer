@@ -80,6 +80,6 @@ dd { min-width: 0; margin: 0; text-align: right; font-size: 14px; overflow-wrap:
   bottom: max(0px, var(--screen-bottom) - var(--inset) - var(--visible-bottom) + env(safe-area-inset-bottom, 0px));
 }
 .confirm-switch { display: flex; align-items: center; justify-content: center; }
-.confirm-button:active { filter: brightness(.9); }
+.open-button:active, .confirm-button:active { filter: brightness(.9); }
 @media (max-height: 620px) { main { padding-block: 12px; } .settings { padding-top: 12px; gap: 12px; } header { margin-bottom: 12px; } .diagnostics { margin-bottom: 12px; } dl > div { padding-block: 8px; } }
 @media (prefers-reduced-motion: reduce) { .drawer { transition: opacity 200ms ease-out; transform: none !important; } .drawer[data-starting-style], .drawer[data-ending-style] { opacity: 0; } }
