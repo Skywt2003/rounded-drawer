@@ -47,10 +47,10 @@ export function DemoDrawer({ env, t, description }: { env: ReturnType<typeof inf
       // touch reaches the input itself, allowing WebKit's native haptic tick.
       // Base UI still owns trigger registration, open/close and focus.
       <Drawer.Trigger nativeButton={false} aria-label={t.open} render={props => (
-        <label className="open-button open-switch haptic-switch">
+        <span className="open-button open-switch haptic-switch">
           <span aria-hidden="true">{t.open}</span>
           <input {...props} type="checkbox" switch="" checked={open} onChange={() => {}}/>
-        </label>
+        </span>
       )}/>
     ) : (
       <Drawer.Trigger className="open-button" onClick={() => {
@@ -73,10 +73,10 @@ export function DemoDrawer({ env, t, description }: { env: ReturnType<typeof inf
           <Drawer.Description className="drawer-description">{description}</Drawer.Description>
           {useNativeSwitch ? (
             <Drawer.Close nativeButton={false} aria-label={t.confirm} render={props => (
-              <label className="confirm-button confirm-switch haptic-switch">
+              <span className="confirm-button confirm-switch haptic-switch">
                 <span aria-hidden="true">{t.confirm}</span>
                 <input {...props} type="checkbox" switch="" checked={open} onChange={() => {}}/>
-              </label>
+              </span>
             )}/>
           ) : (
             <Drawer.Close className="confirm-button" onClick={() => {
