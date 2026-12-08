@@ -1,15 +1,15 @@
-// Unit-mass, zero-initial-velocity spring fitted to the native medium sheet.
-// The two roots correspond to stiffness 400 and damping 42.
-export const springDuration = 700;
-const r1 = -21 + Math.sqrt(41);
-const r2 = -21 - Math.sqrt(41);
+// Unit-mass spring fitted to the native medium sheet.
+export const drawerSpring = { type: 'spring', mass: 1, stiffness: 400, damping: 42 } as const;
 
-export function springProgress(ms: number) {
-  const t = ms / 1000;
-  return 1 - (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1);
+export interface SwipeSample { time: number; y: number }
+
+// Motion takes signed velocity in px/s. A stationary hold must not inherit
+// momentum from a move that occurred before the user paused.
+export function releaseVelocity(samples: SwipeSample[], time: number) {
+  const last = samples.at(-1);
+  const previous = samples.at(-2);
+  if (!last || !previous || time - last.time > 80) return 0;
+  const elapsed = last.time - previous.time;
+  if (elapsed <= 0 || elapsed > 80) return 0;
+  return (last.y - previous.y) * 1000 / elapsed;
 }
-
-// The CSS transition samples the same curve in both directions.
-export const springEasing = 'linear(' + Array.from({ length: 85 }, (_, i) =>
-  i === 84 ? '1' : springProgress(springDuration * i / 84).toFixed(7),
-).join(',') + ')';

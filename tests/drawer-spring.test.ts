@@ -1,18 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { springDuration, springEasing, springProgress } from '../src/lib/drawer-spring.ts';
+import { spring } from 'motion';
+import { drawerSpring, releaseVelocity } from '../src/lib/drawer-spring.ts';
 
-test('sampled CSS easing starts at rest and reaches the target monotonically', () => {
-  const samples = springEasing.slice('linear('.length, -1).split(',').map(Number);
-  assert.equal(samples.length, 85);
-  assert.equal(samples[0], 0);
-  assert.equal(samples.at(-1), 1);
-  for (let i = 1; i < samples.length; i++) {
-    assert.ok(samples[i] >= samples[i - 1]);
+test('Motion spring reproduces the fitted native zero-velocity response', () => {
+  const generator = spring({ ...drawerSpring, keyframes: [0, 464], velocity: 0 });
+  const r1 = -21 + Math.sqrt(41);
+  const r2 = -21 - Math.sqrt(41);
+  for (let ms = 0; ms <= 700; ms += 10) {
+    const t = ms / 1000;
+    const expected = 464 * (1 - (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1));
+    assert.ok(Math.abs(generator.next(ms).value - expected) < 0.5);
   }
-  for (let i = 0; i < samples.length - 1; i++) {
-    const expected = springProgress(springDuration * (i + 0.5) / (samples.length - 1));
-    const actual = (samples[i] + samples[i + 1]) / 2;
-    assert.ok(Math.abs(actual - expected) * 464 < 1.5);
-  }
+  assert.equal(generator.next(700).value, 464);
+});
+
+test('spring inherits release velocity even when it points away from the target', () => {
+  const generator = spring({ ...drawerSpring, keyframes: [40, 0], velocity: 400 });
+  assert.equal(generator.next(0).value, 40);
+  assert.ok(generator.next(8).value > 40);
+  assert.equal(generator.next(700).value, 0);
+});
+
+test('release velocity follows the most recent direction and expires after a pause', () => {
+  const samples = [{ time: 0, y: 0 }, { time: 20, y: 20 }, { time: 40, y: 10 }];
+  assert.equal(releaseVelocity(samples, 45), -500);
+  assert.equal(releaseVelocity(samples, 121), 0);
+  assert.equal(releaseVelocity([{ time: 20, y: 20 }], 25), 0);
 });

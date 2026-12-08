@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Drawer } from '@base-ui/react/drawer';
 import { drawerPath } from '../lib/drawer-geometry.ts';
-import { springEasing } from '../lib/drawer-spring.ts';
+import { useDrawerMotion } from './use-drawer-motion.ts';
 import type { inferEnvironment } from '../lib/detection.ts';
 import type { Messages } from '../locales.ts';
 
@@ -10,12 +10,23 @@ declare module 'react' {
     switch?: string;
   }
 }
-const popupStyle: CSSProperties & { '--spring-easing': string } = { '--spring-easing': springEasing };
 
 export function DemoDrawer({ env, t, description }: { env: ReturnType<typeof inferEnvironment>; t: Messages; description: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const openRef = useRef(false);
+  const setDrawerOpen = useCallback((next: boolean) => {
+    openRef.current = next;
+    setOpen(next);
+  }, []);
   const useNativeSwitch = /iPhone|iPod/.test(navigator.userAgent);
   const popup = useRef<HTMLDivElement>(null);
+  const [popupElement, setPopupElement] = useState<HTMLDivElement | null>(null);
+  const actions = useRef<Drawer.Root.Actions>(null);
+  const registerPopup = useCallback((element: HTMLDivElement | null) => {
+    popup.current = element;
+    setPopupElement(element);
+  }, []);
+  useDrawerMotion(popupElement, open, openRef, setDrawerOpen, actions);
   const [shape, setShape] = useState({width: 0, height: 0, path: ''});
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('drawer-open', open);
@@ -36,12 +47,15 @@ export function DemoDrawer({ env, t, description }: { env: ReturnType<typeof inf
     if (!new URLSearchParams(location.search).has('record')) return;
     const timers: number[] = [];
     for (let i = 0; i < 3; i++) {
-      timers.push(window.setTimeout(() => setOpen(true), 1800 + i * 3400));
-      timers.push(window.setTimeout(() => setOpen(false), 3600 + i * 3400));
+      timers.push(window.setTimeout(() => setDrawerOpen(true), 1800 + i * 3400));
+      timers.push(window.setTimeout(() => actions.current?.close(), 3600 + i * 3400));
     }
     return () => timers.forEach(clearTimeout);
-  }, []);
-  return <Drawer.Root open={open} onOpenChange={setOpen}>
+  }, [setDrawerOpen]);
+  return <Drawer.Root open={open} actionsRef={actions} onOpenChange={(next, details) => {
+    if (!next) details.preventUnmountOnClose();
+    setDrawerOpen(next);
+  }}>
     {useNativeSwitch ? (
       // The visible pill overlays a real native switch. A direct, trusted
       // touch reaches the input itself, allowing WebKit's native haptic tick.
@@ -62,7 +76,7 @@ export function DemoDrawer({ env, t, description }: { env: ReturnType<typeof inf
       <Drawer.Backdrop className="scrim"/>
       <Drawer.Viewport className="drawer-viewport">
         {/* Focus the container without scrolling the physical screen-aligned sheet into view. */}
-        <Drawer.Popup className="drawer" ref={popup} initialFocus={popup} style={popupStyle}>
+        <Drawer.Popup className="drawer" ref={registerPopup} initialFocus={popup}>
           <svg className="drawer-surface" aria-hidden="true" viewBox={'0 0 '+shape.width+' '+shape.height} preserveAspectRatio="none"><path d={shape.path}/></svg>
           <div className="drawer-header">
             <Drawer.Title className="drawer-title">{t.drawer}</Drawer.Title>
