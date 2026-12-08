@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Drawer } from '@base-ui/react/drawer';
 import { drawerPath } from '../lib/drawer-geometry.ts';
 import { springEasing } from '../lib/drawer-spring.ts';
@@ -12,7 +12,7 @@ declare module 'react' {
 }
 const popupStyle: CSSProperties & { '--spring-easing': string } = { '--spring-easing': springEasing };
 
-export function DemoDrawer({ env, t }: { env: ReturnType<typeof inferEnvironment>; t: Messages }) {
+export function DemoDrawer({ env, t, description }: { env: ReturnType<typeof inferEnvironment>; t: Messages; description: ReactNode }) {
   const [open, setOpen] = useState(false);
   const useNativeSwitch = /iPhone|iPod/.test(navigator.userAgent);
   const popup = useRef<HTMLDivElement>(null);
@@ -70,7 +70,7 @@ export function DemoDrawer({ env, t }: { env: ReturnType<typeof inferEnvironment
               <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><path d="M2.5 2.5L17.5 17.5M17.5 2.5L2.5 17.5"/></svg>
             </Drawer.Close>
           </div>
-          <Drawer.Description className="drawer-description">{env.underToolbar ? t.physicalDetail : t.viewportDetail}</Drawer.Description>
+          <Drawer.Description className="drawer-description">{description}</Drawer.Description>
           {useNativeSwitch ? (
             <Drawer.Close nativeButton={false} aria-label={t.confirm} render={props => (
               <label className="confirm-button confirm-switch haptic-switch">

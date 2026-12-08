@@ -54,8 +54,13 @@ function App() {
     root.style.setProperty('--half-screen', env.underToolbar ? env.device.height / 2 + 'px' : '50dvh');
   }, [env]);
   const boolean = (value: boolean) => <span className={value ? 'yes' : 'no'}>{value ? t.yes : t.no}</span>;
+  const feedbackUrl = `mailto:me@skywt.net?subject=${encodeURIComponent(t.feedbackSubject)}&body=${encodeURIComponent(t.feedbackBody.replace(/\n/g, '\r\n'))}`;
+  const supportHint = env.underToolbar ? null
+    : !env.device.isIPhone ? t.iPhoneRequired
+    : env.device.models.length === 0 ? <>{t.unknownModelPrefix}<a className="feedback-link" href={feedbackUrl}>{t.unknownModelFeedback}</a>{t.unknownModelSuffix}</>
+    : t.safariRequired;
   return <main>
-    <header><h1>{t.title}</h1></header>
+    <header><h1>{t.title}</h1><p>{t.intro}</p></header>
     <section className="diagnostics" aria-label={t.diagnostics}>
       <h2>{t.diagnostics}</h2>
       <dl>
@@ -64,9 +69,11 @@ function App() {
         <div><dt>{t.mode}</dt><dd>{t[env.mode]}</dd></div>
         <div><dt>{t.enabled}</dt><dd>{boolean(env.underToolbar)}</dd></div>
       </dl>
+      {supportHint && <p className="support-hint">{supportHint}</p>}
     </section>
-    <DemoDrawer env={env} t={t}/>
+    <DemoDrawer env={env} t={t} description={supportHint ?? t.physicalDetail}/>
     <footer className="settings">
+      <a className="feedback-link footer-feedback" href={feedbackUrl}>{t.sendFeedback}</a>
       <PreferenceTabs label={t.theme} value={theme} onChange={setTheme} options={[[ 'system', <ThemeIcon kind="system"/>, t.system ], ['light', <ThemeIcon kind="light"/>, t.light], ['dark', <ThemeIcon kind="dark"/>, t.dark]]}/>
       <PreferenceTabs label={t.language} value={lang} onChange={setLang} options={[[ 'en', 'En', 'English' ], ['zh', '中', '中文']]}/>
     </footer>
