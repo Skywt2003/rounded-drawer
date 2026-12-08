@@ -45,9 +45,13 @@ const compactTopInsets: Record<string, number | undefined> = {
   '440:956:3': 62, // 16 / 17 Pro Max
 };
 
-export function getSafariTopInset(device: InferredIPhone, { userAgent, portrait, largeViewportHeight = NaN }: SafariViewportMetrics) {
+export function getMobileSafariMajorVersion(userAgent: string) {
   // The iPhone OS token is frozen on iOS 26+. Read Safari's version instead.
-  const safariVersion = Number(/\bVersion\/(\d+)[\d.]* Mobile\/\S+ Safari\//.exec(userAgent)?.[1]);
+  return Number(/\bVersion\/(\d+)[\d.]* Mobile\/\S+ Safari\//.exec(userAgent)?.[1]);
+}
+
+export function getSafariTopInset(device: InferredIPhone, { userAgent, portrait, largeViewportHeight = NaN }: SafariViewportMetrics) {
+  const safariVersion = getMobileSafariMajorVersion(userAgent);
   if (!device.isIPhone || !portrait || !(safariVersion >= 26)) return null;
 
   const key = [device.width, device.height, device.dpr].join(':');

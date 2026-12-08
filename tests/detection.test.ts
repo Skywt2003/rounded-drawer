@@ -8,9 +8,21 @@ const metrics = {userAgent: safari, portrait: true, largeViewportHeight: 754, sm
 test('Compact match enables known corner profile with both required conditions', () => {
   const env = inferEnvironment(screen, metrics);
   assert.equal(env.underToolbar, true);
+  assert.equal(env.ios26OrAbove, true);
   assert.equal(env.mode, 'compact');
   assert.equal(env.topInset, 62);
   assert.ok(env.device.models.length > 1);
+});
+test('iOS 26 eligibility uses the Safari version instead of its frozen OS token', () => {
+  const old = inferEnvironment(screen, {...metrics, userAgent: safari.replace('Version/26.5', 'Version/18.7')});
+  assert.equal(old.safari, true);
+  assert.equal(old.ios26OrAbove, false);
+  assert.equal(old.underToolbar, false);
+  const chrome = inferEnvironment(screen, {...metrics, userAgent: safari.replace('OS 18_7', 'OS 26_0').replace('Version/', 'CriOS/')});
+  assert.equal(chrome.ios26OrAbove, true);
+  assert.equal(chrome.underToolbar, false);
+  const future = inferEnvironment(screen, {...metrics, userAgent: safari.replace('Version/26.5', 'Version/27.0')});
+  assert.equal(future.ios26OrAbove, true);
 });
 test('unsupported geometry and non-Safari fail closed', () => {
   for (const overrides of [{standalone: true}, {scale: 2}, {portrait: false}, {smallViewportHeight: 730}]) {

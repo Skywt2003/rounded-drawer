@@ -57,6 +57,7 @@ function App() {
   const feedbackUrl = `mailto:me@skywt.net?subject=${encodeURIComponent(t.feedbackSubject)}&body=${encodeURIComponent(t.feedbackBody.replace(/\n/g, '\r\n'))}`;
   const supportHint = env.underToolbar ? null
     : !env.device.isIPhone ? t.iPhoneRequired
+    : env.safari && !env.ios26OrAbove ? t.ios26Required
     : env.device.models.length === 0 ? <>{t.unknownModelPrefix}<a className="feedback-link" href={feedbackUrl}>{t.unknownModelFeedback}</a>{t.unknownModelSuffix}</>
     : t.safariRequired;
   return <main>
@@ -66,6 +67,7 @@ function App() {
       <dl>
         <div><dt>{t.model}</dt><dd>{env.device.models.length ? env.device.models.join(' / ') : env.device.isIPhone ? t.unknownPhone : t.unsupported}</dd></div>
         <div><dt>{t.safari}</dt><dd>{boolean(env.safari)}</dd></div>
+        <div><dt>{t.ios26}</dt><dd>{boolean(env.ios26OrAbove)}</dd></div>
         <div><dt>{t.mode}</dt><dd>{t[env.mode]}</dd></div>
         <div><dt>{t.enabled}</dt><dd>{boolean(env.underToolbar)}</dd></div>
       </dl>
