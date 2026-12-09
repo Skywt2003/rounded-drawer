@@ -1,28 +1,51 @@
 import samples from '../evidence/all-iphone-26/safari-viewport-samples.json' with { type: 'json' };
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { inferEnvironment, isSafari } from '../src/lib/detection.ts';
+import { inferEnvironment, isSafari } from '../packages/iphone-geometry/src/detection.ts';
+import { canRenderUnderToolbar } from '../packages/rounded-drawer/src/screen-alignment.ts';
 const safari = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) Version/26.5 Mobile/15E148 Safari/604.1';
 const screen = {width: 402, height: 874, dpr: 3};
 const metrics = {userAgent: safari, portrait: true, largeViewportHeight: 754, smallViewportHeight: 714, viewportWidth: 402, scale: 1, standalone: false};
 test('Compact match enables known corner profile with both required conditions', () => {
   const env = inferEnvironment(screen, metrics);
-  assert.equal(env.underToolbar, true);
+  assert.equal(canRenderUnderToolbar(env), true);
   assert.equal(env.ios26OrAbove, true);
   assert.equal(env.mode, 'compact');
+  assert.equal(env.duoMode, null);
+  assert.equal(env.screenWidth, 402);
+  assert.equal(env.screenHeight, 874);
+  assert.equal(env.landscape, false);
   assert.equal(env.topInset, 62);
   assert.equal(env.toolbarSideInset, 34);
+  assert.equal(env.toolbarWidth, env.device.width - 68);
   assert.ok(env.device.models.length > 1);
 });
+test('screen dimensions preserve the current orientation on ordinary devices', () => {
+  const env = inferEnvironment({width: 874, height: 402, dpr: 3}, {...metrics, portrait: false});
+  assert.equal(env.screenWidth, 874);
+  assert.equal(env.screenHeight, 402);
+  assert.equal(env.landscape, true);
+  assert.equal(env.device.width, 402);
+  assert.equal(env.device.height, 874);
+});
+test('Drawer screen alignment additionally requires corner data', () => {
+  const env = inferEnvironment(screen, metrics);
+  assert.equal(canRenderUnderToolbar({ ...env, hasCornerData: false }), false);
+  assert.equal(env.topInset, 62);
+  assert.equal(env.toolbarWidth, 334);
+  assert.equal(canRenderUnderToolbar({ ...env, topInset: null }), false);
+});
+
 test('iOS 26 eligibility uses the Safari version instead of its frozen OS token', () => {
   const old = inferEnvironment(screen, {...metrics, userAgent: safari.replace('Version/26.5', 'Version/18.7')});
-  assert.equal(old.safari, true);
+  assert.equal(old.isSafari, true);
   assert.equal(old.ios26OrAbove, false);
-  assert.equal(old.underToolbar, false);
+  assert.equal(canRenderUnderToolbar(old), false);
   assert.equal(old.toolbarSideInset, null);
+  assert.equal(old.toolbarWidth, null);
   const chrome = inferEnvironment(screen, {...metrics, userAgent: safari.replace('OS 18_7', 'OS 26_0').replace('Version/', 'CriOS/')});
   assert.equal(chrome.ios26OrAbove, true);
-  assert.equal(chrome.underToolbar, false);
+  assert.equal(canRenderUnderToolbar(chrome), false);
   assert.equal(chrome.toolbarSideInset, null);
   const future = inferEnvironment(screen, {...metrics, userAgent: safari.replace('Version/26.5', 'Version/27.0')});
   assert.equal(future.ios26OrAbove, true);
@@ -31,18 +54,20 @@ test('unsupported geometry and non-Safari fail closed', () => {
   for (const overrides of [{standalone: true}, {scale: 2}, {portrait: false}, {smallViewportHeight: 730}]) {
     const env = inferEnvironment(screen, {...metrics, ...overrides}, 0);
     assert.equal(env.mode, 'unknown');
-    assert.equal(env.underToolbar, false);
+    assert.equal(canRenderUnderToolbar(env), false);
     assert.equal(env.topInset, null);
     assert.equal(env.toolbarSideInset, null);
   }
   const other = inferEnvironment(screen, {...metrics, userAgent: safari.replace('Version/', 'CriOS/')});
-  assert.equal(other.safari, false);
+  assert.equal(other.isSafari, false);
   assert.equal(other.mode, 'not-applicable');
-  assert.equal(other.underToolbar, false);
+  assert.equal(canRenderUnderToolbar(other), false);
   assert.equal(other.toolbarSideInset, null);
   const unmatched = inferEnvironment({...screen, width: 401}, metrics);
-  assert.equal(unmatched.underToolbar, false);
+  assert.equal(canRenderUnderToolbar(unmatched), false);
   assert.equal(unmatched.toolbarSideInset, null);
+  assert.equal(unmatched.profile, null);
+  assert.equal(unmatched.hasCornerData, false);
 });
 test('desktop Safari is Safari, but not a known toolbar geometry', () => {
   assert.equal(isSafari('Mozilla/5.0 (Macintosh) Version/26.5 Safari/605.1.15'), true);
@@ -65,7 +90,7 @@ test('classifies all captured viewport states and enables all three recognized m
     });
     const expected = groundTruth.toLowerCase();
     assert.equal(env.mode, expected, `${model} ${state} ${expected}`);
-    assert.equal(env.underToolbar, true, `${model} ${state} eligibility`);
+    assert.equal(canRenderUnderToolbar(env), true, `${model} ${state} eligibility`);
     const matchingOffset = offsets.find(row => row[0] === model && row[2] === expected && row[3] === state);
     assert.ok(matchingOffset, `${model} ${state} offset sample`);
     assert.ok(env.topInset !== null);
@@ -74,6 +99,9 @@ test('classifies all captured viewport states and enables all three recognized m
     const measuredWidth = widths.find(row => row[0] === model && row[4] === expected);
     assert.ok(measuredWidth, `${model} ${expected} toolbar width sample`);
     assert.ok(env.toolbarSideInset !== null);
+    const expectedWidth = Number(measuredWidth[1]) - Number(measuredWidth[7]) - Number(measuredWidth[8]);
+    assert.ok(env.toolbarWidth !== null && Math.abs(env.toolbarWidth - expectedWidth) <= 1,
+      `${model} ${expected} toolbar width: ${env.toolbarWidth} != ${expectedWidth}`);
     for (const edge of measuredWidth.slice(7, 9)) {
       assert.ok(Math.abs(env.toolbarSideInset - Number(edge)) <= 0.5,
         `${model} ${state} ${expected} side inset: ${env.toolbarSideInset} != ${edge}`);
@@ -89,20 +117,21 @@ test('classifies all captured viewport states and enables all three recognized m
     smallViewportHeight: 580, largeViewportHeight: 617.65625, visualViewportHeight: 580};
 
   const cover = inferEnvironment(coverScreen, measured);
-  assert.equal(cover.mode, 'duo-cover-portrait');
-  assert.equal(cover.underToolbar, true);
+  assert.equal(cover.duoMode, 'cover-portrait');
+  assert.equal(canRenderUnderToolbar(cover), true);
   assert.equal(cover.screenWidth, 466);
-  assert.equal(cover.toolbarRail, 84);
+  assert.equal(cover.duoToolbarRail, 84);
   assert.equal(cover.topInset, 0);
-  assert.equal(cover.duoToolbar, 'bottom');
+  assert.equal(cover.mode, 'bottom');
 
   const topMetrics = {...measured, smallViewportHeight: 590,
     largeViewportHeight: 678, visualViewportHeight: 590};
   const topCover = inferEnvironment(coverScreen, topMetrics);
-  assert.equal(topCover.duoToolbar, 'top');
-  assert.equal(topCover.underToolbar, true);
+  assert.equal(topCover.mode, 'top');
+  assert.equal(topCover.duoMode, 'cover-portrait');
+  assert.equal(canRenderUnderToolbar(topCover), true);
   assert.equal(topCover.topInset, 88);
-  assert.equal(topCover.toolbarRail, 84);
+  assert.equal(topCover.duoToolbarRail, 84);
   assert.equal(inferEnvironment(coverScreen, {...topMetrics,
     visualViewportHeight: 616, visualViewportOffsetTop: 0}).topInset, 62);
 
@@ -111,22 +140,25 @@ test('classifies all captured viewport states and enables all three recognized m
     smallViewportHeight: 368, largeViewportHeight: 405.65625, visualViewportHeight: 368};
   const railRight = inferEnvironment(coverScreen, {...coverLandscape, orientation: 'landscape-secondary'});
   const railLeft = inferEnvironment(coverScreen, {...coverLandscape, orientation: 'landscape-primary'});
+  assert.equal(railRight.duoMode, 'cover-landscape');
+  assert.equal(railRight.mode, 'bottom');
   assert.equal(railRight.screenWidth, 678);
   assert.equal(railRight.screenHeight, 466);
-  assert.equal(railRight.toolbarRail, 84);
-  assert.equal(railRight.mirroredCover, false);
-  assert.equal(railLeft.mirroredCover, true);
+  assert.equal(railRight.duoToolbarRail, 84);
+  assert.equal(railRight.duoMirroredCover, false);
+  assert.equal(railLeft.duoMirroredCover, true);
+  assert.ok(railRight.profile && railLeft.profile && cover.profile);
   assert.deepEqual(railRight.profile.left, cover.profile.right);
   assert.deepEqual(railLeft.profile.right, cover.profile.left);
-  assert.equal(inferEnvironment(coverScreen, coverLandscape).underToolbar, false);
+  assert.equal(canRenderUnderToolbar(inferEnvironment(coverScreen, coverLandscape)), false);
 
   for (const orientation of ['landscape-primary', 'landscape-secondary'] as const) {
     const topLandscape = inferEnvironment(coverScreen, {...coverLandscape, orientation,
       smallViewportHeight: 378, largeViewportHeight: 466, visualViewportHeight: 378});
-    assert.equal(topLandscape.duoToolbar, 'top');
+    assert.equal(topLandscape.mode, 'top');
     assert.equal(topLandscape.topInset, 88);
-    assert.equal(topLandscape.underToolbar, true);
-    assert.equal(topLandscape.mirroredCover, orientation === 'landscape-primary');
+    assert.equal(canRenderUnderToolbar(topLandscape), true);
+    assert.equal(topLandscape.duoMirroredCover, orientation === 'landscape-primary');
   }
 
 
@@ -134,27 +166,32 @@ test('classifies all captured viewport states and enables all three recognized m
   const innerMetrics = {...measured, portrait: false, viewportWidth: 951,
     smallViewportHeight: 537, largeViewportHeight: 620, visualViewportHeight: 537};
   const inner = inferEnvironment(coverScreen, innerMetrics);
-  assert.equal(inner.mode, 'duo-inner-landscape');
-  assert.equal(inner.underToolbar, true);
+  assert.equal(inner.duoMode, 'inner-landscape');
+  assert.equal(inner.mode, 'top');
+  assert.equal(canRenderUnderToolbar(inner), true);
   assert.equal(inner.topInset, 132);
-  assert.equal(inner.toolbarRail, 0);
+  assert.equal(inner.duoToolbarRail, 0);
   assert.equal(inner.screenHeight, 669);
-  assert.equal(inner.profile.id, 'iPhone Duo (inner screen)');
+  assert.equal(inner.profile?.id, 'iPhone Duo (inner screen)');
   assert.equal(inferEnvironment(innerScreen, {...innerMetrics, visualViewportHeight: 620}).topInset, 49);
 
   const portrait = inferEnvironment(coverScreen, {...measured, viewportWidth: 669,
     smallViewportHeight: 818.984375, largeViewportHeight: 902, visualViewportHeight: 818.984375});
-  assert.equal(portrait.mode, 'duo-inner-portrait');
-  assert.equal(portrait.underToolbar, true);
+  assert.equal(portrait.duoMode, 'inner-portrait');
+  assert.equal(portrait.mode, 'top');
+  assert.equal(canRenderUnderToolbar(portrait), true);
   assert.equal(portrait.screenHeight, 951);
   assert.equal(portrait.topInset, 132.015625);
 
   // Unmeasured windows and unstable geometry stay clipped to their own viewport.
   const split = inferEnvironment(innerScreen, {...measured, viewportWidth: 385,
     smallViewportHeight: 571, largeViewportHeight: 609});
-  assert.equal(split.mode, 'duo-inner-window');
-  assert.equal(split.underToolbar, false);
-  assert.equal(inferEnvironment(coverScreen, {...measured, scale: 1.2}).underToolbar, false);
+  assert.equal(split.duoMode, 'inner-window');
+  assert.equal(split.mode, 'unknown');
+  assert.equal(split.screenWidth, 951);
+  assert.equal(split.screenHeight, 669);
+  assert.equal(canRenderUnderToolbar(split), false);
+  assert.equal(canRenderUnderToolbar(inferEnvironment(coverScreen, {...measured, scale: 1.2})), false);
   assert.equal(inferEnvironment(coverScreen, {...innerMetrics, viewportWidth: 867}).mode, 'unknown');
-  assert.equal(inferEnvironment(coverScreen, {...innerMetrics, visualViewportHeight: 669}).underToolbar, false);
+  assert.equal(canRenderUnderToolbar(inferEnvironment(coverScreen, {...innerMetrics, visualViewportHeight: 669})), false);
 }

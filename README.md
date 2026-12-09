@@ -2,6 +2,15 @@
 
 This drawer renders beneath the toolbar in iOS Safari, perfectly matching the iPhone’s screen corners at the bottom and mimicking the style of a native iOS sheet. Give it a try!
 
+## Packages
+
+This pnpm workspace contains two independently versioned packages:
+
+- [iphone-geometry](packages/iphone-geometry/README.md) — iPhone model inference, screen corner data, Safari toolbar and viewport geometry.
+- [rounded-drawer](packages/rounded-drawer/README.md) — React component, SVG shape, styles and gesture animation. It depends on iphone-geometry.
+
+`pnpm build:packages` builds the npm distributions; `pnpm build` also builds the demo. The root [registry.json](registry.json) describes the shadcn installation using the same Drawer source and iphone-geometry as an npm dependency. Installation from public npm or GitHub requires publishing the packages/repository first.
+
 ## Supported iPhones
 
 Requires iOS 26 or later and a recognized Safari tab bar layout.

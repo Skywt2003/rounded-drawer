@@ -57,9 +57,6 @@ export function inferIPhone({ userAgent, width, height, dpr }: ScreenMetrics & {
     dpr,
     radius: radii.length ? Math.max(...radii) : null,
     radiusCandidates: radii,
-    modelStatus: !isIPhone ? 'unsupported' : models.length === 0 ? 'unknown' :
-      models.length === 1 ? 'unique-profile' : 'ambiguous',
-    radiusStatus: radii.length === 0 ? 'unknown' : radii.length === 1 ? 'shared-profile' : 'estimated',
   };
 }
 

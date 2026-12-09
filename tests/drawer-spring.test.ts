@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spring } from 'motion';
-import { drawerSpring, releaseVelocity } from '../src/lib/drawer-spring.ts';
+import { drawerSpring, releaseVelocity } from '../packages/rounded-drawer/src/drawer-spring.ts';
 
 test('Motion spring reproduces the fitted native zero-velocity response', () => {
   const generator = spring({ ...drawerSpring, keyframes: [0, 464], velocity: 0 });

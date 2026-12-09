@@ -1,6 +1,8 @@
 import { useLayoutEffect, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { detectEnvironment } from './lib/detection.ts';
+import { detectEnvironment, subscribeEnvironment } from 'iphone-geometry';
+import { RoundedDrawerProvider, canRenderUnderToolbar } from 'rounded-drawer';
+import 'rounded-drawer/style.css';
 import { PreferenceTabs, usePreference, useTheme, type Theme } from './components/preferences.tsx';
 import { messages, type Language } from './locales.ts';
 import { DemoDrawer } from './components/demo-drawer.tsx';
@@ -17,7 +19,9 @@ function ThemeIcon({ kind }: { kind: Theme }) {
 function App() {
   const [theme, setTheme] = usePreference<Theme>('drawer-theme', ['system', 'light', 'dark'], 'system');
   const [lang, setLang] = usePreference<Language>('drawer-language', ['zh', 'en'], navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
-  const [env, setEnv] = useState(detectEnvironment);
+  const top = new URLSearchParams(location.search).get('top');
+  const override = top?.trim() ? Number(top) : NaN;
+  const [env, setEnv] = useState(() => detectEnvironment(override));
   useTheme(theme);
   const t = messages[lang];
   useEffect(() => {
@@ -31,80 +35,35 @@ function App() {
   useLayoutEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   }, [lang]);
-  useEffect(() => {
-    const refresh = () => setEnv(detectEnvironment());
-    refresh();
-    addEventListener('resize', refresh);
-    addEventListener('pageshow', refresh);
-    screen.orientation?.addEventListener('change', refresh);
-    visualViewport?.addEventListener('resize', refresh);
-    visualViewport?.addEventListener('scroll', refresh);
-    return () => {
-      removeEventListener('resize', refresh);
-      removeEventListener('pageshow', refresh);
-      screen.orientation?.removeEventListener('change', refresh);
-      visualViewport?.removeEventListener('resize', refresh);
-      visualViewport?.removeEventListener('scroll', refresh);
-    };
-  }, []);
-  useLayoutEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('drawer-under-toolbar', env.underToolbar);
-    root.dataset.safariToolbarMode = env.mode;
-    root.toggleAttribute('data-duo-left-rail', env.underToolbar && env.mirroredCover);
-    root.style.setProperty('--screen-bottom', env.topInset !== null ? (env.screenHeight - env.topInset) + 'px' : '100dvh');
-    root.style.setProperty('--screen-width', env.screenWidth !== null ? env.screenWidth + 'px' : '100%');
-    root.style.setProperty('--left-rail', (env.mirroredCover ? env.toolbarRail : 0) + 'px');
-    root.style.setProperty('--right-rail', (env.mirroredCover ? 0 : env.toolbarRail) + 'px');
-    root.style.setProperty('--visible-bottom', env.underToolbar && env.visibleBottom !== null ? env.visibleBottom + 'px' : '100dvh');
-    root.style.setProperty('--half-screen', env.underToolbar ? env.screenHeight / 2 + 'px' : '50dvh');
-    if (env.toolbarSideInset !== null) root.style.setProperty('--toolbar-side-inset', env.toolbarSideInset + 'px');
-    else root.style.removeProperty('--toolbar-side-inset');
-  }, [env]);
-  useLayoutEffect(() => {
-    if (!env.underToolbar || !env.mirroredCover) return;
-    // WebKit can scroll the RTL root to its negative overflow after rotation.
-    // The independent content scroller does not need document-level x scroll.
-    const alignOrigin = () => {
-      if (Math.abs(window.scrollX) > 0.5) {
-        window.scrollTo({left: 0, top: window.scrollY, behavior: 'instant'});
-      }
-    };
-    alignOrigin();
-    window.addEventListener('scroll', alignOrigin, {passive: true});
-    visualViewport?.addEventListener('scroll', alignOrigin);
-    return () => {
-      window.removeEventListener('scroll', alignOrigin);
-      visualViewport?.removeEventListener('scroll', alignOrigin);
-    };
-  }, [env.underToolbar, env.mirroredCover]);
+  useEffect(() => subscribeEnvironment(setEnv, override), [override]);
   const boolean = (value: boolean) => <span className={value ? 'yes' : 'no'}>{value ? t.yes : t.no}</span>;
   const feedbackUrl = `mailto:me@skywt.net?subject=${encodeURIComponent(t.feedbackSubject)}&body=${encodeURIComponent(t.feedbackBody.replace(/\n/g, '\r\n'))}`;
-  const supportHint = env.underToolbar ? null
+  const underToolbar = canRenderUnderToolbar(env);
+  const supportHint = underToolbar ? null
     : !env.device.isIPhone ? t.iPhoneRequired
-    : env.safari && !env.ios26OrAbove ? t.ios26Required
+    : env.isSafari && !env.ios26OrAbove ? t.ios26Required
     : env.device.models.length === 0 ? <>{t.unknownModelPrefix}<a className="feedback-link" href={feedbackUrl}>{t.unknownModelFeedback}</a>{t.unknownModelSuffix}</>
-    : env.safari ? t.layoutFallback : t.safariRequired;
-  return <main>
+    : env.isSafari ? t.layoutFallback : t.safariRequired;
+  return <RoundedDrawerProvider environment={env}><main>
     <header><h1>{t.title}</h1><p>{t.intro}</p></header>
     <section className="diagnostics" aria-label={t.diagnostics}>
       <h2>{t.diagnostics}</h2>
       <dl>
         <div><dt>{t.model}</dt><dd>{env.device.models.length ? env.device.models.join(' / ') : env.device.isIPhone ? t.unknownPhone : t.unsupported}</dd></div>
-        <div><dt>{t.safari}</dt><dd>{boolean(env.safari)}</dd></div>
+        <div><dt>{t.safari}</dt><dd>{boolean(env.isSafari)}</dd></div>
         <div><dt>{t.ios26}</dt><dd>{boolean(env.ios26OrAbove)}</dd></div>
-        <div><dt>{t.mode}</dt><dd>{t[env.mode]}{env.duoToolbar && ' · ' + t[env.duoToolbar]}</dd></div>
-        <div><dt>{t.enabled}</dt><dd>{boolean(env.underToolbar)}</dd></div>
+        <div><dt>{t.mode}</dt><dd>{env.duoMode ? t[env.duoMode] + (env.mode !== 'unknown' ? ' · ' + t[env.mode] : '') : t[env.mode]}</dd></div>
+        <div><dt>{t.enabled}</dt><dd>{boolean(underToolbar)}</dd></div>
       </dl>
       {supportHint && <p className="support-hint">{supportHint}</p>}
     </section>
-    <DemoDrawer env={env} t={t} description={supportHint ?? t.physicalDetail}/>
+    <DemoDrawer t={t} description={supportHint ?? t.physicalDetail}/>
     <footer className="settings">
       <a className="feedback-link footer-feedback" href={feedbackUrl}>{t.sendFeedback}</a>
       <PreferenceTabs label={t.theme} value={theme} onChange={setTheme} options={[[ 'system', <ThemeIcon kind="system"/>, t.system ], ['light', <ThemeIcon kind="light"/>, t.light], ['dark', <ThemeIcon kind="dark"/>, t.dark]]}/>
       <PreferenceTabs label={t.language} value={lang} onChange={setLang} options={[[ 'en', 'En', 'English' ], ['zh', '中', '中文']]}/>
     </footer>
-  </main>;
+  </main></RoundedDrawerProvider>;
 }
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing demo root element');

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { screenCornerProfiles } from '../../src/lib/screen-corner-profiles.ts';
-import { insetScreenCorner } from '../../src/lib/drawer-geometry.ts';
+import { screenCornerProfiles } from '../../packages/iphone-geometry/src/screen-corner-profiles.ts';
+import { insetScreenCorner } from '../../packages/rounded-drawer/src/drawer-geometry.ts';
 
 type Point = [number, number];
 type Cubic = ReturnType<typeof insetScreenCorner>['segments'][number];

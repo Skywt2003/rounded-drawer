@@ -4,23 +4,26 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 4345 --strictPort",
-    "build": "pnpm typecheck && vite build",
+    "build": "pnpm typecheck && pnpm build:packages && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 4345 --strictPort",
     "test": "node --test tests/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:packages": "pnpm --filter iphone-geometry build && pnpm --filter rounded-drawer build"
   },
   "dependencies": {
     "@base-ui/react": "1.6.0",
-    "motion": "14.0.0",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "iphone-geometry": "workspace:*",
+    "rounded-drawer": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "typescript": "7.0.2",
-    "vite": "7.3.8"
+    "vite": "7.3.8",
+    "motion": "14.0.0"
   },
   "packageManager": "pnpm@10.34.4",
   "engines": {

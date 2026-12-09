@@ -11,15 +11,18 @@ importers:
       '@base-ui/react':
         specifier: 1.6.0
         version: 1.6.0(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      motion:
-        specifier: 14.0.0
-        version: 14.0.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      iphone-geometry:
+        specifier: workspace:*
+        version: link:packages/iphone-geometry
       react:
         specifier: 19.2.8
         version: 19.2.8
       react-dom:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
+      rounded-drawer:
+        specifier: workspace:*
+        version: link:packages/rounded-drawer
     devDependencies:
       '@types/node':
         specifier: ^22.20.7
@@ -30,12 +33,35 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
+      motion:
+        specifier: 14.0.0
+        version: 14.0.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       typescript:
         specifier: 7.0.2
         version: 7.0.2
       vite:
         specifier: 7.3.8
         version: 7.3.8(@types/node@22.20.7)
+
+  packages/iphone-geometry: {}
+
+  packages/rounded-drawer:
+    dependencies:
+      '@base-ui/react':
+        specifier: 1.6.0
+        version: 1.6.0(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      iphone-geometry:
+        specifier: workspace:^
+        version: link:../iphone-geometry
+      motion:
+        specifier: 14.0.0
+        version: 14.0.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      react:
+        specifier: ^19.0.0
+        version: 19.2.8
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.2.8(react@19.2.8)
 
 packages:
 

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { animate, motionValue } from 'motion';
 import type { Drawer } from '@base-ui/react/drawer';
-import { drawerSpring, releaseVelocity, type SwipeSample } from '../lib/drawer-spring.ts';
+import { drawerSpring, releaseVelocity, type SwipeSample } from './drawer-spring.js';
 
 function translation(element: HTMLElement) {
   const transform = getComputedStyle(element).transform;

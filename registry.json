@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "rounded-drawer",
+  "homepage": "https://github.com/Skywt2003/rounded-drawer",
+  "items": [
+    {
+      "name": "rounded-drawer",
+      "type": "registry:ui",
+      "title": "Rounded Drawer",
+      "description": "A screen-aligned drawer for React and iPhone Safari.",
+      "dependencies": ["iphone-geometry@^0.1.0", "@base-ui/react@1.6.0", "motion@14.0.0"],
+      "files": [
+        { "path": "packages/rounded-drawer/src/index.ts", "type": "registry:ui", "target": "@ui/rounded-drawer/index.ts" },
+        { "path": "packages/rounded-drawer/src/rounded-drawer.tsx", "type": "registry:ui", "target": "@ui/rounded-drawer/rounded-drawer.tsx" },
+        { "path": "packages/rounded-drawer/src/provider.tsx", "type": "registry:ui", "target": "@ui/rounded-drawer/provider.tsx" },
+        { "path": "packages/rounded-drawer/src/drawer-geometry.ts", "type": "registry:ui", "target": "@ui/rounded-drawer/drawer-geometry.ts" },
+        { "path": "packages/rounded-drawer/src/drawer-spring.ts", "type": "registry:ui", "target": "@ui/rounded-drawer/drawer-spring.ts" },
+        { "path": "packages/rounded-drawer/src/use-drawer-motion.ts", "type": "registry:ui", "target": "@ui/rounded-drawer/use-drawer-motion.ts" },
+        { "path": "packages/rounded-drawer/src/screen-alignment.ts", "type": "registry:ui", "target": "@ui/rounded-drawer/screen-alignment.ts" },
+        { "path": "packages/rounded-drawer/src/style.css", "type": "registry:ui", "target": "@ui/rounded-drawer/style.css" }
+      ],
+      "docs": "Import rounded-drawer/style.css from the installed UI directory and wrap your screen-aligned drawers in RoundedDrawerProvider. For Safari setup see the repository README."
+    }
+  ]
+}

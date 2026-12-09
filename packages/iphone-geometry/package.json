@@ -1,0 +1,17 @@
+{
+  "name": "iphone-geometry",
+  "version": "0.1.0",
+  "description": "iPhone screen corner and Safari viewport geometry inference.",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "sideEffects": false
+}

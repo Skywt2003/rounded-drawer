@@ -1,0 +1,27 @@
+{
+  "name": "rounded-drawer",
+  "version": "0.1.0",
+  "description": "A screen-aligned drawer for React and iPhone Safari.",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp src/style.css dist/style.css"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.6.0",
+    "iphone-geometry": "workspace:^",
+    "motion": "14.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "sideEffects": ["**/*.css"]
+}

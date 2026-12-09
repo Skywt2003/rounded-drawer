@@ -1,5 +1,3 @@
-@property --large-viewport-height { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --small-viewport-height { syntax: "<length>"; inherits: false; initial-value: 0px; }
 :root {
   color-scheme: light;
   -webkit-user-select: none;
@@ -7,21 +5,19 @@
   font: 16px -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --background: #f2f2f7; --surface: #fff; --text: #1c1c1e; --secondary: #636366; --button: #e5e5ea;
   --separator: #e5e5ea; --yes: #248a3d; --no: #d70015; --scrim-opacity: .32;
-  --screen-bottom: 100dvh; --visible-bottom: 100dvh; --system-blue: #0088ff; --half-screen: 50dvh; --inset: 8px;
-  --sheet-size: min(var(--half-screen), calc(100dvh - 32px));
-  --large-viewport-height: 100lvh; --small-viewport-height: 100svh;
+  --system-blue: #0088ff;
+  --rounded-drawer-background: var(--background);
+  --rounded-drawer-surface: var(--surface);
+  --rounded-drawer-text: var(--text);
+  --rounded-drawer-close-surface: var(--close-surface, var(--background));
+  --rounded-drawer-accent: var(--system-blue);
+  --rounded-drawer-scrim-opacity: var(--scrim-opacity);
   color: var(--text); background: var(--background);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --background: #1c1c1e; --surface: #2e2e2f; --close-surface: #232324; --text: #fff; --secondary: #aeaeb2; --button: #3a3a3c;
   --system-blue: #0091ff; --separator: #48484a; --yes: #30d158; --no: #ff453a;
-}
-/* Match the exposed height of Compact when Bottom's toolbar takes up more space. */
-:root.drawer-under-toolbar[data-safari-toolbar-mode="bottom"] {
-  --compact-expanded-bottom: calc(var(--large-viewport-height) - 40px);
-  --extra-toolbar-height: max(0px, var(--compact-expanded-bottom) - var(--visible-bottom) + env(safe-area-inset-bottom, 0px));
-  --sheet-size: min(calc(var(--half-screen) + var(--extra-toolbar-height)), calc(100dvh - 32px));
 }
 * { box-sizing: border-box; }
 body { margin: 0; position: relative; min-height: 100dvh; background: var(--background); overflow: hidden; overscroll-behavior: none; }
@@ -34,8 +30,8 @@ p { margin: 0; color: var(--secondary); line-height: 1.45; }
 .tabs-list { display: flex; gap: 2px; padding: 3px; background: var(--button); border-radius: 999px; }
 .tab { display: grid; place-items: center; min-width: 42px; min-height: 34px; font-size: 13px; padding: 7px 10px; border: 0; border-radius: 999px; color: var(--text); background: transparent; cursor: pointer; font-weight: 500; }
 .tab[data-active] { background: var(--surface); box-shadow: 0 1px 3px #0002; }
-button:focus { outline: none; }
-.keyboard-focus button:focus-visible { outline: 2px solid #007aff; outline-offset: 3px; }
+main button:focus { outline: none; }
+.keyboard-focus main button:focus-visible { outline: 2px solid #007aff; outline-offset: 3px; }
 .diagnostics { --card-padding: 14px; width: 100%; text-align: left; margin-bottom: 24px; }
 .diagnostics h2 { font-size: 13px; font-weight: 600; color: var(--secondary); margin: 0 var(--card-padding) 8px; }
 dl { margin: 0; background: var(--surface); border-radius: 16px; padding: 0 var(--card-padding, 14px); }
@@ -44,96 +40,12 @@ dl > div + div { border-top: 1px solid var(--separator); }
 dt { flex: 0 0 auto; max-width: 66%; font-size: 14px; }
 dd { min-width: 0; margin: 0; text-align: right; font-size: 14px; overflow-wrap: anywhere; color: var(--secondary); }
 .yes { color: var(--yes); font-weight: 600; } .no { color: var(--no); font-weight: 600; }
-.open-button { border: 0; border-radius: 24px; min-height: 44px; padding: 10px 24px; background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
-.open-switch { display: inline-flex; align-items: center; justify-content: center; position: relative; }
-.open-button, .confirm-button { -webkit-tap-highlight-color: transparent; }
-.haptic-switch { pointer-events: none; }
-.haptic-switch input {
-  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
-  opacity: 0; appearance: auto; -webkit-appearance: auto;
-  clip-path: inset(0 round 999px); cursor: pointer; pointer-events: auto;
-}
-.keyboard-focus .haptic-switch:focus-within { outline: 2px solid #007aff; outline-offset: 3px; }
-.drawer-layer { position: fixed; inset: 0 0 auto; height: 100dvh; overflow: hidden; pointer-events: none; }
-.drawer-under-toolbar .drawer-layer { display: contents; }
-.drawer-viewport { position: absolute; inset: 0 0 auto; height: var(--screen-bottom); pointer-events: none; }
-.scrim { position: absolute; inset: 0 0 auto; height: var(--screen-bottom); background: black; opacity: calc(var(--scrim-opacity) * (1 - var(--drawer-swipe-progress, 0))); pointer-events: auto; transition: opacity 280ms ease-out; }
-.scrim[data-starting-style], .scrim[data-ending-style] { opacity: 0; }
-.status-bar-tint { position: fixed; top: 0; left: 0; right: 0; height: 12px; z-index: 2; background-color: var(--background); -webkit-background-clip: text; background-clip: text; pointer-events: none; transition: background-color 280ms ease-out; }
-.drawer-open .status-bar-tint { background-color: color-mix(in srgb, black 32%, var(--background)); }
-.drawer { position: absolute; left: var(--inset); right: var(--inset); top: calc(var(--screen-bottom) - var(--inset) - var(--sheet-size)); height: var(--sheet-size); padding: 15px 24px 28px; pointer-events: auto; text-align: center; isolation: isolate; outline: none; transform: translateY(var(--drawer-motion-y, calc(100% + var(--inset)))); }
-.drawer[data-swiping] { transition: none; }
-.drawer[data-closed]:not([data-ending-style]) { visibility: hidden; }
-.drawer-surface { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; pointer-events: none; filter: drop-shadow(0 4px 12px rgb(0 0 0 / 8%)); fill: var(--surface); }
-/* UINavigationBar inline-title layout: symmetric side columns keep the
-   title centered independently of the trailing close control. */
-.drawer-header { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; column-gap: 8px; min-height: 44px; margin: 0 -9px 12px; }
-.drawer-title { grid-column: 2; margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; }
-.close-button { grid-column: 3; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 0; background: var(--close-surface, var(--background)); color: var(--text); cursor: pointer; }
-/* Surface extends to the physical screen edge; keep the action within the
-   unobscured viewport (and above the home indicator when Top collapses). */
-.confirm-button {
-  position: absolute; inset-inline: 24px; bottom: 24px;
-  min-height: 50px; border: 0; border-radius: 999px; padding: 12px 20px;
-  background: var(--system-blue); color: white; font: inherit; font-weight: 600; cursor: pointer;
-}
-.drawer-under-toolbar .confirm-button {
-  /* The measured toolbar inset is screen-relative; this button is drawer-relative. */
-  inset-inline: max(0px, calc(var(--toolbar-side-inset, 32px) - var(--inset)));
-  bottom: max(0px, var(--screen-bottom) - var(--inset) - var(--visible-bottom) + env(safe-area-inset-bottom, 0px));
-}
-.confirm-switch { display: flex; align-items: center; justify-content: center; }
-.open-button:active, .confirm-button:active { filter: brightness(.9); }
-@media (max-height: 620px) { main { padding-block: 12px; } .settings { padding-top: 12px; gap: 12px; } header { margin-bottom: 12px; } .diagnostics { margin-bottom: 12px; } dl > div { padding-block: 8px; } }
-@media (prefers-reduced-motion: reduce) { .drawer { transition: opacity 200ms ease-out; transform: none !important; } .drawer[data-starting-style], .drawer[data-ending-style] { opacity: 0; } }
 .support-hint { margin: 8px var(--card-padding) 0; font-size: 13px; }
 .feedback-link { color: var(--secondary); text-decoration: underline; text-underline-offset: 2px; -webkit-tap-highlight-color: transparent; }
 .footer-feedback { flex-basis: 100%; text-align: center; font-size: 13px; }
 
-/* The Duo's outer rail is outside the CSS viewport. Keep the text and
-   primary action inside the viewport while extending the sheet surface. */
-:root.drawer-under-toolbar:is([data-safari-toolbar-mode="duo-cover-portrait"], [data-safari-toolbar-mode="duo-cover-landscape"]) {
-  overflow-x: clip;
-}
-:root.drawer-under-toolbar:is([data-safari-toolbar-mode="duo-cover-portrait"], [data-safari-toolbar-mode="duo-cover-landscape"]) body {
-  overflow-x: clip;
-  overflow-y: visible;
-  position: static;
-}
-:root.drawer-under-toolbar:is([data-safari-toolbar-mode="duo-cover-portrait"], [data-safari-toolbar-mode="duo-cover-landscape"]) .drawer-viewport,
-:root.drawer-under-toolbar:is([data-safari-toolbar-mode="duo-cover-portrait"], [data-safari-toolbar-mode="duo-cover-landscape"]) .scrim {
-  left: calc(-1 * var(--left-rail));
-  right: auto;
-  width: var(--screen-width);
-}
-:root.drawer-under-toolbar:is([data-safari-toolbar-mode="duo-cover-portrait"], [data-safari-toolbar-mode="duo-cover-landscape"]) .drawer {
-  padding-inline: calc(24px + var(--left-rail)) calc(24px + var(--right-rail));
-}
-:root.drawer-under-toolbar:is([data-safari-toolbar-mode="duo-cover-portrait"], [data-safari-toolbar-mode="duo-cover-landscape"]) .confirm-button {
-  inset-inline: calc(max(0px, 32px - var(--inset)) + var(--left-rail))
-                calc(max(0px, 32px - var(--inset)) + var(--right-rail));
-}
+:root[data-duo-mode="cover-landscape"] header h1 { font-size: 26px; }
+:root[data-duo-mode="cover-landscape"] header p { font-size: 14px; }
+:root[data-duo-mode="cover-landscape"] dl > div { padding-block: 5px; }
 
-/* Horizontal cover Safari uses the same bottom bar on a shorter panel. */
-:root.drawer-under-toolbar[data-safari-toolbar-mode="duo-cover-landscape"] {
-  --sheet-size: min(calc(var(--half-screen) + 46px), calc(100dvh - 32px));
-}
-
-/* Keep the trigger reachable above the bottom bar on the short cover viewport. */
-:root[data-safari-toolbar-mode="duo-cover-landscape"] header h1 { font-size: 26px; }
-:root[data-safari-toolbar-mode="duo-cover-landscape"] header p { font-size: 14px; }
-:root[data-safari-toolbar-mode="duo-cover-landscape"] dl > div { padding-block: 5px; }
-
-/* WebKit clips negative horizontal overflow with an LTR document origin.
-   Mirror the root scroll origin for the left rail, keeping the actual UI LTR. */
-:root[data-duo-left-rail] { direction: rtl; }
-:root[data-duo-left-rail] body { direction: ltr; }
-
-/* Safari's outer side controls are 48px circles with a 24px screen inset. */
-.drawer .rail-close-button {
-  position: absolute;
-  top: 13px;
-  right: calc(24px - var(--inset));
-  width: 48px;
-  height: 48px;
-}
+@media (max-height: 620px) { main { padding-block: 12px; } .settings { padding-top: 12px; gap: 12px; } header { margin-bottom: 12px; } .diagnostics { margin-bottom: 12px; } dl > div { padding-block: 8px; } }

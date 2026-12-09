@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { inferIPhone } from '../src/lib/iphone-corners.ts';
-import { screenCornerProfiles } from '../src/lib/screen-corner-profiles.ts';
-import { getDrawerCornerProfile, getSafariTopInset, inferSafariToolbarMode, insetScreenCorner, drawerPath } from '../src/lib/drawer-geometry.ts';
+import { inferIPhone } from '../packages/iphone-geometry/src/iphone-corners.ts';
+import { screenCornerProfiles } from '../packages/iphone-geometry/src/screen-corner-profiles.ts';
+import { getScreenCornerProfile, getSafariTopInset, inferSafariToolbarMode } from '../packages/iphone-geometry/src/index.ts';
+import { insetScreenCorner, drawerPath } from '../packages/rounded-drawer/src/drawer-geometry.ts';
 const detect = (width: number,height: number,dpr=3,ua='iPhone') => inferIPhone({width,height,dpr,userAgent:ua});
 const near = (a: number,b: number) => assert.ok(Math.abs(a-b)<1e-6,`${a} vs ${b}`);
 
@@ -34,16 +35,16 @@ test('Safari under-toolbar placement falls back outside its supported profiles',
 });
 
 test('select separate measured profiles even when display radius agrees', () => {
-  const air=getDrawerCornerProfile(detect(420,912));
-  const pro=getDrawerCornerProfile(detect(402,874));
+  const air=getScreenCornerProfile(detect(420,912));
+  const pro=getScreenCornerProfile(detect(402,874));
+  assert.ok(air && pro);
   assert.equal(air.id,'iPhone Air');
   assert.equal(pro.id,'iPhone 17 Pro');
   assert.notDeepEqual(air.left,pro.left);
-  assert.equal(getDrawerCornerProfile(detect(375,812)).id,'iPhone 13 mini');
-  assert.equal(getDrawerCornerProfile(detect(375,812)).status,'estimated');
-  assert.equal(getDrawerCornerProfile(detect(375,667,2)).status,'square');
-  assert.equal(getDrawerCornerProfile(detect(466,678)).id,'iPhone Duo (cover screen)');
-  assert.equal(getDrawerCornerProfile(detect(466,678,3,'Android')).status,'fallback');
+  assert.equal(getScreenCornerProfile(detect(375,812))?.id,'iPhone 13 mini');
+  assert.equal(getScreenCornerProfile(detect(375,667,2))?.id,'square');
+  assert.equal(getScreenCornerProfile(detect(466,678))?.id,'iPhone Duo (cover screen)');
+  assert.equal(getScreenCornerProfile(detect(466,678,3,'Android')),null);
 });
 
 test('all measured profiles yield valid paths and tangent-matched inset curves', () => {
@@ -77,7 +78,8 @@ test('all measured profiles yield valid paths and tangent-matched inset curves',
 });
 
 test('top corners are continuous even for square screens; invalid size returns no path', () => {
-  const profile=getDrawerCornerProfile(detect(375,667,2));
+  const profile=getScreenCornerProfile(detect(375,667,2));
+  assert.ok(profile);
   assert.equal(insetScreenCorner(profile.left).extent,0);
   assert.match(drawerPath(359,333,profile),/L359 333 L0 333/);
   assert.equal(drawerPath(0,333,profile),'');
@@ -110,8 +112,9 @@ test('unmatched toolbar geometry, unsupported contexts and zoom fail closed', ()
 });
 
 test('ordinary viewport drawer uses a device-independent four-corner contour', () => {
-  const pro = getDrawerCornerProfile(detect(402, 874));
-  const square = getDrawerCornerProfile(detect(375, 667, 2));
+  const pro = getScreenCornerProfile(detect(402, 874));
+  const square = getScreenCornerProfile(detect(375, 667, 2));
+  assert.ok(pro && square);
   assert.equal(drawerPath(386, 357, pro, 8, false, false), drawerPath(386, 357, square, 8, false, false));
   assert.notEqual(drawerPath(386, 357, pro, 8, false, false), drawerPath(386, 357, pro, 8, false, true));
 });
