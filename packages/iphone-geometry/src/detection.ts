@@ -1,7 +1,11 @@
 import { inferDuoLayout } from './duo-layout.ts';
 import { inferIPhone, type ScreenMetrics } from './iphone-corners.ts';
 import { getScreenCornerProfile } from './corner-profile.ts';
+import type { CornerCurve } from './screen-corner-profiles.ts';
 import { getMobileSafariMajorVersion, getSafariDocumentTopInset, getSafariToolbarSideInset, inferSafariToolbarMode, type SafariToolbarMode, type SafariViewportMetrics } from './safari-layout.ts';
+
+// Fitted from the two divider-side Safari window contours on iOS 27.2.
+const duoSplitCorner: CornerCurve = [42, 21.08, 8.79, 6.31];
 
 // Safari UA identification is independent of the narrower geometry signature.
 export function isSafari(userAgent: string) {
@@ -20,9 +24,12 @@ export function inferEnvironment(screen: ScreenMetrics, metrics: SafariViewportM
   // Rotation puts either both hinge-side or both outer-edge corners at the bottom.
   const duoMirroredCover = duo?.duoMode === 'cover-landscape' && metrics.orientation === 'landscape-primary';
   const coverBottomCorner = duoMirroredCover ? measuredProfile?.left : measuredProfile?.right;
-  const profile = measuredProfile && coverBottomCorner && duo?.duoMode === 'cover-landscape' && duo.top !== null
+  let profile = measuredProfile && coverBottomCorner && duo?.duoMode === 'cover-landscape' && duo.top !== null
     ? {...measuredProfile, left: coverBottomCorner, right: coverBottomCorner, asymmetric: false}
     : measuredProfile;
+  if (duo?.duoMode === 'inner-window') {
+    profile = {id: 'iPhone Duo (Split View)', left: duoSplitCorner, right: duoSplitCorner, asymmetric: false};
+  }
   const ios26OrAbove = device.isIPhone && iosMajorVersion >= 26;
   const standardMode: SafariToolbarMode | 'not-applicable' = safari ? inferSafariToolbarMode(device, metrics) : 'not-applicable';
   const mode = duo?.mode ?? standardMode;
@@ -31,11 +38,20 @@ export function inferEnvironment(screen: ScreenMetrics, metrics: SafariViewportM
   // Geometry is available when a recognized layout establishes the document
   // origin, independently of whether a component can use the corner profile.
   const measuredTopInset = duo ? duo.top : standard ? getSafariDocumentTopInset(device, metrics, standardMode) : null;
-  const topInset = measuredTopInset !== null && Number.isFinite(override) ? override : measuredTopInset;
-  const toolbarSideInset = standard && !duo ? getSafariToolbarSideInset(device, standardMode) : null;
-  // Expanded toolbar width in CSS pixels; null for layouts without a measured
-  // symmetric toolbar inset (including Duo's separate side rail).
-  const toolbarWidth = toolbarSideInset === null ? null : device.width - 2 * toolbarSideInset;
+  const topInset = measuredTopInset !== null && duo?.duoMode !== 'inner-window' && Number.isFinite(override)
+    ? override : measuredTopInset;
+  const split = duo?.duoMode === 'inner-window';
+  const coverPortraitBottom = duo?.duoMode === 'cover-portrait' && duo.mode === 'bottom';
+  const coverLandscapeBottom = duo?.duoMode === 'cover-landscape' && duo.mode === 'bottom';
+  // On the Duo, portrait and Split View center the bottom pill within the
+  // page. The landscape cover instead centers it across the physical display.
+  const toolbarInsetIsPageRelative = split || coverPortraitBottom;
+  const toolbarSideInset = toolbarInsetIsPageRelative ? 24
+    : coverLandscapeBottom ? 172
+    : standard && !duo ? getSafariToolbarSideInset(device, standardMode) : null;
+  const displayWidth = duo?.width ?? device.width;
+  const toolbarBaseWidth = toolbarInsetIsPageRelative ? metrics.viewportWidth ?? displayWidth : displayWidth;
+  const toolbarWidth = toolbarSideInset === null ? null : toolbarBaseWidth - 2 * toolbarSideInset;
   const compactExpandedBottom = !duo && standardMode === 'bottom' && metrics.largeViewportHeight != null
     ? metrics.largeViewportHeight - 40 : null;
   const screenWidth = duo?.width ?? screen.width;

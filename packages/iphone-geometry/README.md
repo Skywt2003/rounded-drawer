@@ -1,21 +1,56 @@
 # iphone-geometry
 
-Dependency-free iPhone model inference, measured screen corner profiles and Safari viewport/toolbar geometry.
+A dependency-free library for iPhone model inference, screen corners, and Safari viewport geometry.
 
-```ts
-import { detectEnvironment, subscribeEnvironment } from 'iphone-geometry'
+## Usage
 
-const environment = detectEnvironment()
-console.log(environment.device.models, environment.isSafari, environment.profile, environment.mode)
-console.log(environment.toolbarSideInset, environment.toolbarWidth)
-console.log(environment.screenWidth, environment.screenHeight, environment.duoMode)
-
-const unsubscribe = subscribeEnvironment(next => console.log(next))
-unsubscribe()
+```sh
+npm install iphone-geometry
 ```
 
-`toolbarSideInset` and `toolbarWidth` describe the entire expanded Safari toolbar in CSS pixels for measured ordinary portrait layouts. They remain stable as the toolbar collapses. They are null when the symmetric width is unknown, including Duo layouts; `duoToolbarRail` separately reports the measured Duo outer side rail.
+```ts
+import { detectEnvironment, subscribeEnvironment } from "iphone-geometry"
 
-`mode` is the Safari toolbar mode for both ordinary iPhones and Duo. `duoMode` separately describes the inferred Duo display layout, or is null. `screenWidth` and `screenHeight` report the screen dimensions in the current orientation; Duo viewport signatures can correct stale values reported during a fold transition.
+const env = detectEnvironment()
+console.log(env.device.models, env.profile, env.mode)
 
-`inferIPhone` and `inferEnvironment` accept supplied screen/viewport measurements and work without a DOM. The browser APIs `detectEnvironment` and `subscribeEnvironment` must run on the client. Model names are candidates inferred from logical dimensions and DPR; Display Zoom and emulation can affect the result. A non-null `topInset` indicates a recognized Safari document origin. A non-null `profile` contains a matched corner curve (including a zero curve for square screens), and `hasCornerData` reports whether that curve is available. The UI consumer decides whether to render under the toolbar.
+const unsubscribe = subscribeEnvironment(console.log)
+```
+
+Call `unsubscribe()` to stop receiving updates.
+
+## API
+
+| Function | Description |
+| --- | --- |
+| `detectEnvironment(override?)` | Detect the current browser environment. |
+| `subscribeEnvironment(listener, override?)` | Observe geometry changes. Returns an unsubscribe function. |
+| `inferEnvironment(screen, metrics, override?)` | Infer geometry from supplied measurements without a DOM. |
+| `inferIPhone(screenWithUserAgent)` | Infer iPhone models and radii. |
+| `getScreenCornerProfile(device)` | Return a corner profile or `null`. |
+
+The first three functions report an `IPhoneEnvironment` with these fields:
+
+| Fields | Description |
+| --- | --- |
+| `device` | Candidate models, logical dimensions, DPR, and corner radii. |
+| `profile`, `hasCornerData` | Matched left/right corner curves and availability. |
+| `isSafari`, `iosMajorVersion`, `ios26OrAbove` | Browser and iOS detection. |
+| `screenWidth`, `screenHeight`, `landscape` | Screen dimensions in the current orientation. |
+| `mode` | `compact`, `bottom`, `top`, `unknown`, or `not-applicable`. |
+| `topInset`, `visibleBottom`, `largeViewportHeight`, `compactExpandedBottom` | Document and viewport geometry. |
+| `toolbarWidth`, `toolbarSideInset` | Expanded bottom Safari toolbar width and side inset. Duo cover portrait and Split View insets are page-relative. Other measured insets are screen-relative. |
+| `duoMode` | `cover-portrait`, `cover-landscape`, `inner-portrait`, `inner-landscape`, `inner-window`, or `null`. |
+| `duoToolbarRail`, `duoMirroredCover` | Duo outer display side rail geometry. |
+
+All dimensions are in CSS pixels. Model names are candidates inferred from screen size and DPR.
+
+Additional exports: `isSafari`, `getMobileSafariMajorVersion`, `inferSafariToolbarMode`, `getSafariTopInset`, `getSafariDocumentTopInset`, `getSafariToolbarSideInset`, `inferDuoLayout`, and `screenCornerProfiles`.
+
+## Supported iPhones
+
+Model inference covers iPhones from the original generation through iPhone 18 Pro, Pro Max, Air, and Duo. Measured Safari geometry is available for the [supported devices](https://github.com/Skywt2003/rounded-drawer#supported-iphones).
+
+## License
+
+[MIT](LICENSE)

@@ -23,6 +23,7 @@ export const messages = {
     'inner-window': 'Duo inner display (Split View)',
     layoutFallback: 'The drawer stays within this Safari viewport.',
     physicalDetail: 'Look at the bottom corners of this drawer. They perfectly match the screen corners.',
+    splitDetail: 'The drawer extends behind the address bar and follows the window’s divider-side bottom curve.',
   },
   zh: {
     title: 'Rounded Drawer', theme: '外观', system: '跟随系统', light: '浅色', dark: '深色',
@@ -48,6 +49,7 @@ export const messages = {
     'inner-window': 'Duo 内屏（分屏）',
     layoutFallback: '抽屉会显示在当前 Safari 视口内。',
     physicalDetail: '快看这个抽屉下方的圆角，完美匹配了屏幕圆角。',
+    splitDetail: '抽屉延伸到底部地址栏下方，底部两角沿用分屏窗口靠中线一侧的曲线。',
   },
 };
 

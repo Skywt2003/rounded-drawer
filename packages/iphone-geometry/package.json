@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "description": "iPhone screen corner and Safari viewport geometry inference.",
   "type": "module",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -13,5 +15,6 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "license": "MIT"
 }

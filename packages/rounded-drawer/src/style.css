@@ -65,13 +65,19 @@
   background: var(--rd-system-blue); color: white; font: inherit; font-weight: 600; cursor: pointer;
 }
 .drawer-under-toolbar .rd-confirm-button {
-  /* The measured toolbar inset is screen-relative; this button is drawer-relative. */
+  /* Convert the measured toolbar inset to the drawer's inner coordinates. */
   inset-inline: max(0px, calc(var(--rd-toolbar-side-inset, 32px) - var(--rd-inset)));
   bottom: max(0px, var(--rd-screen-bottom) - var(--rd-inset) - var(--rd-visible-bottom) + env(safe-area-inset-bottom, 0px));
 }
 .rd-confirm-switch { display: flex; align-items: center; justify-content: center; }
 .rd-open-button:active, .rd-confirm-button:active { filter: brightness(.9); }
 @media (prefers-reduced-motion: reduce) { .rd-drawer { transition: opacity 200ms ease-out; transform: none !important; } .rd-drawer[data-starting-style], .rd-drawer[data-ending-style] { opacity: 0; } }
+
+/* Split View keeps the document width and paints past its bottom edge. */
+:root.drawer-under-toolbar[data-duo-mode="inner-window"] body {
+  position: static;
+  overflow: visible;
+}
 
 /* The Duo's outer rail is outside the CSS viewport. Keep the text and
    primary action inside the viewport while extending the sheet surface. */
@@ -93,8 +99,11 @@
   padding-inline: calc(24px + var(--rd-left-rail)) calc(24px + var(--rd-right-rail));
 }
 :root.drawer-under-toolbar:is([data-duo-mode="cover-portrait"], [data-duo-mode="cover-landscape"]) .rd-confirm-button {
-  inset-inline: calc(max(0px, 32px - var(--rd-inset)) + var(--rd-left-rail))
-                calc(max(0px, 32px - var(--rd-inset)) + var(--rd-right-rail));
+  inset-inline: calc(max(0px, var(--rd-toolbar-side-inset, 32px) - var(--rd-inset)) + var(--rd-left-rail))
+                calc(max(0px, var(--rd-toolbar-side-inset, 32px) - var(--rd-inset)) + var(--rd-right-rail));
+}
+:root.drawer-under-toolbar[data-duo-mode="cover-landscape"][data-safari-toolbar-mode="bottom"] .rd-confirm-button {
+  inset-inline: calc(var(--rd-toolbar-side-inset) - var(--rd-inset));
 }
 
 /* Horizontal cover Safari uses the same bottom bar on a shorter panel. */

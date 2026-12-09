@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "description": "A screen-aligned drawer for React and iPhone Safari.",
   "type": "module",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -23,5 +25,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
-  "sideEffects": ["**/*.css"]
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "license": "MIT"
 }

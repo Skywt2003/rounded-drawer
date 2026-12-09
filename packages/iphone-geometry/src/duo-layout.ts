@@ -46,6 +46,11 @@ export function inferDuoLayout(screen: ScreenMetrics, metrics: SafariViewportMet
     return result('inner-portrait', 669, 951, 'top', topBarOrigin(951));
   if (signature(951, 537, 620) || signature(951, 585, 620))
     return result('inner-landscape', 951, 669, 'top', topBarOrigin(669));
-  if (signature(385, 571, 609)) return result('inner-window', 951, 669, 'unknown', null);
+  if (signature(385, 571, 609)) {
+    const visible = metrics.visualViewportHeight ?? NaN;
+    const atDocumentOrigin = near(metrics.visualViewportOffsetTop ?? 0, 0);
+    const knownBottom = visible >= smallViewportHeight - 2 && visible <= largeViewportHeight + 2;
+    return result('inner-window', 951, 669, 'unknown', atDocumentOrigin && knownBottom ? 0 : null);
+  }
   return null;
 }

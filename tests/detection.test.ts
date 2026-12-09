@@ -123,6 +123,8 @@ test('classifies all captured viewport states and enables all three recognized m
   assert.equal(cover.duoToolbarRail, 84);
   assert.equal(cover.topInset, 0);
   assert.equal(cover.mode, 'bottom');
+  assert.equal(cover.toolbarSideInset, 24);
+  assert.equal(cover.toolbarWidth, 334);
 
   const topMetrics = {...measured, smallViewportHeight: 590,
     largeViewportHeight: 678, visualViewportHeight: 590};
@@ -132,6 +134,7 @@ test('classifies all captured viewport states and enables all three recognized m
   assert.equal(canRenderUnderToolbar(topCover), true);
   assert.equal(topCover.topInset, 88);
   assert.equal(topCover.duoToolbarRail, 84);
+  assert.equal(topCover.toolbarWidth, null);
   assert.equal(inferEnvironment(coverScreen, {...topMetrics,
     visualViewportHeight: 616, visualViewportOffsetTop: 0}).topInset, 62);
 
@@ -147,6 +150,10 @@ test('classifies all captured viewport states and enables all three recognized m
   assert.equal(railRight.duoToolbarRail, 84);
   assert.equal(railRight.duoMirroredCover, false);
   assert.equal(railLeft.duoMirroredCover, true);
+  for (const cover of [railLeft, railRight]) {
+    assert.equal(cover.toolbarSideInset, 172);
+    assert.equal(cover.toolbarWidth, 334);
+  }
   assert.ok(railRight.profile && railLeft.profile && cover.profile);
   assert.deepEqual(railRight.profile.left, cover.profile.right);
   assert.deepEqual(railLeft.profile.right, cover.profile.left);
@@ -157,6 +164,7 @@ test('classifies all captured viewport states and enables all three recognized m
       smallViewportHeight: 378, largeViewportHeight: 466, visualViewportHeight: 378});
     assert.equal(topLandscape.mode, 'top');
     assert.equal(topLandscape.topInset, 88);
+    assert.equal(topLandscape.toolbarWidth, null);
     assert.equal(canRenderUnderToolbar(topLandscape), true);
     assert.equal(topLandscape.duoMirroredCover, orientation === 'landscape-primary');
   }
@@ -171,6 +179,7 @@ test('classifies all captured viewport states and enables all three recognized m
   assert.equal(canRenderUnderToolbar(inner), true);
   assert.equal(inner.topInset, 132);
   assert.equal(inner.duoToolbarRail, 0);
+  assert.equal(inner.toolbarWidth, null);
   assert.equal(inner.screenHeight, 669);
   assert.equal(inner.profile?.id, 'iPhone Duo (inner screen)');
   assert.equal(inferEnvironment(innerScreen, {...innerMetrics, visualViewportHeight: 620}).topInset, 49);
@@ -182,15 +191,27 @@ test('classifies all captured viewport states and enables all three recognized m
   assert.equal(canRenderUnderToolbar(portrait), true);
   assert.equal(portrait.screenHeight, 951);
   assert.equal(portrait.topInset, 132.015625);
+  assert.equal(portrait.toolbarWidth, null);
 
-  // Unmeasured windows and unstable geometry stay clipped to their own viewport.
-  const split = inferEnvironment(innerScreen, {...measured, viewportWidth: 385,
-    smallViewportHeight: 571, largeViewportHeight: 609});
+  const splitMetrics = {...measured, viewportWidth: 385,
+    smallViewportHeight: 571, largeViewportHeight: 608.65625, visualViewportHeight: 571};
+  const split = inferEnvironment(innerScreen, splitMetrics);
   assert.equal(split.duoMode, 'inner-window');
   assert.equal(split.mode, 'unknown');
   assert.equal(split.screenWidth, 951);
   assert.equal(split.screenHeight, 669);
-  assert.equal(canRenderUnderToolbar(split), false);
+  assert.equal(split.topInset, 0);
+  assert.equal(split.duoToolbarRail, 0);
+  assert.equal(split.toolbarSideInset, 24);
+  assert.equal(split.toolbarWidth, 337);
+  assert.ok(split.profile);
+  assert.deepEqual(split.profile.left, [42, 21.08, 8.79, 6.31]);
+  assert.deepEqual(split.profile.right, split.profile.left);
+  assert.equal(canRenderUnderToolbar(split), true);
+  assert.equal(canRenderUnderToolbar(inferEnvironment(coverScreen, {...splitMetrics, visualViewportHeight: 608.65625})), true);
+  assert.equal(canRenderUnderToolbar(inferEnvironment(innerScreen, {...splitMetrics, visualViewportHeight: 390})), false);
+  assert.equal(canRenderUnderToolbar(inferEnvironment(innerScreen, {...splitMetrics, visualViewportOffsetTop: 8})), false);
+  assert.equal(inferEnvironment(innerScreen, splitMetrics, 12).topInset, 0);
   assert.equal(canRenderUnderToolbar(inferEnvironment(coverScreen, {...measured, scale: 1.2})), false);
   assert.equal(inferEnvironment(coverScreen, {...innerMetrics, viewportWidth: 867}).mode, 'unknown');
   assert.equal(canRenderUnderToolbar(inferEnvironment(coverScreen, {...innerMetrics, visualViewportHeight: 669})), false);

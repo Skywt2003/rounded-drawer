@@ -57,7 +57,7 @@ function App() {
       </dl>
       {supportHint && <p className="support-hint">{supportHint}</p>}
     </section>
-    <DemoDrawer t={t} description={supportHint ?? t.physicalDetail}/>
+    <DemoDrawer t={t} description={supportHint ?? (env.duoMode === 'inner-window' ? t.splitDetail : t.physicalDetail)}/>
     <footer className="settings">
       <a className="feedback-link footer-feedback" href={feedbackUrl}>{t.sendFeedback}</a>
       <PreferenceTabs label={t.theme} value={theme} onChange={setTheme} options={[[ 'system', <ThemeIcon kind="system"/>, t.system ], ['light', <ThemeIcon kind="light"/>, t.light], ['dark', <ThemeIcon kind="dark"/>, t.dark]]}/>
