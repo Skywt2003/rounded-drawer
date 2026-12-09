@@ -1,0 +1,11 @@
+{
+  "name": "rounded-drawer",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    { "pattern": "drawer.skywt.net", "custom_domain": true }
+  ]
+}

@@ -37,7 +37,8 @@ function App() {
   }, [lang]);
   useEffect(() => subscribeEnvironment(setEnv, override), [override]);
   const boolean = (value: boolean) => <span className={value ? 'yes' : 'no'}>{value ? t.yes : t.no}</span>;
-  const feedbackUrl = 'https://github.com/Skywt2003/rounded-drawer/issues/new';
+  const repositoryUrl = 'https://github.com/Skywt2003/rounded-drawer';
+  const feedbackUrl = `${repositoryUrl}/issues/new`;
   const underToolbar = canRenderUnderToolbar(env);
   const supportHint = underToolbar ? null
     : !env.device.isIPhone ? t.iPhoneRequired
@@ -59,7 +60,10 @@ function App() {
     </section>
     <DemoDrawer t={t} description={supportHint ?? (env.duoMode === 'inner-window' ? t.splitDetail : t.physicalDetail)}/>
     <footer className="settings">
-      <a className="feedback-link footer-feedback" href={feedbackUrl}>{t.sendFeedback}</a>
+      <div className="footer-links">
+        <a className="feedback-link" href={feedbackUrl}>{t.sendFeedback}</a>
+        <a className="feedback-link" href={repositoryUrl}>{t.githubRepo}</a>
+      </div>
       <PreferenceTabs label={t.theme} value={theme} onChange={setTheme} options={[[ 'system', <ThemeIcon kind="system"/>, t.system ], ['light', <ThemeIcon kind="light"/>, t.light], ['dark', <ThemeIcon kind="dark"/>, t.dark]]}/>
       <PreferenceTabs label={t.language} value={lang} onChange={setLang} options={[[ 'en', 'En', 'English' ], ['zh', '中', '中文']]}/>
     </footer>
