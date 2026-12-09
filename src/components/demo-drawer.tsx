@@ -19,6 +19,25 @@ export function DemoDrawer({ env, t, description }: { env: ReturnType<typeof inf
     setOpen(next);
   }, []);
   const useNativeSwitch = /iPhone|iPod/.test(navigator.userAgent);
+  const railClose = env.toolbarRail > 0 && !env.mirroredCover;
+  const closeButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open || !railClose) return;
+    const closeInRail = (event: MouseEvent) => {
+      const button = closeButton.current;
+      if (!button || !event.isTrusted || event.clientX < window.innerWidth ||
+          (event.target instanceof Node && button.contains(event.target))) return;
+      // Safari paints into the rail and delivers the touch coordinates, but
+      // hit testing may retarget the click to the document outside the viewport.
+      const {left, top, width, height} = button.getBoundingClientRect();
+      if (Math.hypot(event.clientX - (left + width / 2), event.clientY - (top + height / 2)) > width / 2) return;
+      event.preventDefault();
+      event.stopPropagation();
+      button.click();
+    };
+    document.addEventListener('click', closeInRail, true);
+    return () => document.removeEventListener('click', closeInRail, true);
+  }, [open, railClose]);
   const popup = useRef<HTMLDivElement>(null);
   const [popupElement, setPopupElement] = useState<HTMLDivElement | null>(null);
   const actions = useRef<Drawer.Root.Actions>(null);
@@ -36,7 +55,8 @@ export function DemoDrawer({ env, t, description }: { env: ReturnType<typeof inf
     if (!element) return;
     const refresh = () => {
       const width = element.offsetWidth, height = element.offsetHeight;
-      setShape({width, height, path: drawerPath(width, height, env.profile, 8, screen.width > screen.height, env.underToolbar)});
+      const landscape = (env.screenWidth ?? screen.width) > env.screenHeight;
+      setShape({width, height, path: drawerPath(width, height, env.profile, 8, landscape, env.underToolbar)});
     };
     refresh();
     const observer = new ResizeObserver(refresh);
@@ -80,7 +100,7 @@ export function DemoDrawer({ env, t, description }: { env: ReturnType<typeof inf
           <svg className="drawer-surface" aria-hidden="true" viewBox={'0 0 '+shape.width+' '+shape.height} preserveAspectRatio="none"><path d={shape.path}/></svg>
           <div className="drawer-header">
             <Drawer.Title className="drawer-title">{t.drawer}</Drawer.Title>
-            <Drawer.Close className="close-button" aria-label={t.close}>
+            <Drawer.Close className={railClose ? 'close-button rail-close-button' : 'close-button'} ref={closeButton} aria-label={t.close}>
               <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><path d="M2.5 2.5L17.5 17.5M17.5 2.5L2.5 17.5"/></svg>
             </Drawer.Close>
           </div>

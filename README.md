@@ -15,4 +15,20 @@ Requires iOS 26 or later and a recognized Safari tab bar layout.
 - iPhone 17, 17 Pro, 17 Pro Max, 17e
 - iPhone 18 Pro, 18 Pro Max (shared screen profile; Pro Max not independently measured)
 - iPhone Air
+- iPhone Duo (iOS 27.1 or later; outer and inner display)
 - iPhone SE (2nd and 3rd generation)
+
+### iPhone Duo
+
+The Safari adapter recognizes the outer and inner displays in both
+orientations. It uses viewport width and small/large viewport heights because
+Safari may keep reporting the previous panel's screen dimensions after a fold.
+The outer display supports Safari's Bottom and Top settings. The surface
+extends behind the side controls, with a 48px close control in the right rail
+when present; the primary action stays within the viewport. The inner display
+uses a top toolbar with either Safari setting. Its portrait and landscape
+layouts are shared with their corresponding half-folded poses.
+
+Measured on the iOS 27.2 iPhone Duo simulator with Safari's default feature
+flags. Split View uses a viewport-contained drawer. Magnified pages and
+unrecognized viewport geometry continue to use the regular fallback.

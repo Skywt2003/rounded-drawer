@@ -36,11 +36,13 @@ function App() {
     refresh();
     addEventListener('resize', refresh);
     addEventListener('pageshow', refresh);
+    screen.orientation?.addEventListener('change', refresh);
     visualViewport?.addEventListener('resize', refresh);
     visualViewport?.addEventListener('scroll', refresh);
     return () => {
       removeEventListener('resize', refresh);
       removeEventListener('pageshow', refresh);
+      screen.orientation?.removeEventListener('change', refresh);
       visualViewport?.removeEventListener('resize', refresh);
       visualViewport?.removeEventListener('scroll', refresh);
     };
@@ -49,17 +51,40 @@ function App() {
     const root = document.documentElement;
     root.classList.toggle('drawer-under-toolbar', env.underToolbar);
     root.dataset.safariToolbarMode = env.mode;
-    root.style.setProperty('--screen-bottom', env.topInset !== null ? (env.device.height - env.topInset) + 'px' : '100dvh');
+    root.toggleAttribute('data-duo-left-rail', env.underToolbar && env.mirroredCover);
+    root.style.setProperty('--screen-bottom', env.topInset !== null ? (env.screenHeight - env.topInset) + 'px' : '100dvh');
+    root.style.setProperty('--screen-width', env.screenWidth !== null ? env.screenWidth + 'px' : '100%');
+    root.style.setProperty('--left-rail', (env.mirroredCover ? env.toolbarRail : 0) + 'px');
+    root.style.setProperty('--right-rail', (env.mirroredCover ? 0 : env.toolbarRail) + 'px');
     root.style.setProperty('--visible-bottom', env.underToolbar && env.visibleBottom !== null ? env.visibleBottom + 'px' : '100dvh');
-    root.style.setProperty('--half-screen', env.underToolbar ? env.device.height / 2 + 'px' : '50dvh');
+    root.style.setProperty('--half-screen', env.underToolbar ? env.screenHeight / 2 + 'px' : '50dvh');
+    if (env.toolbarSideInset !== null) root.style.setProperty('--toolbar-side-inset', env.toolbarSideInset + 'px');
+    else root.style.removeProperty('--toolbar-side-inset');
   }, [env]);
+  useLayoutEffect(() => {
+    if (!env.underToolbar || !env.mirroredCover) return;
+    // WebKit can scroll the RTL root to its negative overflow after rotation.
+    // The independent content scroller does not need document-level x scroll.
+    const alignOrigin = () => {
+      if (Math.abs(window.scrollX) > 0.5) {
+        window.scrollTo({left: 0, top: window.scrollY, behavior: 'instant'});
+      }
+    };
+    alignOrigin();
+    window.addEventListener('scroll', alignOrigin, {passive: true});
+    visualViewport?.addEventListener('scroll', alignOrigin);
+    return () => {
+      window.removeEventListener('scroll', alignOrigin);
+      visualViewport?.removeEventListener('scroll', alignOrigin);
+    };
+  }, [env.underToolbar, env.mirroredCover]);
   const boolean = (value: boolean) => <span className={value ? 'yes' : 'no'}>{value ? t.yes : t.no}</span>;
   const feedbackUrl = `mailto:me@skywt.net?subject=${encodeURIComponent(t.feedbackSubject)}&body=${encodeURIComponent(t.feedbackBody.replace(/\n/g, '\r\n'))}`;
   const supportHint = env.underToolbar ? null
     : !env.device.isIPhone ? t.iPhoneRequired
     : env.safari && !env.ios26OrAbove ? t.ios26Required
     : env.device.models.length === 0 ? <>{t.unknownModelPrefix}<a className="feedback-link" href={feedbackUrl}>{t.unknownModelFeedback}</a>{t.unknownModelSuffix}</>
-    : t.safariRequired;
+    : env.safari ? t.layoutFallback : t.safariRequired;
   return <main>
     <header><h1>{t.title}</h1><p>{t.intro}</p></header>
     <section className="diagnostics" aria-label={t.diagnostics}>
@@ -68,7 +93,7 @@ function App() {
         <div><dt>{t.model}</dt><dd>{env.device.models.length ? env.device.models.join(' / ') : env.device.isIPhone ? t.unknownPhone : t.unsupported}</dd></div>
         <div><dt>{t.safari}</dt><dd>{boolean(env.safari)}</dd></div>
         <div><dt>{t.ios26}</dt><dd>{boolean(env.ios26OrAbove)}</dd></div>
-        <div><dt>{t.mode}</dt><dd>{t[env.mode]}</dd></div>
+        <div><dt>{t.mode}</dt><dd>{t[env.mode]}{env.duoToolbar && ' · ' + t[env.duoToolbar]}</dd></div>
         <div><dt>{t.enabled}</dt><dd>{boolean(env.underToolbar)}</dd></div>
       </dl>
       {supportHint && <p className="support-hint">{supportHint}</p>}

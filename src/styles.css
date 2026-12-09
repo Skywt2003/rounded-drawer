@@ -78,6 +78,8 @@ dd { min-width: 0; margin: 0; text-align: right; font-size: 14px; overflow-wrap:
   background: var(--system-blue); color: white; font: inherit; font-weight: 600; cursor: pointer;
 }
 .drawer-under-toolbar .confirm-button {
+  /* The measured toolbar inset is screen-relative; this button is drawer-relative. */
+  inset-inline: max(0px, calc(var(--toolbar-side-inset, 32px) - var(--inset)));
   bottom: max(0px, var(--screen-bottom) - var(--inset) - var(--visible-bottom) + env(safe-area-inset-bottom, 0px));
 }
 .confirm-switch { display: flex; align-items: center; justify-content: center; }
@@ -87,3 +89,51 @@ dd { min-width: 0; margin: 0; text-align: right; font-size: 14px; overflow-wrap:
 .support-hint { margin: 8px var(--card-padding) 0; font-size: 13px; }
 .feedback-link { color: var(--secondary); text-decoration: underline; text-underline-offset: 2px; -webkit-tap-highlight-color: transparent; }
 .footer-feedback { flex-basis: 100%; text-align: center; font-size: 13px; }
+
+/* The Duo's outer rail is outside the CSS viewport. Keep the text and
+   primary action inside the viewport while extending the sheet surface. */
+:root.drawer-under-toolbar:is([data-safari-toolbar-mode="duo-cover-portrait"], [data-safari-toolbar-mode="duo-cover-landscape"]) {
+  overflow-x: clip;
+}
+:root.drawer-under-toolbar:is([data-safari-toolbar-mode="duo-cover-portrait"], [data-safari-toolbar-mode="duo-cover-landscape"]) body {
+  overflow-x: clip;
+  overflow-y: visible;
+  position: static;
+}
+:root.drawer-under-toolbar:is([data-safari-toolbar-mode="duo-cover-portrait"], [data-safari-toolbar-mode="duo-cover-landscape"]) .drawer-viewport,
+:root.drawer-under-toolbar:is([data-safari-toolbar-mode="duo-cover-portrait"], [data-safari-toolbar-mode="duo-cover-landscape"]) .scrim {
+  left: calc(-1 * var(--left-rail));
+  right: auto;
+  width: var(--screen-width);
+}
+:root.drawer-under-toolbar:is([data-safari-toolbar-mode="duo-cover-portrait"], [data-safari-toolbar-mode="duo-cover-landscape"]) .drawer {
+  padding-inline: calc(24px + var(--left-rail)) calc(24px + var(--right-rail));
+}
+:root.drawer-under-toolbar:is([data-safari-toolbar-mode="duo-cover-portrait"], [data-safari-toolbar-mode="duo-cover-landscape"]) .confirm-button {
+  inset-inline: calc(max(0px, 32px - var(--inset)) + var(--left-rail))
+                calc(max(0px, 32px - var(--inset)) + var(--right-rail));
+}
+
+/* Horizontal cover Safari uses the same bottom bar on a shorter panel. */
+:root.drawer-under-toolbar[data-safari-toolbar-mode="duo-cover-landscape"] {
+  --sheet-size: min(calc(var(--half-screen) + 46px), calc(100dvh - 32px));
+}
+
+/* Keep the trigger reachable above the bottom bar on the short cover viewport. */
+:root[data-safari-toolbar-mode="duo-cover-landscape"] header h1 { font-size: 26px; }
+:root[data-safari-toolbar-mode="duo-cover-landscape"] header p { font-size: 14px; }
+:root[data-safari-toolbar-mode="duo-cover-landscape"] dl > div { padding-block: 5px; }
+
+/* WebKit clips negative horizontal overflow with an LTR document origin.
+   Mirror the root scroll origin for the left rail, keeping the actual UI LTR. */
+:root[data-duo-left-rail] { direction: rtl; }
+:root[data-duo-left-rail] body { direction: ltr; }
+
+/* Safari's outer side controls are 48px circles with a 24px screen inset. */
+.drawer .rail-close-button {
+  position: absolute;
+  top: 13px;
+  right: calc(24px - var(--inset));
+  width: 48px;
+  height: 48px;
+}
