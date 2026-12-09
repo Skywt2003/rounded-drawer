@@ -9,49 +9,62 @@ npm install rounded-drawer
 ```
 
 ```tsx
-import { RoundedDrawer, RoundedDrawerProvider } from "rounded-drawer"
+import {
+  RoundedDrawer, RoundedDrawerProvider, RoundedDrawerTrigger,
+  RoundedDrawerContent, RoundedDrawerHeader, RoundedDrawerTitle,
+  RoundedDrawerDescription, RoundedDrawerFooter, RoundedDrawerClose,
+} from "rounded-drawer"
 import "rounded-drawer/style.css"
 
 export function Example() {
   return (
     <RoundedDrawerProvider>
-      <RoundedDrawer title="Example">Your content</RoundedDrawer>
+      <RoundedDrawer>
+        <RoundedDrawerTrigger>Open</RoundedDrawerTrigger>
+        <RoundedDrawerContent>
+          <RoundedDrawerHeader>
+            <RoundedDrawerTitle>Example</RoundedDrawerTitle>
+            <RoundedDrawerDescription>Your content</RoundedDrawerDescription>
+          </RoundedDrawerHeader>
+          <RoundedDrawerFooter>
+            <RoundedDrawerClose>Done</RoundedDrawerClose>
+          </RoundedDrawerFooter>
+        </RoundedDrawerContent>
+      </RoundedDrawer>
     </RoundedDrawerProvider>
   )
 }
 ```
 
-Use one provider per document. For under-toolbar rendering, set `viewport-fit=cover` in the viewport meta tag, keep the document unscrolled, and use an independent viewport-height scroll container.
+Use one provider per document. For under-toolbar rendering, set `viewport-fit=cover` in the viewport meta tag, keep the document unscrolled, and use an independent viewport-height scroll container and the default body portal.
 
 ## API
 
-### RoundedDrawer
+All wrappers accept their corresponding Base UI props, including `render`, `className`, `style`, events, and refs where available.
 
-| Prop | Description |
+| Component | Description |
 | --- | --- |
-| `title` | Drawer title. |
-| `description`, `children` | Accessible description and content. |
-| `triggerLabel`, `confirmLabel`, `closeLabel` | Button labels. Default to Open, Confirm, and Close. |
-| `open`, `defaultOpen`, `onOpenChange` | Controlled or uncontrolled state. |
-| `actionsRef` | Base UI Drawer actions. |
+| `RoundedDrawer` | Base UI Drawer.Root, including state, callbacks, modal behavior, snap points, swipe direction, and handles. |
+| `RoundedDrawerTrigger` | Opens the drawer. Optional `haptics` uses a native switch on iPhone with the default renderer. |
+| `RoundedDrawerContent` | Composes Portal, Overlay, Viewport and Popup. Accepts Popup props plus `portalProps`, `overlayProps`, `viewportProps`, and `showOverlay` (default: true). |
+| `RoundedDrawerHeader` | Optional header layout. |
+| `RoundedDrawerTitle` | Accessible title. |
+| `RoundedDrawerDescription` | Accessible description. |
+| `RoundedDrawerBody` | Base UI Drawer.Content for scrollable content. |
+| `RoundedDrawerFooter` | Optional toolbar-aligned area for custom actions. |
+| `RoundedDrawerClose` | Dismisses the drawer. Optional `haptics` and `sideRail` for Duo. |
 
-### RoundedDrawerProvider
+For custom composition, use `RoundedDrawerPortal` (`statusBarTint` defaults to true), `RoundedDrawerOverlay`, `RoundedDrawerViewport`, and `RoundedDrawerPopup` directly. Additional exports: `RoundedDrawerSwipeArea`, `RoundedDrawerIndent`, `RoundedDrawerIndentBackground`, `RoundedDrawerVirtualKeyboardProvider`, and `createRoundedDrawerHandle`.
 
-| Prop | Description |
-| --- | --- |
-| `children` | Drawer components and page content. |
-| `underToolbar` | Enable under-toolbar rendering (default: `true`). |
-| `environment` | Optional geometry from `iphone-geometry`. |
+`RoundedDrawerProvider` accepts `underToolbar` (default: true) and an optional `environment` from `iphone-geometry`. Use `canRenderUnderToolbar(environment)` to check eligibility.
 
-Use `canRenderUnderToolbar(environment)` to check rendering eligibility.
+Under-toolbar rendering and the fitted Motion spring apply to bottom drawers without snap points. Other directions and snap-point drawers use Base UI's viewport-contained interaction and CSS transitions.
 
-Customize colors with `--rounded-drawer-background`, `--rounded-drawer-surface`, `--rounded-drawer-text`, `--rounded-drawer-close-surface`, and `--rounded-drawer-accent`.
+Customize the surface with `--rounded-drawer-surface`, text with `--rounded-drawer-text`, the status bar tint with `--rounded-drawer-background`, and the scrim with `--rounded-drawer-scrim-opacity`.
 
 ## Supported iPhones
 
-Safari on iOS 26 or later, including iPhone 11–17 families, iPhone 18 Pro and Pro Max (shared display profile), Air, SE (2nd and 3rd generation), and Duo (outer and inner displays, measured on iOS 27.2).
-
-Duo Split View renders beneath the bottom address bar within the page width. Both bottom corners follow the measured divider-side window curve. Unknown layouts use a viewport-contained drawer.
+Safari on iOS 26 or later, including iPhone 11–17 families, iPhone 18 Pro and Pro Max (shared display profile), Air, SE (2nd and 3rd generation), and Duo (Split View rendering is imperfect).
 
 ## License
 

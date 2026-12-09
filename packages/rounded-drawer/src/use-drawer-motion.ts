@@ -13,8 +13,9 @@ export function useDrawerMotion(
   popup: HTMLElement | null,
   open: boolean,
   openRef: RefObject<boolean>,
-  setOpen: (open: boolean) => void,
+  reopen: () => void,
   actions: RefObject<Drawer.Root.Actions | null>,
+  onOpenComplete: () => void,
 ) {
   const syncRef = useRef<() => void>(() => {});
 
@@ -54,6 +55,8 @@ export function useDrawerMotion(
         if (closing && !openRef.current && !gesture && target === next) {
           actions.current?.unmount();
           element.style.removeProperty('--drawer-motion-y');
+        } else if (!closing && openRef.current && !gesture && target === next) {
+          onOpenComplete();
         }
       }
     }
@@ -70,7 +73,7 @@ export function useDrawerMotion(
       gesture = { id, touch, moveTime: event.timeStamp, samples: [{ time: event.timeStamp, y: position }] };
       // Reopening a still-visible closing drawer lets Base UI take over the
       // same gesture from its current presentation position.
-      if (!openRef.current) flushSync(() => setOpen(true));
+      if (!openRef.current) flushSync(reopen);
     }
 
     function matches(event: PointerEvent | TouchEvent) {
@@ -145,9 +148,10 @@ export function useDrawerMotion(
       window.removeEventListener('touchcancel', end, true);
       y.stop();
       unsubscribe();
+      element.style.removeProperty('--drawer-motion-y');
       syncRef.current = () => {};
     };
-  }, [popup, openRef, setOpen, actions]);
+  }, [popup, openRef, reopen, actions, onOpenComplete]);
 
   useLayoutEffect(() => {
     syncRef.current();

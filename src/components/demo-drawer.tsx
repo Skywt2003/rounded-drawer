@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Drawer } from '@base-ui/react/drawer';
-import { RoundedDrawer } from 'rounded-drawer';
+import { RoundedDrawer, RoundedDrawerTrigger, RoundedDrawerContent, RoundedDrawerHeader,
+  RoundedDrawerTitle, RoundedDrawerDescription, RoundedDrawerClose, RoundedDrawerFooter } from 'rounded-drawer';
 import type { ReactNode } from 'react';
 import type { Messages } from '../locales.ts';
 
@@ -16,6 +17,21 @@ export function DemoDrawer({ t, description }: { t: Messages; description: React
     }
     return () => timers.forEach(clearTimeout);
   }, []);
-  return <RoundedDrawer title={t.drawer} triggerLabel={t.open} confirmLabel={t.confirm}
-    closeLabel={t.close} open={open} onOpenChange={setOpen} actionsRef={actions} description={description}/>;
+  return <RoundedDrawer open={open} onOpenChange={setOpen} actionsRef={actions}>
+    <RoundedDrawerTrigger className="rd-open-button" haptics aria-label={t.open}>{t.open}</RoundedDrawerTrigger>
+    <RoundedDrawerContent>
+      <RoundedDrawerHeader className="rd-demo-header">
+        <RoundedDrawerTitle className="rd-demo-title">{t.drawer}</RoundedDrawerTitle>
+        <RoundedDrawerClose className="rd-close-button" sideRail aria-label={t.close}>
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+            <path d="M2.5 2.5L17.5 17.5M17.5 2.5L2.5 17.5"/>
+          </svg>
+        </RoundedDrawerClose>
+      </RoundedDrawerHeader>
+      <RoundedDrawerDescription>{description}</RoundedDrawerDescription>
+      <RoundedDrawerFooter>
+        <RoundedDrawerClose className="rd-confirm-button" haptics aria-label={t.confirm}>{t.confirm}</RoundedDrawerClose>
+      </RoundedDrawerFooter>
+    </RoundedDrawerContent>
+  </RoundedDrawer>;
 }

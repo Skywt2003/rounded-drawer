@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useLayoutEffect, useState, type ReactNode } from 'react';
+import { Drawer } from '@base-ui/react/drawer';
 import { subscribeEnvironment, type IPhoneEnvironment } from 'iphone-geometry';
 import { canRenderUnderToolbar } from './screen-alignment.js';
 
@@ -78,7 +79,7 @@ export function RoundedDrawerProvider({ children, underToolbar = true, environme
     };
   }, [env?.underToolbar, env?.duoMirroredCover]);
 
-  return <EnvironmentContext.Provider value={env}>{children}</EnvironmentContext.Provider>;
+  return <EnvironmentContext.Provider value={env}><Drawer.Provider>{children}</Drawer.Provider></EnvironmentContext.Provider>;
 }
 
 export function useDrawerEnvironment() {

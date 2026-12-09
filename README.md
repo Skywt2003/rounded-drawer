@@ -18,7 +18,7 @@ pnpm dlx shadcn@latest add Skywt2003/rounded-drawer/rounded-drawer
 Import the component and stylesheet from your installed UI directory, for example:
 
 ```tsx
-import { RoundedDrawer, RoundedDrawerProvider } from "@/components/ui/rounded-drawer"
+import { RoundedDrawer, RoundedDrawerProvider, RoundedDrawerTrigger, RoundedDrawerContent, RoundedDrawerTitle } from "@/components/ui/rounded-drawer"
 import "@/components/ui/rounded-drawer/style.css"
 ```
 
@@ -29,7 +29,7 @@ npm install rounded-drawer
 ```
 
 ```tsx
-import { RoundedDrawer, RoundedDrawerProvider } from "rounded-drawer"
+import { RoundedDrawer, RoundedDrawerProvider, RoundedDrawerTrigger, RoundedDrawerContent, RoundedDrawerTitle } from "rounded-drawer"
 import "rounded-drawer/style.css"
 ```
 
@@ -37,7 +37,13 @@ Both installation methods use the same component API:
 
 ```tsx
 <RoundedDrawerProvider>
-  <RoundedDrawer title="Example">Your content</RoundedDrawer>
+  <RoundedDrawer>
+    <RoundedDrawerTrigger>Open</RoundedDrawerTrigger>
+    <RoundedDrawerContent>
+      <RoundedDrawerTitle>Example</RoundedDrawerTitle>
+      Your content
+    </RoundedDrawerContent>
+  </RoundedDrawer>
 </RoundedDrawerProvider>
 ```
 
@@ -56,9 +62,7 @@ Under-toolbar rendering requires Safari on iOS 26 or later and a recognized layo
 - iPhone 18 Pro and Pro Max (shared display profile for Pro Max)
 - iPhone Air
 - iPhone SE (2nd and 3rd generation)
-- iPhone Duo (outer and inner displays, measured on iOS 27.2)
-
-Duo Split View renders beneath the bottom address bar within the page width. Both bottom corners follow the measured divider-side window curve. Unknown layouts use a viewport-contained drawer.
+- iPhone Duo (Split View rendering is imperfect)
 
 ## License
 
