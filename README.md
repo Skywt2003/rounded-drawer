@@ -1,5 +1,7 @@
 # Rounded Drawer
 
+The most perfect drawer component for iPhone Safari. Try it out here: [drawer.skywt.net](https://drawer.skywt.net).
+
 A React drawer that renders beneath the Safari toolbar and matches the iPhone’s screen corners.
 
 ## Packages
@@ -59,7 +61,7 @@ For under-toolbar rendering, set `viewport-fit=cover` in the viewport meta tag, 
 Under-toolbar rendering requires Safari on iOS 26 or later and a recognized layout.
 
 - iPhone 11–17 families, including 16e and 17e
-- iPhone 18 Pro and Pro Max (shared display profile for Pro Max)
+- iPhone 18 Pro and Pro Max
 - iPhone Air
 - iPhone SE (2nd and 3rd generation)
 - iPhone Duo (Split View rendering is imperfect)

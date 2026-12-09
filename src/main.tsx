@@ -37,7 +37,7 @@ function App() {
   }, [lang]);
   useEffect(() => subscribeEnvironment(setEnv, override), [override]);
   const boolean = (value: boolean) => <span className={value ? 'yes' : 'no'}>{value ? t.yes : t.no}</span>;
-  const feedbackUrl = `mailto:me@skywt.net?subject=${encodeURIComponent(t.feedbackSubject)}&body=${encodeURIComponent(t.feedbackBody.replace(/\n/g, '\r\n'))}`;
+  const feedbackUrl = 'https://github.com/Skywt2003/rounded-drawer/issues/new';
   const underToolbar = canRenderUnderToolbar(env);
   const supportHint = underToolbar ? null
     : !env.device.isIPhone ? t.iPhoneRequired
