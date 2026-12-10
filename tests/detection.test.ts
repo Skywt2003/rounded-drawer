@@ -118,6 +118,8 @@ test('classifies all captured viewport states and enables all three recognized m
 
   const cover = inferEnvironment(coverScreen, measured);
   assert.equal(cover.duoMode, 'cover-portrait');
+  // The iOS Simulator reports the cover's large viewport 3px shorter.
+  assert.equal(inferEnvironment(coverScreen, {...measured, largeViewportHeight: 614.65625}).duoMode, 'cover-portrait');
   assert.equal(canRenderUnderToolbar(cover), true);
   assert.equal(cover.screenWidth, 466);
   assert.equal(cover.duoToolbarRail, 84);
