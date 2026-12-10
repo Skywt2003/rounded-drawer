@@ -1,8 +1,9 @@
-import type { CornerCurve, ScreenCornerProfile } from 'iphone-geometry';
+import type { CornerCurve, IPhoneEnvironment, ScreenCornerProfile } from 'iphone-geometry';
 
 type Point = [number, number];
 type Cubic = [Point, Point, Point, Point];
 type CornerShape = { extent: number; segments: Cubic[] };
+type CircularCorner = { extent: number; circular: true };
 
 function axes(calculate: (axis: 0 | 1) => number): Point {
   return [calculate(0), calculate(1)];
@@ -69,14 +70,27 @@ export function insetScreenCorner(profile: CornerCurve, inset = 8): CornerShape 
 // This is a direct shape fit, not a CSS border-radius value.
 const top: CornerShape = { extent: 43, segments: [[[0,43],[0,13.25],[13.25,0],[43,0]]] };
 
-export function drawerPath(width: number, height: number, profile: ScreenCornerProfile, inset = 8, landscape = false, screenAligned = true) {
-  let left = screenAligned ? insetScreenCorner(profile.left, inset) : top;
-  let right = screenAligned ? insetScreenCorner(profile.right, inset) : top;
-  if (landscape && profile.asymmetric) {
+// The native UIKit sheet on Duo's cover display uses an 8px circular hinge-side corner.
+const duoHingeCorner: CircularCorner = { extent: 8, circular: true };
+
+type DrawerPathOptions = {
+  inset?: number;
+  screenAligned?: boolean;
+  environment?: Pick<IPhoneEnvironment, 'landscape' | 'duoMode' | 'duoMirroredCover'> | null;
+};
+
+export function drawerPath(width: number, height: number, profile: ScreenCornerProfile, {
+  inset = 8, screenAligned = true, environment,
+}: DrawerPathOptions = {}) {
+  let left: CornerShape | CircularCorner = screenAligned ? insetScreenCorner(profile.left, inset) : top;
+  let right: CornerShape | CircularCorner = screenAligned ? insetScreenCorner(profile.right, inset) : top;
+  if (environment?.landscape && profile.asymmetric) {
     // Browser orientation does not establish which display edge is folded.
     // Use the larger corner on both sides rather than guessing.
     left = right = left.extent >= right.extent ? left : right;
   }
+  if (screenAligned && environment?.duoMode === 'cover-portrait') left = duoHingeCorner;
+  if (screenAligned && environment?.duoMirroredCover) left = right = duoHingeCorner;
   if (!(width > 0 && height > 0)) return '';
   const scale = Math.min(1, width/(top.extent*2), width/(left.extent+right.extent),
     height/(top.extent+Math.max(left.extent,right.extent)));
@@ -84,7 +98,13 @@ export function drawerPath(width: number, height: number, profile: ScreenCornerP
   const point = ([x,y]: Point) => `${num(x)} ${num(y)}`;
   const commands: string[] = [];
   const line = (x: number,y: number) => commands.push('L'+point([x,y]));
-  function corner(shape: CornerShape, map: (x: number, y: number) => Point, reverse = false) {
+  function corner(shape: CornerShape | CircularCorner, map: (x: number, y: number) => Point, reverse = false) {
+    if ('circular' in shape) {
+      const radius = shape.extent * scale;
+      const end = reverse ? map(0, radius) : map(radius, 0);
+      commands.push(`A${num(radius)} ${num(radius)} 0 0 1 ${point(end)}`);
+      return;
+    }
     const segments = reverse ? shape.segments.slice().reverse().map(s=>s.slice().reverse()) : shape.segments;
     for (const segment of segments) {
       commands.push('C' + segment.slice(1).map(p=>point(map(p[0]*scale,p[1]*scale))).join(' '));

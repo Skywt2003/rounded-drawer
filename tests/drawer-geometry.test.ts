@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { inferIPhone } from '../packages/iphone-geometry/src/iphone-corners.ts';
 import { screenCornerProfiles } from '../packages/iphone-geometry/src/screen-corner-profiles.ts';
-import { getScreenCornerProfile, getSafariTopInset, inferSafariToolbarMode } from '../packages/iphone-geometry/src/index.ts';
+import { getScreenCornerProfile, getSafariTopInset, inferEnvironment, inferSafariToolbarMode } from '../packages/iphone-geometry/src/index.ts';
 import { insetScreenCorner, drawerPath } from '../packages/rounded-drawer/src/drawer-geometry.ts';
 const detect = (width: number,height: number,dpr=3,ua='iPhone') => inferIPhone({width,height,dpr,userAgent:ua});
 const near = (a: number,b: number) => assert.ok(Math.abs(a-b)<1e-6,`${a} vs ${b}`);
@@ -85,6 +85,26 @@ test('top corners are continuous even for square screens; invalid size returns n
   assert.equal(drawerPath(0,333,profile),'');
 });
 
+test('Duo cover uses 8px circular arcs at the drawer’s hinge-side bottom corners', () => {
+  const screen = { width: 466, height: 678, dpr: 3 };
+  const metrics = { userAgent: safari.replace('26.5', '27.2'), scale: 1 };
+  const portrait = inferEnvironment(screen, { ...metrics, portrait: true, viewportWidth: 382,
+    smallViewportHeight: 580, largeViewportHeight: 617.65625, visualViewportHeight: 580 });
+  const landscape = { ...metrics, portrait: false, viewportWidth: 594,
+    smallViewportHeight: 368, largeViewportHeight: 405.65625, visualViewportHeight: 368 };
+  const railLeft = inferEnvironment(screen, { ...landscape, orientation: 'landscape-primary' });
+  const railRight = inferEnvironment(screen, { ...landscape, orientation: 'landscape-secondary' });
+  assert.ok(portrait.profile && railLeft.profile && railRight.profile);
+
+  const portraitPath = drawerPath(450, 300, portrait.profile, { environment: portrait });
+  assert.match(portraitPath, /L8 300 A8 8 0 0 1 0 292 L0 43/);
+  assert.equal(portraitPath.match(/A/g)?.length, 1);
+  const mirroredPath = drawerPath(662, 300, railLeft.profile, { environment: railLeft });
+  assert.match(mirroredPath, /L662 292 A8 8 0 0 1 654 300 L8 300 A8 8 0 0 1 0 292/);
+  assert.doesNotMatch(drawerPath(662, 300, railRight.profile, { environment: railRight }), /A/);
+  assert.doesNotMatch(drawerPath(366, 300, portrait.profile, { environment: portrait, screenAligned: false }), /A/);
+});
+
 test('Compact inference matches the measured simulator and physical phone signatures', () => {
   const metrics = { ...portraitSafari, scale: 1, standalone: false };
   for (const [width, height, small, large] of [[402, 874, 714, 754], [375, 812, 664, 704]]) {
@@ -115,6 +135,7 @@ test('ordinary viewport drawer uses a device-independent four-corner contour', (
   const pro = getScreenCornerProfile(detect(402, 874));
   const square = getScreenCornerProfile(detect(375, 667, 2));
   assert.ok(pro && square);
-  assert.equal(drawerPath(386, 357, pro, 8, false, false), drawerPath(386, 357, square, 8, false, false));
-  assert.notEqual(drawerPath(386, 357, pro, 8, false, false), drawerPath(386, 357, pro, 8, false, true));
+  const fallback = { screenAligned: false };
+  assert.equal(drawerPath(386, 357, pro, fallback), drawerPath(386, 357, square, fallback));
+  assert.notEqual(drawerPath(386, 357, pro, fallback), drawerPath(386, 357, pro));
 });

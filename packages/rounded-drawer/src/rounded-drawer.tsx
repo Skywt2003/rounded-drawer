@@ -249,7 +249,8 @@ export function RoundedDrawerPopup({children, className, ref, initialFocus, ...p
       const measuredInset = parseFloat(getComputedStyle(element).getPropertyValue('--rd-inset'));
       const inset = Number.isFinite(measuredInset) ? measuredInset : 8;
       const profile = env?.profile ?? {id: 'fallback', left: [0, 0, 0, 0], right: [0, 0, 0, 0]} as const;
-      setShape({width, height, path: drawerPath(width, height, profile, inset, env?.landscape ?? false, root.screenAligned)});
+      const path = drawerPath(width, height, profile, { inset, screenAligned: root.screenAligned, environment: env });
+      setShape({width, height, path});
     };
     refresh();
     const observer = new ResizeObserver(refresh);
