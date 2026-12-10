@@ -69,5 +69,15 @@ dd { min-width: 0; margin: 0; text-align: right; font-size: 14px; overflow-wrap:
 .rd-close-button { grid-column: 3; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 0; background: var(--close-surface, var(--background)); color: var(--text); cursor: pointer; }
 .rd-confirm-button { display: flex; width: 100%; align-items: center; justify-content: center; min-height: 50px; border: 0; border-radius: 999px; padding: 12px 20px; background: var(--system-blue); color: white; font: inherit; font-weight: 600; cursor: pointer; }
 .rd-open-button, .rd-confirm-button { -webkit-tap-highlight-color: transparent; }
-.rd-open-button:active, .rd-confirm-button:active { filter: brightness(.9); }
+.demo-haptic-button { position: relative; display: inline-flex; align-items: center; justify-content: center; pointer-events: none; -webkit-tap-highlight-color: transparent; }
+.demo-haptic-button > button { pointer-events: auto; }
+.demo-haptic-button > input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  opacity: 0; appearance: auto; -webkit-appearance: auto;
+  clip-path: inset(0 round 999px); cursor: pointer; pointer-events: auto;
+}
+.demo-haptic-button > input:disabled { pointer-events: none; }
+.demo-haptic-button:has(> .rd-confirm-button) { width: 100%; }
+.rd-open-button:active, .rd-confirm-button:active,
+.demo-haptic-button:has(> input[data-pressed]) > :is(.rd-open-button, .rd-confirm-button) { filter: brightness(.9); }
 .rd-open-button:focus-visible, .rd-close-button:focus-visible, .rd-confirm-button:focus-visible { outline: 2px solid #007aff; outline-offset: 3px; }

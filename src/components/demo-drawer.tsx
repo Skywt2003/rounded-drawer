@@ -4,10 +4,12 @@ import { RoundedDrawer, RoundedDrawerTrigger, RoundedDrawerContent, RoundedDrawe
   RoundedDrawerTitle, RoundedDrawerDescription, RoundedDrawerClose, RoundedDrawerFooter } from 'rounded-drawer';
 import type { ReactNode } from 'react';
 import type { Messages } from '../locales.ts';
+import { renderHapticButton } from './haptic-button.tsx';
 
-export function DemoDrawer({ t, description }: { t: Messages; description: ReactNode }) {
+export function DemoDrawer({ t, description, isIPhone }: { t: Messages; description: ReactNode; isIPhone: boolean }) {
   const actions = useRef<Drawer.Root.Actions>(null);
   const [open, setOpen] = useState(false);
+  const hapticRender = isIPhone || /iPhone|iPod/.test(navigator.userAgent) ? renderHapticButton : undefined;
   useEffect(() => {
     if (!new URLSearchParams(location.search).has('record')) return;
     const timers: number[] = [];
@@ -18,7 +20,7 @@ export function DemoDrawer({ t, description }: { t: Messages; description: React
     return () => timers.forEach(clearTimeout);
   }, []);
   return <RoundedDrawer open={open} onOpenChange={setOpen} actionsRef={actions}>
-    <RoundedDrawerTrigger className="rd-open-button" haptics aria-label={t.open}>{t.open}</RoundedDrawerTrigger>
+    <RoundedDrawerTrigger className="rd-open-button" render={hapticRender} haptics={!hapticRender} aria-label={t.open}>{t.open}</RoundedDrawerTrigger>
     <RoundedDrawerContent>
       <RoundedDrawerHeader className="rd-demo-header">
         <RoundedDrawerTitle className="rd-demo-title">{t.drawer}</RoundedDrawerTitle>
@@ -30,7 +32,7 @@ export function DemoDrawer({ t, description }: { t: Messages; description: React
       </RoundedDrawerHeader>
       <RoundedDrawerDescription>{description}</RoundedDrawerDescription>
       <RoundedDrawerFooter>
-        <RoundedDrawerClose className="rd-confirm-button" haptics aria-label={t.confirm}>{t.confirm}</RoundedDrawerClose>
+        <RoundedDrawerClose className="rd-confirm-button" render={hapticRender} haptics={!hapticRender} aria-label={t.confirm}>{t.confirm}</RoundedDrawerClose>
       </RoundedDrawerFooter>
     </RoundedDrawerContent>
   </RoundedDrawer>;

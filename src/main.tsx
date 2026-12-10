@@ -58,7 +58,7 @@ function App() {
       </dl>
       {supportHint && <p className="support-hint">{supportHint}</p>}
     </section>
-    <DemoDrawer t={t} description={supportHint ?? (env.duoMode === 'inner-window' ? t.splitDetail : t.physicalDetail)}/>
+    <DemoDrawer t={t} isIPhone={env.device.isIPhone} description={supportHint ?? (env.duoMode === 'inner-window' ? t.splitDetail : t.physicalDetail)}/>
     <footer className="settings">
       <div className="footer-links">
         <a className="feedback-link" href={feedbackUrl}>{t.sendFeedback}</a>
