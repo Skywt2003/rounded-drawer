@@ -71,4 +71,10 @@ function App() {
 }
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing demo root element');
+
+// Cancel Safari's pinch gesture across the demo, including the drawer portal.
+const preventPinchZoom = (event: Event) => event.preventDefault();
+document.addEventListener('gesturestart', preventPinchZoom, { capture: true, passive: false });
+document.addEventListener('gesturechange', preventPinchZoom, { capture: true, passive: false });
+
 createRoot(root).render(<App/>);
