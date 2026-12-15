@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { inferEnvironment, isSafari } from '../packages/iphone-geometry/src/detection.ts';
 import { canRenderUnderToolbar } from '../packages/rounded-drawer/src/screen-alignment.ts';
 const safari = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) Version/26.5 Mobile/15E148 Safari/604.1';
+const desktopSafari = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15';
 const screen = {width: 402, height: 874, dpr: 3};
 const metrics = {userAgent: safari, portrait: true, largeViewportHeight: 754, smallViewportHeight: 714, viewportWidth: 402, scale: 1, standalone: false};
 test('Compact match enables known corner profile with both required conditions', () => {
@@ -70,8 +71,21 @@ test('unsupported geometry and non-Safari fail closed', () => {
   assert.equal(unmatched.hasCornerData, false);
 });
 test('desktop Safari is Safari, but not a known toolbar geometry', () => {
-  assert.equal(isSafari('Mozilla/5.0 (Macintosh) Version/26.5 Safari/605.1.15'), true);
-  assert.equal(inferEnvironment(screen, {...metrics, userAgent: 'Mozilla/5.0 (Macintosh) Version/26.5 Safari/605.1.15'}).mode, 'unknown');
+  assert.equal(isSafari(desktopSafari), true);
+  const desktop = {...metrics, userAgent: desktopSafari, maxTouchPoints: 5};
+  for (const [display, overrides] of [
+    [screen, {maxTouchPoints: 0}],
+    [screen, {scale: 1.2}],
+    [screen, {standalone: true}],
+    [screen, {smallViewportHeight: 730}],
+    [screen, {userAgent: desktopSafari.replace('26.5', '18.7')}],
+    [screen, {userAgent: desktopSafari.replace('Version/26.5', 'Chrome/140.0')}],
+    [{width: 820, height: 1180, dpr: 2}, {}],
+  ] as const) {
+    const env = inferEnvironment(display, {...desktop, ...overrides});
+    assert.equal(env.device.isIPhone, false);
+    assert.equal(canRenderUnderToolbar(env), false);
+  }
 });
 
 test('classifies all captured viewport states and enables all three recognized modes', async () => {
@@ -81,13 +95,17 @@ test('classifies all captured viewport states and enables all three recognized m
   const widths = (await readFile(new URL('../evidence/all-iphone-26/safari-toolbar-widths.csv', import.meta.url), 'utf8')).trim().split(/\r?\n/).slice(1).map(line => line.split(','));
   assert.equal(widths.length, 93);
   for (const { groundTruth, model, state, sample } of samples) {
-    const env = inferEnvironment({ width: sample.screen.width, height: sample.screen.height, dpr: sample.dpr }, {
+    const display = { width: sample.screen.width, height: sample.screen.height, dpr: sample.dpr };
+    const viewport = {
       userAgent: sample.userAgent, portrait: sample.portrait,
       largeViewportHeight: sample.lvh, smallViewportHeight: sample.svh,
       viewportWidth: sample.inner.width, scale: sample.visual.scale,
       standalone: sample.standalone, visualViewportHeight: sample.visual.height,
       visualViewportOffsetTop: sample.visual.offsetTop,
-    });
+    };
+    const env = inferEnvironment(display, viewport);
+    const desktop = inferEnvironment(display, {...viewport, userAgent: desktopSafari, maxTouchPoints: 5});
+    assert.deepEqual(desktop, env, `${model} ${state} desktop-mode replay`);
     const expected = groundTruth.toLowerCase();
     assert.equal(env.mode, expected, `${model} ${state} ${expected}`);
     assert.equal(canRenderUnderToolbar(env), true, `${model} ${state} eligibility`);
@@ -119,6 +137,9 @@ test('classifies all captured viewport states and enables all three recognized m
     smallViewportHeight: 580, largeViewportHeight: 617.65625, visualViewportHeight: 580};
 
   const cover = inferEnvironment(coverScreen, measured);
+  const desktopCover = inferEnvironment(coverScreen, {...measured,
+    userAgent: desktopSafari.replace('26.5', '27.2'), maxTouchPoints: 5});
+  assert.deepEqual(desktopCover, cover);
   assert.equal(cover.duoMode, 'cover-portrait');
   assert.equal(canRenderUnderToolbar(cover), true);
   assert.equal(cover.screenWidth, 466);

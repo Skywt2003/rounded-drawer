@@ -1,0 +1,108 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+      - run: node tools/release-npm.mjs pack release
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: npm-packages
+          path: release/
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: demo
+          path: dist/
+          if-no-files-found: error
+          overwrite: true
+
+  npm:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: npm-main
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: npm-packages
+          path: release/
+      - run: node tools/release-npm.mjs publish release
+
+  cloudflare:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: cloudflare-main
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: demo
+          path: dist/
+      - name: Deploy the demo
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 59fa58f01b04bbd31c3e7511e5350a27
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]]; then
+            echo "::error::The build is no longer the main branch head."
+            exit 1
+          fi
+          if [[ -z "$CLOUDFLARE_API_TOKEN" ]]; then
+            echo "::error::Configure the CLOUDFLARE_API_TOKEN repository secret."
+            exit 1
+          fi
+          npm exec --yes --package=wrangler@4.127.1 -- wrangler deploy --message "GitHub Actions $GITHUB_SHA"
+      - name: Verify the live demo
+        run: |
+          asset="$(grep -oE '/assets/index-[^"]+\.js' dist/index.html | head -1)"
+          test -n "$asset"
+          for attempt in {1..8}; do
+            if curl -fsS "https://drawer.skywt.net/?deployment=$GITHUB_SHA" -o /tmp/drawer-index.html &&
+              grep -Fq "$asset" /tmp/drawer-index.html &&
+              curl -fsS "https://drawer.skywt.net$asset" -o /dev/null &&
+              curl -fsS "https://drawer.skywt.net/toolbar-probe.html?locked" -o /dev/null; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The live demo did not serve this build."
+          exit 1

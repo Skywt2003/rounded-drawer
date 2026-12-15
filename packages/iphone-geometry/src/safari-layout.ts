@@ -5,6 +5,7 @@ export type SafariToolbarMode = SafariLayout | 'unknown';
 
 export interface SafariViewportMetrics {
   userAgent: string;
+  maxTouchPoints?: number;
   portrait: boolean;
   orientation?: OrientationType;
   smallViewportHeight?: number;
@@ -37,8 +38,17 @@ export function getMobileSafariMajorVersion(userAgent: string) {
   return Number(/\bVersion\/(\d+)[\d.]* Mobile\/\S+ Safari\//.exec(userAgent)?.[1]);
 }
 
-export function getSafariTopInset(device: InferredIPhone, { userAgent, portrait, largeViewportHeight = NaN }: SafariViewportMetrics) {
-  const safariVersion = getMobileSafariMajorVersion(userAgent);
+export function getDesktopModeSafariMajorVersion({userAgent, maxTouchPoints = 0}: SafariViewportMetrics) {
+  if (!(maxTouchPoints >= 2)) return NaN;
+  // Request Desktop Website uses Safari's Mac UA while retaining multitouch.
+  // This can also match iPadOS. Device inference additionally requires iPhone geometry.
+  return Number(/^Mozilla\/5\.0 \(Macintosh; Intel Mac OS X [\d_]+\) AppleWebKit\/[\d.]+ \(KHTML, like Gecko\) Version\/(\d+)[\d.]* Safari\/[\d.]+$/.exec(userAgent)?.[1]);
+}
+
+export function getSafariTopInset(device: InferredIPhone, metrics: SafariViewportMetrics) {
+  const { userAgent, portrait, largeViewportHeight = NaN } = metrics;
+  const mobileVersion = getMobileSafariMajorVersion(userAgent);
+  const safariVersion = Number.isNaN(mobileVersion) ? getDesktopModeSafariMajorVersion(metrics) : mobileVersion;
   if (!device.isIPhone || !portrait || !(safariVersion >= 26)) return null;
 
   const key = [device.width, device.height, device.dpr].join(':');

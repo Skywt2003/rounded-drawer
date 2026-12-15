@@ -2,7 +2,7 @@ import { inferDuoLayout } from './duo-layout.ts';
 import { inferIPhone, type ScreenMetrics } from './iphone-corners.ts';
 import { getScreenCornerProfile } from './corner-profile.ts';
 import type { CornerCurve } from './screen-corner-profiles.ts';
-import { getMobileSafariMajorVersion, getSafariDocumentTopInset, getSafariToolbarSideInset, inferSafariToolbarMode, type SafariToolbarMode, type SafariViewportMetrics } from './safari-layout.ts';
+import { getDesktopModeSafariMajorVersion, getMobileSafariMajorVersion, getSafariDocumentTopInset, getSafariToolbarSideInset, inferSafariToolbarMode, type SafariToolbarMode, type SafariViewportMetrics } from './safari-layout.ts';
 
 // Fitted from the two divider-side Safari window contours on iOS 27.2.
 const duoSplitCorner: CornerCurve = [42, 21.08, 8.79, 6.31];
@@ -15,11 +15,22 @@ export function isSafari(userAgent: string) {
 
 export function inferEnvironment(screen: ScreenMetrics, metrics: SafariViewportMetrics, override = NaN) {
   const safari = isSafari(metrics.userAgent);
-  const iosMajorVersion = safari ? getMobileSafariMajorVersion(metrics.userAgent)
+  const reportedIOSVersion = safari ? getMobileSafariMajorVersion(metrics.userAgent)
     : Number(/\biPhone OS (\d+)/i.exec(metrics.userAgent)?.[1]);
-  const duo = safari && iosMajorVersion >= 27 && /\biPhone\b/.test(metrics.userAgent)
+  const reportedDevice = inferIPhone({...screen, userAgent: metrics.userAgent});
+  const desktopVersion = safari && !reportedDevice.isIPhone ? getDesktopModeSafariMajorVersion(metrics) : NaN;
+  const desktopCandidate = desktopVersion >= 26;
+  const duo = safari && ((reportedDevice.isIPhone && reportedIOSVersion >= 27) || desktopVersion >= 27)
     ? inferDuoLayout(screen, metrics) : null;
-  const device = inferIPhone({ ...(duo ?? screen), dpr: screen.dpr, userAgent: metrics.userAgent });
+  const candidate = duo || desktopCandidate
+    ? inferIPhone({...(duo ?? screen), dpr: screen.dpr}, true)
+    : reportedDevice;
+  const standardMode: SafariToolbarMode | 'not-applicable' = safari ? inferSafariToolbarMode(candidate, metrics) : 'not-applicable';
+  const standard = standardMode === 'compact' || standardMode === 'bottom' || standardMode === 'top';
+  // iPadOS can report the same desktop UA and touch count. Confirm the viewport signature first.
+  const desktopIPhone = desktopCandidate && (duo !== null || standard);
+  const device = duo || desktopIPhone ? candidate : reportedDevice;
+  const iosMajorVersion = desktopIPhone ? desktopVersion : reportedIOSVersion;
   const measuredProfile = getScreenCornerProfile(device);
   // Rotation puts either both hinge-side or both outer-edge corners at the bottom.
   const duoMirroredCover = duo?.duoMode === 'cover-landscape' && metrics.orientation === 'landscape-primary';
@@ -31,10 +42,8 @@ export function inferEnvironment(screen: ScreenMetrics, metrics: SafariViewportM
     profile = {id: 'iPhone Duo (Split View)', left: duoSplitCorner, right: duoSplitCorner, asymmetric: false};
   }
   const ios26OrAbove = device.isIPhone && iosMajorVersion >= 26;
-  const standardMode: SafariToolbarMode | 'not-applicable' = safari ? inferSafariToolbarMode(device, metrics) : 'not-applicable';
   const mode = duo?.mode ?? standardMode;
   const hasCornerData = profile !== null;
-  const standard = standardMode === 'compact' || standardMode === 'bottom' || standardMode === 'top';
   // Geometry is available when a recognized layout establishes the document
   // origin, independently of whether a component can use the corner profile.
   const measuredTopInset = duo ? duo.top : standard ? getSafariDocumentTopInset(device, metrics, standardMode) : null;
@@ -79,6 +88,7 @@ export function detectEnvironment(override = NaN): IPhoneEnvironment {
   probe.remove();
   return inferEnvironment({width: screen.width, height: screen.height, dpr: devicePixelRatio}, {
     userAgent: navigator.userAgent,
+    maxTouchPoints: navigator.maxTouchPoints,
     orientation: screen.orientation?.type,
     portrait: screen.width < screen.height && matchMedia('(orientation: portrait)').matches,
     largeViewportHeight,

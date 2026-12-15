@@ -2,6 +2,11 @@
   "name": "iphone-geometry",
   "version": "0.1.1",
   "description": "iPhone screen corner and Safari viewport geometry inference.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Skywt2003/rounded-drawer.git",
+    "directory": "packages/iphone-geometry"
+  },
   "type": "module",
   "files": [
     "dist"

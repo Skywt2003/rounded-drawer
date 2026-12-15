@@ -2,6 +2,11 @@
   "name": "rounded-drawer",
   "version": "0.1.1",
   "description": "A screen-aligned drawer for React and iPhone Safari.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Skywt2003/rounded-drawer.git",
+    "directory": "packages/rounded-drawer"
+  },
   "type": "module",
   "files": [
     "dist"

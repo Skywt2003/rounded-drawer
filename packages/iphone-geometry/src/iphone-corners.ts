@@ -41,8 +41,10 @@ const profiles: ModelProfile[] = [
  * For conflicting known radii, choose the larger one to avoid clipping.
  * A null radius means no defensible uniform radius is available.
  */
-export function inferIPhone({ userAgent, width, height, dpr }: ScreenMetrics & { userAgent?: string }) {
-  const isIPhone = /\biPhone\b/i.test(userAgent ?? '') && !/\biPad\b/i.test(userAgent ?? '');
+export function inferIPhone(
+  { userAgent = '', width, height, dpr }: ScreenMetrics & { userAgent?: string },
+  isIPhone = /\biPhone\b/i.test(userAgent) && !/\biPad\b/i.test(userAgent),
+) {
   const short = Math.min(width, height);
   const long = Math.max(width, height);
   const matches = isIPhone ? profiles.filter(([w, h, scale]) =>

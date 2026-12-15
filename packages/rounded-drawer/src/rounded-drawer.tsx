@@ -122,11 +122,12 @@ export function RoundedDrawer<Payload = unknown>({
 }
 
 function useNativeHaptics(enabled: boolean) {
+  const env = useDrawerEnvironment();
   const [native, setNative] = useState(false);
   useLayoutEffect(() => {
     if (enabled) setNative(/iPhone|iPod/.test(navigator.userAgent));
   }, [enabled]);
-  return enabled && native;
+  return enabled && (native || env?.device.isIPhone === true);
 }
 
 function vibrate() {
