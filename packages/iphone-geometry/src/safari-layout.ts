@@ -68,17 +68,16 @@ export function getSafariDocumentTopInset(device: InferredIPhone, metrics: Safar
 // The other measured device groups use a 94px small-to-large viewport delta.
 const tallBottomToolbar = new Set(['393:852:3', '402:874:3', '420:912:3', '430:932:3', '440:956:3']);
 
-/** Physical-screen side inset of the entire expanded toolbar, in CSS px.
- * Pixel measurements of all 31 iOS 26.5 simulator models agree with these
- * three layout rules, including the same two Bottom groups as the height
- * classifier. See evidence/all-iphone-26/safari-toolbar-widths.csv.
+/** Physical-screen side inset of the expanded Safari bar, in CSS px.
+ * In Bottom mode this measures the address pill. Its edges are 16px inside
+ * the outer toolbar in both groups measured in safari-toolbar-widths.csv.
  * Keep the expanded width even when the toolbar collapses.
  */
 export function getSafariToolbarSideInset(device: InferredIPhone, mode: SafariLayout) {
   if (mode === 'compact') return 34;
   if (mode === 'top') return 28;
   const key = [device.width, device.height, device.dpr].join(':');
-  return tallBottomToolbar.has(key) ? 14 : 8;
+  return tallBottomToolbar.has(key) ? 30 : 24;
 }
 
 /** Infer the three measured portrait Safari layouts using both viewport bounds.

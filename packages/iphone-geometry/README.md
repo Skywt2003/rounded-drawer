@@ -39,7 +39,7 @@ The first three functions report an `IPhoneEnvironment` with these fields:
 | `screenWidth`, `screenHeight`, `landscape` | Screen dimensions in the current orientation. |
 | `mode` | `compact`, `bottom`, `top`, `unknown`, or `not-applicable`. |
 | `topInset`, `visibleBottom`, `largeViewportHeight`, `compactExpandedBottom` | Document and viewport geometry. |
-| `toolbarWidth`, `toolbarSideInset` | Expanded bottom Safari toolbar width and side inset. Duo cover portrait and Split View insets are page-relative. Other measured insets are screen-relative. |
+| `toolbarWidth`, `toolbarSideInset` | Expanded Safari bar width and side inset. In Bottom mode these describe the address pill. Duo cover portrait and Split View insets are page-relative. Other measured insets are screen-relative. |
 | `duoMode` | `cover-portrait`, `cover-landscape`, `inner-portrait`, `inner-landscape`, `inner-window`, or `null`. |
 | `duoToolbarRail`, `duoMirroredCover` | Duo outer display side rail geometry. |
 

@@ -99,10 +99,12 @@ test('classifies all captured viewport states and enables all three recognized m
     const measuredWidth = widths.find(row => row[0] === model && row[4] === expected);
     assert.ok(measuredWidth, `${model} ${expected} toolbar width sample`);
     assert.ok(env.toolbarSideInset !== null);
-    const expectedWidth = Number(measuredWidth[1]) - Number(measuredWidth[7]) - Number(measuredWidth[8]);
+    const edges = expected === 'bottom' ? measuredWidth.slice(12, 14) : measuredWidth.slice(7, 9);
+    assert.ok(edges.length === 2 && edges.every(Boolean), `${model} ${expected} measured edges`);
+    const expectedWidth = Number(measuredWidth[1]) - Number(edges[0]) - Number(edges[1]);
     assert.ok(env.toolbarWidth !== null && Math.abs(env.toolbarWidth - expectedWidth) <= 1,
       `${model} ${expected} toolbar width: ${env.toolbarWidth} != ${expectedWidth}`);
-    for (const edge of measuredWidth.slice(7, 9)) {
+    for (const edge of edges) {
       assert.ok(Math.abs(env.toolbarSideInset - Number(edge)) <= 0.5,
         `${model} ${state} ${expected} side inset: ${env.toolbarSideInset} != ${edge}`);
     }

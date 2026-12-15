@@ -3,8 +3,8 @@
 
 Uses libpng's simplified RGB reader (no Python packages required).
 The outer edge is the strongest inward RGB gradient averaged over a vertical
-band through the straight side of the toolbar. Search only the outermost
-4–44 logical px to exclude toolbar icons and interior controls.
+band through the straight side of the toolbar. The darker address pill in
+Bottom mode is measured in a higher band with the opposite gradient.
 """
 import csv
 import ctypes as c
@@ -54,22 +54,31 @@ def measure(path, logical_width, mode):
     scale = width / logical_width
     lo, hi = {'compact': (52, 64), 'top': (46, 58), 'bottom': (54, 86)}[mode]
 
-    def scan(mirror):
+    def scan(mirror, lo, hi, start, end, polarity=1):
         candidates = []
-        for x in range(round(4 * scale), round(44 * scale)):
+        for x in range(round(start * scale), round(end * scale)):
             xx = width - 1 - x if mirror else x
             deltas = []
             for y in range(height - round(hi * scale), height - round(lo * scale)):
                 index = (y * width + xx) * 3
                 previous = index + (3 if mirror else -3)
                 deltas.append(sum(pixels[index:index + 3]) - sum(pixels[previous:previous + 3]))
-            candidates.append((mean(deltas), x / scale))
+            candidates.append((polarity * mean(deltas), x / scale))
         return max(candidates)
 
-    left, right = scan(False), scan(True)
-    if min(left[0], right[0]) < 15 or abs(left[1] - right[1]) > 0.5:
-        raise ValueError(f'Unresolved toolbar edge: {path}: {left}, {right}')
-    return width, scale, left, right
+    def edges(lo, hi, start, end, polarity=1):
+        left, right = (scan(mirror, lo, hi, start, end, polarity) for mirror in (False, True))
+        if min(left[0], right[0]) < 15 or abs(left[1] - right[1]) > 0.5:
+            raise ValueError(f'Unresolved toolbar edge: {path}: {left}, {right}')
+        return left, right
+
+    left, right = edges(lo, hi, 4, 44)
+    address_insets = ('', '')
+    if mode == 'bottom':
+        # Taller Bottom toolbars put the address pill 6 CSS px higher.
+        center = 102 if left[1] > 10 else 96
+        address_insets = tuple(f'{inset:.3f}' for _, inset in edges(center - 3, center + 3, 18, 37, -1))
+    return width, scale, left, right, address_insets
 
 
 def main():
@@ -77,17 +86,18 @@ def main():
     writer = csv.writer(sys.stdout, lineterminator='\n')
     writer.writerow(['model', 'width', 'height', 'dpr', 'mode', 'imageWidth',
                      'nativeScale', 'leftInset', 'rightInset', 'leftContrast',
-                     'rightContrast', 'screenshot'])
+                     'rightContrast', 'screenshot', 'addressLeftInset',
+                     'addressRightInset'])
     for folder in sorted(root.glob('iPhone-*')):
         model = json.loads((folder / 'device.json').read_text())['model']
         for mode in ('compact', 'bottom', 'top'):
             path = folder / f'{mode}-demo-closed.png'
-            width, scale, left, right = measure(path, model['width'], mode)
+            width, scale, left, right, address_insets = measure(path, model['width'], mode)
             writer.writerow([model['name'], model['width'], model['height'],
                              model['dpr'], mode, width, f'{scale:.3f}',
                              f'{left[1]:.3f}', f'{right[1]:.3f}',
                              f'{left[0]:.2f}', f'{right[0]:.2f}',
-                             path.relative_to(root)])
+                             path.relative_to(root), *address_insets])
 
 
 if __name__ == '__main__':

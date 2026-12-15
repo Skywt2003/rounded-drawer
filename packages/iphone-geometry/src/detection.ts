@@ -43,8 +43,8 @@ export function inferEnvironment(screen: ScreenMetrics, metrics: SafariViewportM
   const split = duo?.duoMode === 'inner-window';
   const coverPortraitBottom = duo?.duoMode === 'cover-portrait' && duo.mode === 'bottom';
   const coverLandscapeBottom = duo?.duoMode === 'cover-landscape' && duo.mode === 'bottom';
-  // On the Duo, portrait and Split View center the bottom pill within the
-  // page. The landscape cover instead centers it across the physical display.
+  // The Duo already measures the address pill. Portrait and Split View
+  // center it within the page. The landscape cover centers it on the display.
   const toolbarInsetIsPageRelative = split || coverPortraitBottom;
   const toolbarSideInset = toolbarInsetIsPageRelative ? 24
     : coverLandscapeBottom ? 172
