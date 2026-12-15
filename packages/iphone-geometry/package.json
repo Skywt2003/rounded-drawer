@@ -1,6 +1,6 @@
 {
   "name": "iphone-geometry",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "iPhone screen corner and Safari viewport geometry inference.",
   "repository": {
     "type": "git",
