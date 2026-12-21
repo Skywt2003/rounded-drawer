@@ -1,3 +1,5 @@
+import { detectEnvironment } from 'iphone-geometry';
+
 const viewportMeta = document.querySelector<HTMLMetaElement>('meta[name=viewport]');
 const output = document.querySelector<HTMLPreElement>('#output');
 const fitButton = document.querySelector<HTMLButtonElement>('#fit');
@@ -25,6 +27,8 @@ const measure = {
   vh: measureHeight('100vh'),
   safeTop: measureHeight('env(safe-area-inset-top, 9999px)'),
   safeBottom: measureHeight('env(safe-area-inset-bottom, 9999px)'),
+  safeLeft: measureHeight('env(safe-area-inset-left, 9999px)'),
+  safeRight: measureHeight('env(safe-area-inset-right, 9999px)'),
   maxTop: measureHeight('env(safe-area-max-inset-top, 9999px)'),
   maxBottom: measureHeight('env(safe-area-max-inset-bottom, 9999px)'),
 };
@@ -41,8 +45,11 @@ const report = () => {
   const v = window.visualViewport;
   const svh = measure.svh();
   const lvh = measure.lvh();
+  const env = detectEnvironment();
   const data = {
     cover, locked,
+    standalone: navigator.standalone ?? null,
+    orientation: screen.orientation?.type ?? null,
     screen: [screen.width, screen.height],
     dpr: devicePixelRatio,
     inner: [innerWidth, innerHeight],
@@ -53,16 +60,19 @@ const report = () => {
     scrollY,
     svh, lvh, dvh: measure.dvh(), vh: measure.vh(),
     safeTop: safeInset(measure.safeTop()), safeBottom: safeInset(measure.safeBottom()),
+    safeLeft: safeInset(measure.safeLeft()), safeRight: safeInset(measure.safeRight()),
     maxTop: safeInset(measure.maxTop()), maxBottom: safeInset(measure.maxBottom()),
     toolbarDelta: lvh - svh,
     screenMinusSmall: screen.height - svh,
+    detected: {duoMode: env.duoMode, mode: env.mode, topInset: env.topInset, duoToolbarRail: env.duoToolbarRail,
+      screen: [env.screenWidth, env.screenHeight], profile: env.profile?.id ?? null},
   };
   output.textContent = JSON.stringify(data, null, 1).replace(/\[\s+([^\]]+)\]/g,
     (_, values: string) => '[' + values.replace(/\s+/g, ' ').trimEnd() + ']');
 };
 
 const apply = () => {
-  viewportMeta.content = 'width=device-width,initial-scale=1' + (cover ? ',viewport-fit=cover' : '');
+  viewportMeta.content = 'width=device-width,initial-scale=1,shrink-to-fit=no' + (cover ? ',viewport-fit=cover' : '');
   document.documentElement.style.overflow = locked ? 'hidden' : '';
   document.body.style.minHeight = locked ? '100dvh' : '240vh';
   report();

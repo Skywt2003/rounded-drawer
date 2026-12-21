@@ -15,6 +15,8 @@
   --rd-close-surface: var(--rounded-drawer-close-surface, var(--rd-background));
   --rd-system-blue: var(--rounded-drawer-accent, #0088ff);
   --rd-scrim-opacity: var(--rounded-drawer-scrim-opacity, .32);
+  --rd-card-accent: var(--rounded-drawer-card-accent, var(--rd-system-blue));
+  --rd-card-fill: var(--rounded-drawer-card-fill, rgb(116 116 128 / 8%));
 }
 @media (prefers-color-scheme: dark) {
   .rd-drawer-layer {
@@ -23,6 +25,7 @@
     --rd-text: var(--rounded-drawer-text, #fff);
     --rd-close-surface: var(--rounded-drawer-close-surface, #232324);
     --rd-system-blue: var(--rounded-drawer-accent, #0091ff);
+    --rd-card-fill: var(--rounded-drawer-card-fill, rgb(118 118 128 / 18%));
   }
 }
 .rd-drawer { color: var(--rd-text); }
@@ -74,26 +77,27 @@
   overflow: visible;
 }
 
-/* The Duo's outer rail is outside the CSS viewport. Keep the text and
-   primary action inside the viewport while extending the sheet surface. */
-:root.drawer-under-toolbar:is([data-duo-mode="cover-portrait"], [data-duo-mode="cover-landscape"]) {
+/* The Duo's side rail (outer display, and inner landscape in Home Screen web
+   apps) is outside the CSS viewport. Keep the text and primary action inside
+   the viewport while extending the sheet surface. */
+:root.drawer-under-toolbar[data-duo-side-rail] {
   overflow-x: clip;
 }
-:root.drawer-under-toolbar:is([data-duo-mode="cover-portrait"], [data-duo-mode="cover-landscape"]) body {
+:root.drawer-under-toolbar[data-duo-side-rail] body {
   overflow-x: clip;
   overflow-y: visible;
   position: static;
 }
-:root.drawer-under-toolbar:is([data-duo-mode="cover-portrait"], [data-duo-mode="cover-landscape"]) .rd-screen-aligned .rd-drawer-viewport,
-:root.drawer-under-toolbar:is([data-duo-mode="cover-portrait"], [data-duo-mode="cover-landscape"]) .rd-screen-aligned .rd-scrim {
+:root.drawer-under-toolbar[data-duo-side-rail] .rd-screen-aligned .rd-drawer-viewport,
+:root.drawer-under-toolbar[data-duo-side-rail] .rd-screen-aligned .rd-scrim {
   left: calc(-1 * var(--rd-left-rail));
   right: auto;
   width: var(--rd-screen-width);
 }
-:root.drawer-under-toolbar:is([data-duo-mode="cover-portrait"], [data-duo-mode="cover-landscape"]) .rd-screen-aligned .rd-drawer {
+:root.drawer-under-toolbar[data-duo-side-rail] .rd-screen-aligned .rd-drawer {
   padding-inline: calc(24px + var(--rd-left-rail)) calc(24px + var(--rd-right-rail));
 }
-:root.drawer-under-toolbar:is([data-duo-mode="cover-portrait"], [data-duo-mode="cover-landscape"]) .rd-screen-aligned .rd-drawer-footer {
+:root.drawer-under-toolbar[data-duo-side-rail] .rd-screen-aligned .rd-drawer-footer {
   inset-inline: calc(max(0px, var(--rd-toolbar-side-inset, 32px) - var(--rd-inset)) + var(--rd-left-rail))
                 calc(max(0px, var(--rd-toolbar-side-inset, 32px) - var(--rd-inset)) + var(--rd-right-rail));
 }
@@ -101,8 +105,15 @@
   inset-inline: calc(var(--rd-toolbar-side-inset) - var(--rd-inset));
 }
 
+/* Physical system cards on the Duo cover sit 6px inside the screen edges
+   (measured 6.10px, with an 8px reference sheet reading 8.13px). Native app
+   sheets keep the 8px inset (8.13px), so only the card template uses 6px. */
+:root.drawer-under-toolbar[data-safari-toolbar-mode="standalone"]:is([data-duo-mode="cover-portrait"], [data-duo-mode="cover-landscape"]) .rd-drawer[data-rd-variant="card"] {
+  --rd-inset: 6px;
+}
+
 /* Horizontal cover Safari uses the same bottom bar on a shorter panel. */
-:root.drawer-under-toolbar[data-duo-mode="cover-landscape"] .rd-screen-aligned {
+:root.drawer-under-toolbar[data-duo-mode="cover-landscape"]:not([data-safari-toolbar-mode="standalone"]) .rd-screen-aligned {
   --rd-sheet-size: min(calc(var(--rd-half-screen) + 46px), calc(100dvh - 32px));
 }
 
@@ -145,3 +156,55 @@
 @media (prefers-reduced-motion: reduce) {
   .rd-drawer[data-rd-native-motion] { transition: opacity 200ms ease-out; }
 }
+
+/* Card template (`variant="card"`), measured from the iOS 27.3 AirPods card on
+   the iPhone Duo cover: a 28px close button centred 42px from the top and
+   right edges, a 28px bold title with its baseline 60px from the top, and a
+   48px action 50px from the sides and 34px from the bottom. The rails keep
+   content inside the viewport when the sheet extends under a Duo side rail. */
+:root .rd-drawer-layer .rd-drawer[data-rd-variant="card"] {
+  padding: 33px calc(50px + var(--rd-right-rail, 0px)) 0 calc(50px + var(--rd-left-rail, 0px));
+}
+.rd-drawer[data-rd-variant="card"] .rd-drawer-header { margin-bottom: 16px; padding-inline: 12px; }
+.rd-drawer[data-rd-variant="card"] .rd-drawer-title { font-size: 28px; font-weight: 700; line-height: 34px; }
+:root .rd-drawer-layer .rd-drawer[data-rd-variant="card"] .rd-drawer-footer {
+  inset-inline: calc(50px + var(--rd-left-rail, 0px)) calc(50px + var(--rd-right-rail, 0px));
+  bottom: 34px;
+}
+/* Stay above a visible Safari toolbar. */
+:root .rd-drawer-layer.rd-screen-aligned .rd-drawer[data-rd-variant="card"] .rd-drawer-footer {
+  bottom: max(34px, var(--rd-screen-bottom) - var(--rd-inset) - var(--rd-visible-bottom) + env(safe-area-inset-bottom, 0px));
+}
+.rd-card-close {
+  position: absolute; top: 28px; right: calc(28px + var(--rd-right-rail, 0px));
+  width: 28px; height: 28px; padding: 0; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: var(--rd-card-fill); color: var(--rd-text);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+/* 44px hit target around the 28px circle. */
+.rd-card-close::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+.rd-card-action {
+  display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center;
+  padding: 12px 20px; border: 0; border-radius: 999px;
+  background: color-mix(in srgb, var(--rd-card-accent) 18%, var(--rd-surface)); color: var(--rd-card-accent);
+  font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+
+/* `cardWidth="system"`: the AirPods card on the physical Duo inner display is
+   400 x 400px. Wide viewports use that width, centred and docked to the
+   bottom with the screen inset; the sheet path then uses the floating card
+   corners on all four sides (read from --rd-card-floating). */
+@media (min-width: 600px) {
+  .rd-drawer[data-rd-variant="card"][data-rd-card-width="system"] {
+    --rd-card-floating: 1;
+    left: calc(50% - 200px); right: auto; width: 400px;
+    height: min(400px, 100dvh - 32px);
+  }
+  :root .rd-drawer-layer .rd-drawer[data-rd-variant="card"][data-rd-card-width="system"] { padding-inline: 50px; }
+  :root .rd-drawer-layer .rd-drawer[data-rd-variant="card"][data-rd-card-width="system"] .rd-drawer-footer { inset-inline: 50px; }
+  .rd-drawer[data-rd-card-width="system"] .rd-card-close { right: 28px; }
+}
+
+/* Beside the Duo's right side rail the card close keeps the card's own corner
+   position (beyond the CSS viewport), clear of Safari's rail controls. */
+.rd-drawer .rd-card-close.rd-rail-close-button { top: 28px; right: 28px; width: 28px; height: 28px; }

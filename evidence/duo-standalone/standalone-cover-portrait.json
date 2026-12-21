@@ -1,0 +1,83 @@
+{
+ "state": "standalone-cover-portrait",
+ "method": "fresh launch from Home Screen icon",
+ "screenOriginFromMarkers": {
+  "x": 0,
+  "y": 0
+ },
+ "sample": {
+  "run": "safari-cover-portrait",
+  "timestamp": "2026-12-21T15:39:48.410Z",
+  "locked": false,
+  "cover": true,
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "platform": "iPhone",
+  "language": "ja",
+  "standalone": true,
+  "browserMode": true,
+  "screen": {
+   "width": 466,
+   "height": 678,
+   "availWidth": 678,
+   "availHeight": 466,
+   "orientation": "portrait-primary",
+   "angle": 0
+  },
+  "dpr": 3,
+  "portrait": true,
+  "inner": {
+   "width": 382,
+   "height": 678
+  },
+  "outer": {
+   "width": 466,
+   "height": 678
+  },
+  "client": {
+   "width": 382,
+   "height": 678
+  },
+  "scroll": {
+   "x": 0,
+   "y": 0,
+   "width": 382,
+   "height": 2046
+  },
+  "visual": {
+   "width": 382,
+   "height": 678,
+   "offsetLeft": 0,
+   "offsetTop": 0,
+   "pageLeft": 0,
+   "pageTop": 0,
+   "scale": 1
+  },
+  "bodyRect": {
+   "x": 0,
+   "y": 12,
+   "width": 382,
+   "height": 2034,
+   "top": 12,
+   "right": 382,
+   "bottom": 2046,
+   "left": 0
+  },
+  "svh": 678,
+  "svw": 382,
+  "lvh": 678,
+  "lvw": 382,
+  "dvh": 678,
+  "dvw": 382,
+  "vh": 678,
+  "vw": 382,
+  "safe-area-inset-top": 0,
+  "safe-area-inset-bottom": 34,
+  "safe-area-inset-left": 0,
+  "safe-area-inset-right": 0,
+  "safe-area-max-inset-top": null,
+  "safe-area-max-inset-bottom": null,
+  "safe-area-max-inset-left": null,
+  "safe-area-max-inset-right": null,
+  "serverTimestamp": 1797867588.419412
+ }
+}

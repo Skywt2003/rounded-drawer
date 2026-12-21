@@ -239,3 +239,96 @@ test('classifies all captured viewport states and enables all three recognized m
   assert.equal(inferEnvironment(coverScreen, {...innerMetrics, viewportWidth: 867}).mode, 'unknown');
   assert.equal(canRenderUnderToolbar(inferEnvironment(coverScreen, {...innerMetrics, visualViewportHeight: 669})), false);
 }
+
+test('Duo Home Screen web app states replay the measured simulator samples', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const states = {
+    'standalone-cover-portrait': {duoMode: 'cover-portrait', width: 466, height: 678, rail: 84, mirrored: false},
+    'standalone-cover-landscape-primary': {duoMode: 'cover-landscape', width: 678, height: 466, rail: 84, mirrored: true},
+    'standalone-cover-landscape-secondary': {duoMode: 'cover-landscape', width: 678, height: 466, rail: 84, mirrored: false},
+    'standalone-inner-portrait-primary': {duoMode: 'inner-portrait', width: 669, height: 951, rail: 0, mirrored: false},
+    'standalone-inner-portrait-secondary': {duoMode: 'inner-portrait', width: 669, height: 951, rail: 0, mirrored: false},
+    'standalone-inner-landscape-primary': {duoMode: 'inner-landscape', width: 951, height: 669, rail: 84, mirrored: false},
+    'standalone-inner-landscape-secondary': {duoMode: 'inner-landscape', width: 951, height: 669, rail: 84, mirrored: false},
+  } as const;
+  for (const [state, expected] of Object.entries(states)) {
+    const record = JSON.parse(await readFile(new URL(`../evidence/duo-standalone/${state}.json`, import.meta.url), 'utf8'));
+    const {sample, screenOriginFromMarkers: origin} = record;
+    // The probe's display-mode query still matched browser; navigator.standalone is the signal.
+    assert.equal(sample.standalone, true);
+    const viewport = {
+      userAgent: sample.userAgent, portrait: sample.portrait, orientation: sample.screen.orientation,
+      largeViewportHeight: sample.lvh, smallViewportHeight: sample.svh, viewportWidth: sample.inner.width,
+      scale: sample.visual.scale, standalone: sample.standalone, shrinkToFit: false,
+      visualViewportHeight: sample.visual.height, visualViewportOffsetTop: sample.visual.offsetTop,
+    };
+    const env = inferEnvironment({width: sample.screen.width, height: sample.screen.height, dpr: sample.dpr}, viewport);
+    assert.equal(env.duoMode, expected.duoMode, state);
+    assert.equal(env.mode, 'standalone', state);
+    assert.equal(canRenderUnderToolbar(env), true, state);
+    assert.equal(env.screenWidth, expected.width, state);
+    assert.equal(env.screenHeight, expected.height, state);
+    assert.equal(env.topInset, origin.y, state);
+    assert.equal(env.duoToolbarRail, expected.rail, state);
+    assert.equal(env.duoMirroredCover, expected.mirrored, state);
+    // The mirrored cover rail is left of the viewport: its page origin is the rail width.
+    assert.equal(env.duoMirroredCover ? env.duoToolbarRail : 0, origin.x, state);
+    assert.equal(env.toolbarSideInset, null, state);
+    assert.equal(env.toolbarWidth, null, state);
+    // The surface reaches the physical bottom edge.
+    assert.equal(env.screenHeight - (env.topInset ?? NaN), (env.visibleBottom ?? NaN), state);
+    // The probe content never overflowed, so shrink-to-fit only matters for the inner rail.
+    const fitting = inferEnvironment({width: sample.screen.width, height: sample.screen.height, dpr: sample.dpr}, {...viewport, shrinkToFit: true});
+    assert.equal(canRenderUnderToolbar(fitting), expected.duoMode !== 'inner-landscape', state + ' shrink-to-fit');
+  }
+});
+
+test('Duo web app signatures stay distinct from Safari and fail closed elsewhere', () => {
+  const userAgent = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1';
+  const cover = {width: 466, height: 678, dpr: 3};
+  const webApp = {userAgent, portrait: true, scale: 1, standalone: true, viewportWidth: 382,
+    smallViewportHeight: 678, largeViewportHeight: 678, visualViewportHeight: 678};
+  // Safari's cover signatures are not accepted for a web app, nor the reverse.
+  assert.equal(inferEnvironment(cover, {...webApp, smallViewportHeight: 580, largeViewportHeight: 617.65625}).duoMode, null);
+  assert.equal(inferEnvironment(cover, {...webApp, standalone: false}).duoMode, null);
+  // Unmeasured web app layouts, such as Split View, use the ordinary fallback.
+  const split = inferEnvironment(cover, {...webApp, viewportWidth: 385, smallViewportHeight: 669, largeViewportHeight: 669});
+  assert.equal(split.duoMode, null);
+  assert.equal(canRenderUnderToolbar(split), false);
+  // Without a reported orientation the cover rail side is unknown.
+  const landscape = inferEnvironment(cover, {...webApp, portrait: false, viewportWidth: 594,
+    smallViewportHeight: 466, largeViewportHeight: 466, visualViewportHeight: 466});
+  assert.equal(landscape.duoMode, 'cover-landscape');
+  assert.equal(canRenderUnderToolbar(landscape), false);
+  // A physical Duo web app spans the cover screen; the status rail overlays the page.
+  const physical = inferEnvironment(cover, {...webApp, viewportWidth: 466});
+  assert.equal(physical.duoMode, 'cover-portrait');
+  assert.equal(physical.mode, 'standalone');
+  assert.equal(canRenderUnderToolbar(physical), true);
+  assert.equal(physical.topInset, 0);
+  assert.equal(physical.duoToolbarRail, 0);
+  assert.equal(physical.profile?.asymmetric, true);
+  // The physical inner landscape web app also spans the panel (screen() keeps
+  // reporting the cover size); the rail is a side safe-area inset, not a gap.
+  const innerPhysical = inferEnvironment(cover, {...webApp, portrait: false, orientation: 'landscape-primary',
+    viewportWidth: 951, smallViewportHeight: 669, largeViewportHeight: 669, visualViewportHeight: 669});
+  assert.equal(innerPhysical.duoMode, 'inner-landscape');
+  assert.equal(innerPhysical.mode, 'standalone');
+  assert.equal(canRenderUnderToolbar(innerPhysical), true);
+  assert.deepEqual([innerPhysical.screenWidth, innerPhysical.screenHeight, innerPhysical.topInset, innerPhysical.duoToolbarRail], [951, 669, 0, 0]);
+  // Rotating the inner display from portrait leaves svh at the portrait value.
+  const inner = {...webApp, portrait: false, orientation: 'landscape-primary' as const, shrinkToFit: false,
+    viewportWidth: 867, smallViewportHeight: 587, largeViewportHeight: 669, visualViewportHeight: 669};
+  const rotated = inferEnvironment(cover, inner);
+  assert.equal(rotated.duoMode, 'inner-landscape');
+  assert.equal(canRenderUnderToolbar(rotated), true);
+  // The transient sample during the rotation has a short visual viewport.
+  assert.equal(inferEnvironment(cover, {...inner, visualViewportHeight: 587}).duoMode, null);
+  // iOS 26 Safari predates the Duo.
+  assert.equal(inferEnvironment(cover, {...webApp, userAgent: userAgent.replace('27.2', '26.5')}).duoMode, null);
+  // Ordinary iPhones still exclude web apps.
+  const ordinary = inferEnvironment({width: 402, height: 874, dpr: 3}, {...webApp, viewportWidth: 402,
+    smallViewportHeight: 874, largeViewportHeight: 874, visualViewportHeight: 874});
+  assert.equal(ordinary.mode, 'unknown');
+  assert.equal(canRenderUnderToolbar(ordinary), false);
+});

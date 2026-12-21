@@ -4,6 +4,7 @@ import { inferIPhone } from '../packages/iphone-geometry/src/iphone-corners.ts';
 import { screenCornerProfiles } from '../packages/iphone-geometry/src/screen-corner-profiles.ts';
 import { getScreenCornerProfile, getSafariTopInset, inferEnvironment, inferSafariToolbarMode } from '../packages/iphone-geometry/src/index.ts';
 import { insetScreenCorner, drawerPath } from '../packages/rounded-drawer/src/drawer-geometry.ts';
+import type { ScreenCornerProfile } from '../packages/iphone-geometry/src/index.ts';
 const detect = (width: number,height: number,dpr=3,ua='iPhone') => inferIPhone({width,height,dpr,userAgent:ua});
 const near = (a: number,b: number) => assert.ok(Math.abs(a-b)<1e-6,`${a} vs ${b}`);
 
@@ -138,4 +139,58 @@ test('ordinary viewport drawer uses a device-independent four-corner contour', (
   const fallback = { screenAligned: false };
   assert.equal(drawerPath(386, 357, pro, fallback), drawerPath(386, 357, square, fallback));
   assert.notEqual(drawerPath(386, 357, pro, fallback), drawerPath(386, 357, pro));
+});
+
+test('Duo web app draws native sheet and system card corners on the cover and screen corners inside', () => {
+  const userAgent = safari.replace('26.5', '27.2');
+  const base = { userAgent, scale: 1, standalone: true };
+  const outer = screenCornerProfiles['466:678:3:asymmetric'].right;
+  // Physical cover (full-screen viewport) and simulator cover (viewport beside the rail).
+  for (const viewportWidth of [466, 382]) {
+    const cover = inferEnvironment({ width: 466, height: 678, dpr: 3 }, { ...base, portrait: true,
+      viewportWidth, smallViewportHeight: 678, largeViewportHeight: 678, visualViewportHeight: 678 });
+    assert.equal(cover.duoMode, 'cover-portrait');
+    assert.ok(cover.profile);
+    // The sheet follows the native app sheet: hinge-side 8px arc, outer-edge
+    // screen contour, and 48px top corners.
+    const sheet = drawerPath(450, 339, cover.profile, { environment: cover });
+    assert.match(sheet, /^M48 0 L402 0 C/);
+    assert.match(sheet, /L8 339 A8 8 0 0 1 0 331 L0 48 C/);
+    assert.match(sheet, new RegExp(`L450 ${Number((339 - (outer[0] - 8)).toFixed(3))} C`));
+    // The card template uses four identical outer-edge corners, 6px inside the screen.
+    const card = drawerPath(454, 339, cover.profile, { inset: 6, environment: cover, card: true });
+    assert.doesNotMatch(card, /A/);
+    const extent = Number((outer[0] - 6).toFixed(3));
+    assert.match(card, new RegExp(`^M${extent} 0 L${Number((454 - extent).toFixed(3))} 0 C`));
+    assert.match(card, new RegExp(`L${extent} 339 C`));
+    // The Safari sheet keeps its measured hinge-side arc and 43px top curve,
+    // and the card template follows it there.
+    const safariCover = inferEnvironment({ width: 466, height: 678, dpr: 3 }, { ...base, standalone: false, portrait: true,
+      viewportWidth: 382, smallViewportHeight: 580, largeViewportHeight: 617.65625, visualViewportHeight: 580 });
+    assert.ok(safariCover.profile);
+    assert.match(drawerPath(450, 339, safariCover.profile, { environment: safariCover }), /L8 339 A8 8 0 0 1 0 331 L0 43/);
+    assert.match(drawerPath(450, 339, safariCover.profile, { environment: safariCover, card: true }), /L8 339 A8 8 0 0 1 0 331 L0 43/);
+  }
+
+  const inner = inferEnvironment({ width: 466, height: 678, dpr: 3 }, { ...base, portrait: false,
+    orientation: 'landscape-primary', shrinkToFit: false, viewportWidth: 867, smallViewportHeight: 669,
+    largeViewportHeight: 669, visualViewportHeight: 669 });
+  assert.equal(inner.profile?.id, 'iPhone Duo (inner screen)');
+  assert.ok(inner.profile);
+  // The 48px app sheet top is measured on the cover only; the inner display keeps 43px.
+  const innerPath = drawerPath(935, 334.5, inner.profile, { environment: inner });
+  assert.doesNotMatch(innerPath, /A/);
+  // The inner display's measured contour, not the 43px fallback curve.
+  assert.notEqual(innerPath, drawerPath(935, 334.5, inner.profile, { environment: inner, screenAligned: false }));
+  assert.match(innerPath, new RegExp(`L935 ${Number((334.5 - (62.596 - 8)).toFixed(3))} C`));
+});
+
+test('System-width cards use the floating card corner on all four sides', () => {
+  const profile: ScreenCornerProfile = {id: 'test', left: [9, 5, 2, 1], right: [69, 37, 17, 7], asymmetric: true};
+  const path = drawerPath(400, 400, profile, {inset: 8, screenAligned: true, floating: true,
+    environment: {landscape: true, duoMode: 'inner-landscape', duoMirroredCover: false}});
+  assert.match(path, /^M59\.596 0 L340\.404 0 C/);
+  assert.match(path, /L400 340\.404 C/);
+  assert.match(path, /L59\.596 400 C/);
+  assert.doesNotMatch(path, /A/);
 });

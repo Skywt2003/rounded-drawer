@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Drawer } from '@base-ui/react/drawer';
 import { RoundedDrawer, RoundedDrawerTrigger, RoundedDrawerContent, RoundedDrawerHeader,
-  RoundedDrawerTitle, RoundedDrawerDescription, RoundedDrawerClose, RoundedDrawerFooter } from 'rounded-drawer';
+  RoundedDrawerTitle, RoundedDrawerDescription, RoundedDrawerClose, RoundedDrawerFooter, RoundedDrawerCardClose } from 'rounded-drawer';
 import type { ReactNode } from 'react';
 import type { Messages } from '../locales.ts';
 import { renderHapticButton } from './haptic-button.tsx';
@@ -33,6 +33,25 @@ export function DemoDrawer({ t, description, isIPhone }: { t: Messages; descript
       <RoundedDrawerDescription>{description}</RoundedDrawerDescription>
       <RoundedDrawerFooter>
         <RoundedDrawerClose className="rd-confirm-button" render={hapticRender} haptics={!hapticRender} aria-label={t.confirm}>{t.confirm}</RoundedDrawerClose>
+      </RoundedDrawerFooter>
+    </RoundedDrawerContent>
+  </RoundedDrawer>;
+}
+
+/** The card template, modelled on the system cards (for example AirPods) on iPhone. */
+export function DemoCardDrawer({ t, isIPhone, cardWidth = 'fill' }: { t: Messages; isIPhone: boolean; cardWidth?: 'fill' | 'system' }) {
+  const label = cardWidth === 'system' ? t.openSystemCard : t.openCard;
+  const hapticRender = isIPhone || /iPhone|iPod/.test(navigator.userAgent) ? renderHapticButton : undefined;
+  return <RoundedDrawer>
+    <RoundedDrawerTrigger className="rd-open-button" render={hapticRender} haptics={!hapticRender} aria-label={label}>{label}</RoundedDrawerTrigger>
+    <RoundedDrawerContent variant="card" cardWidth={cardWidth}>
+      <RoundedDrawerHeader>
+        <RoundedDrawerTitle>{t.cardTitle}</RoundedDrawerTitle>
+      </RoundedDrawerHeader>
+      <RoundedDrawerCardClose aria-label={t.close}/>
+      <RoundedDrawerDescription className="demo-card-body">{t.cardBody}</RoundedDrawerDescription>
+      <RoundedDrawerFooter>
+        <RoundedDrawerClose className="rd-card-action" render={hapticRender} haptics={!hapticRender} aria-label={t.cardAction}>{t.cardAction}</RoundedDrawerClose>
       </RoundedDrawerFooter>
     </RoundedDrawerContent>
   </RoundedDrawer>;

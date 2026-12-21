@@ -36,6 +36,7 @@ export function RoundedDrawerProvider({ children, underToolbar = true, environme
       root.removeAttribute('data-safari-toolbar-mode');
       root.removeAttribute('data-duo-mode');
       root.removeAttribute('data-duo-left-rail');
+      root.removeAttribute('data-duo-side-rail');
       for (const name of ['screen-bottom', 'screen-width', 'left-rail', 'right-rail', 'visible-bottom', 'half-screen', 'toolbar-side-inset', 'compact-expanded-bottom']) {
         root.style.removeProperty('--rd-' + name);
       }
@@ -50,6 +51,7 @@ export function RoundedDrawerProvider({ children, underToolbar = true, environme
     if (env?.duoMode) root.dataset.duoMode = env.duoMode;
     else root.removeAttribute('data-duo-mode');
     root.toggleAttribute('data-duo-left-rail', aligned && !!env?.duoMirroredCover);
+    root.toggleAttribute('data-duo-side-rail', aligned && !!env && env.duoToolbarRail > 0);
     root.style.setProperty('--rd-screen-bottom', aligned && env?.topInset != null ? (env.screenHeight - env.topInset) + 'px' : '100dvh');
     root.style.setProperty('--rd-screen-width', aligned && env ? env.screenWidth + 'px' : '100%');
     root.style.setProperty('--rd-left-rail', (aligned && env?.duoMirroredCover ? env.duoToolbarRail : 0) + 'px');

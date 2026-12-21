@@ -13,6 +13,8 @@ export interface SafariViewportMetrics {
   viewportWidth?: number;
   scale?: number;
   standalone?: boolean;
+  /** False when the viewport meta tag sets `shrink-to-fit=no`. */
+  shrinkToFit?: boolean;
   visualViewportHeight?: number;
   visualViewportOffsetTop?: number;
 }

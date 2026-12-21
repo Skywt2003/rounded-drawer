@@ -178,7 +178,8 @@ export function RoundedDrawerClose({
       if (!element || !event.isTrusted || event.clientX < window.innerWidth ||
           (event.target instanceof Node && element.contains(event.target))) return;
       const {left, top, width, height} = element.getBoundingClientRect();
-      if (Math.hypot(event.clientX - (left + width / 2), event.clientY - (top + height / 2)) > width / 2) return;
+      // Accept a 44px target even for the card template's 28px button.
+      if (Math.hypot(event.clientX - (left + width / 2), event.clientY - (top + height / 2)) > Math.max(width / 2, 22)) return;
       event.preventDefault();
       event.stopPropagation();
       element.click();
@@ -204,6 +205,21 @@ export function RoundedDrawerClose({
   }}>{children}</Drawer.Close>;
 }
 
+export type RoundedDrawerCardCloseProps = Omit<RoundedDrawerCloseProps, 'sideRail'>;
+
+/**
+ * The card template's 28px corner close button with an xmark glyph. Beside a
+ * Duo side rail it sits at the card's own corner, beyond the CSS viewport,
+ * and receives taps through the side rail forwarding.
+ */
+export function RoundedDrawerCardClose({className, children, ...props}: RoundedDrawerCardCloseProps) {
+  return <RoundedDrawerClose aria-label="Close" {...props} sideRail className={withClass('rd-card-close', className)}>
+    {children ?? <svg viewBox="0 0 11 11" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <path d="M1 1L10 10M10 1L1 10"/>
+    </svg>}
+  </RoundedDrawerClose>;
+}
+
 export type RoundedDrawerPortalProps = Drawer.Portal.Props & React.RefAttributes<HTMLDivElement> & {
   statusBarTint?: boolean;
 };
@@ -227,8 +243,17 @@ export function RoundedDrawerViewport({className, ...props}: RoundedDrawerViewpo
   return <Drawer.Viewport {...props} className={withClass('rd-drawer-viewport', className)}/>;
 }
 
-export type RoundedDrawerPopupProps = ComponentPropsWithRef<typeof Drawer.Popup>;
-export function RoundedDrawerPopup({children, className, ref, initialFocus, ...props}: RoundedDrawerPopupProps) {
+export type RoundedDrawerPopupProps = ComponentPropsWithRef<typeof Drawer.Popup> & {
+  /** `card` applies the system card template: centered title, corner close button and inset action. */
+  variant?: 'sheet' | 'card';
+  /**
+   * Card width. `fill` (default) spans the screen like the Duo cover's system
+   * cards; `system` uses the 400px system card width on viewports at least
+   * 600px wide, centred at the bottom.
+   */
+  cardWidth?: 'fill' | 'system';
+};
+export function RoundedDrawerPopup({children, className, ref, initialFocus, variant = 'sheet', cardWidth = 'fill', ...props}: RoundedDrawerPopupProps) {
   const root = useRoot();
   const env = useDrawerEnvironment();
   const [popup, register] = useElementRef(ref);
@@ -249,18 +274,20 @@ export function RoundedDrawerPopup({children, className, ref, initialFocus, ...p
       const width = element.offsetWidth, height = element.offsetHeight;
       const measuredInset = parseFloat(getComputedStyle(element).getPropertyValue('--rd-inset'));
       const inset = Number.isFinite(measuredInset) ? measuredInset : 8;
+      const floating = getComputedStyle(element).getPropertyValue('--rd-card-floating').trim() === '1';
       const profile = env?.profile ?? {id: 'fallback', left: [0, 0, 0, 0], right: [0, 0, 0, 0]} as const;
-      const path = drawerPath(width, height, profile, { inset, screenAligned: root.screenAligned, environment: env });
+      const path = drawerPath(width, height, profile, { inset, screenAligned: root.screenAligned, environment: env, floating, card: variant === 'card' });
       setShape({width, height, path});
     };
     refresh();
     const observer = new ResizeObserver(refresh);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [element, env, root.open, root.screenAligned]);
+  }, [element, env, root.open, root.screenAligned, variant]);
   return <Drawer.Popup {...props} ref={registerPopup} initialFocus={initialFocus ?? popup}
     className={withClass('rd-drawer', className)} data-rd-native-motion={!root.springMotion ? '' : undefined}
-    data-rd-snap-points={root.hasSnapPoints ? '' : undefined}>
+    data-rd-snap-points={root.hasSnapPoints ? '' : undefined} data-rd-variant={variant === 'card' ? 'card' : undefined}
+    data-rd-card-width={variant === 'card' && cardWidth === 'system' ? 'system' : undefined}>
     <svg className="rd-drawer-surface" aria-hidden="true" viewBox={`0 0 ${shape.width} ${shape.height}`} preserveAspectRatio="none">
       <path d={shape.path}/>
     </svg>

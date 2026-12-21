@@ -65,7 +65,11 @@ export function inferEnvironment(screen: ScreenMetrics, metrics: SafariViewportM
     ? metrics.largeViewportHeight - 40 : null;
   const screenWidth = duo?.width ?? screen.width;
   const screenHeight = duo?.height ?? screen.height;
-  const duoToolbarRail = duo && duo.top !== null && duo.duoMode.startsWith('cover-') ? Math.max(0, duo.width - (metrics.viewportWidth ?? duo.width)) : 0;
+  // The outer display always has a side rail. Home Screen web apps also keep
+  // one beside the inner landscape viewport.
+  const sideRail = duo !== null && duo.top !== null &&
+    (duo.duoMode.startsWith('cover-') || (duo.mode === 'standalone' && duo.duoMode === 'inner-landscape'));
+  const duoToolbarRail = sideRail ? Math.max(0, duo.width - (metrics.viewportWidth ?? duo.width)) : 0;
   const visibleBottom = metrics.visualViewportHeight !== undefined && Number.isFinite(metrics.visualViewportHeight)
     ? metrics.visualViewportHeight + (metrics.visualViewportOffsetTop ?? 0)
     : null;
@@ -98,6 +102,8 @@ export function detectEnvironment(override = NaN): IPhoneEnvironment {
     visualViewportHeight: visualViewport?.height,
     visualViewportOffsetTop: visualViewport?.offsetTop,
     standalone: (navigator as Navigator & { standalone?: boolean }).standalone === true || !matchMedia('(display-mode: browser)').matches,
+    shrinkToFit: !Array.from(document.querySelectorAll<HTMLMetaElement>('meta[name="viewport"]'))
+      .some(meta => /(?:^|[,;\s])shrink-to-fit\s*=\s*(?:no|0)\b/i.test(meta.content)),
   }, override);
 }
 
