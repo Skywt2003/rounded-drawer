@@ -49,7 +49,9 @@ Both installation methods use the same component API:
 </RoundedDrawerProvider>
 ```
 
-For under-toolbar rendering, set `viewport-fit=cover` in the viewport meta tag, keep the document unscrolled, and use an independent viewport-height scroll container.
+For under-toolbar rendering, set `viewport-fit=cover` in the viewport meta tag, keep the document unscrolled, and use an independent viewport-height scroll container. On iPhone Duo Home Screen web apps, also add `shrink-to-fit=no`: otherwise the inner display zooms out when the sheet extends beneath its side status rail, and the drawer stays within the viewport.
+
+For a layout like the system cards on iPhone (the AirPods card, for example), use `variant="card"` with `RoundedDrawerCardClose`; see the [card template](packages/rounded-drawer/README.md#card-template).
 
 ## API
 
@@ -64,7 +66,7 @@ Under-toolbar rendering requires Safari on iOS 26 or later and a recognized layo
 - iPhone 18 Pro and Pro Max
 - iPhone Air
 - iPhone SE (2nd and 3rd generation)
-- iPhone Duo (Split View rendering is imperfect)
+- iPhone Duo, including Home Screen web apps (Split View rendering is imperfect)
 
 ## Releases
 

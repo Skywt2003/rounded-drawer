@@ -5,7 +5,7 @@ import { RoundedDrawerProvider, canRenderUnderToolbar } from 'rounded-drawer';
 import 'rounded-drawer/style.css';
 import { PreferenceTabs, usePreference, useTheme, type Theme } from './components/preferences.tsx';
 import { messages, type Language } from './locales.ts';
-import { DemoDrawer } from './components/demo-drawer.tsx';
+import { DemoCardDrawer, DemoDrawer } from './components/demo-drawer.tsx';
 import './styles.css';
 
 function ThemeIcon({ kind }: { kind: Theme }) {
@@ -58,7 +58,11 @@ function App() {
       </dl>
       {supportHint && <p className="support-hint">{supportHint}</p>}
     </section>
-    <DemoDrawer t={t} isIPhone={env.device.isIPhone} description={supportHint ?? (env.duoMode === 'inner-window' ? t.splitDetail : t.physicalDetail)}/>
+    <div className="demo-triggers">
+      <DemoDrawer t={t} isIPhone={env.device.isIPhone} description={supportHint ?? (env.duoMode === 'inner-window' ? t.splitDetail : t.physicalDetail)}/>
+      <DemoCardDrawer t={t} isIPhone={env.device.isIPhone}/>
+      <DemoCardDrawer t={t} isIPhone={env.device.isIPhone} cardWidth="system"/>
+    </div>
     <footer className="settings">
       <div className="footer-links">
         <a className="feedback-link" href={feedbackUrl}>{t.sendFeedback}</a>

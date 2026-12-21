@@ -1,0 +1,9 @@
+state,method,orientation,reportedScreen,innerWidth,innerHeight,svh,lvh,dvh,originX,originY,safeTop,safeBottom,safeLeft,safeRight,standalone,displayModeBrowser
+safari-cover-portrait,Safari tab (baseline),portrait-primary,466x678,382,580,580,617.65625,580,0,0,0,0,0,0,False,True
+standalone-cover-portrait,fresh launch from Home Screen icon,portrait-primary,466x678,382,678,678,678,678,0,0,0,34,0,0,True,True
+standalone-cover-landscape-primary,rotated from portrait,landscape-primary,466x678,594,466,466,466,466,84,0,0,34,0,0,True,True
+standalone-cover-landscape-secondary,rotated from portrait,landscape-secondary,466x678,594,466,466,466,466,0,0,0,34,0,0,True,True
+standalone-inner-portrait-primary,fresh launch from Home Screen icon,portrait-primary,466x678,669,869,868.984375,951,868.984375,0,82,0,34,0,0,True,True
+standalone-inner-portrait-secondary,fresh launch from Home Screen icon,portrait-secondary,466x678,669,869,868.984375,951,868.984375,0,82,0,34,0,0,True,True
+standalone-inner-landscape-primary,fresh launch from Home Screen icon,landscape-primary,466x678,867,669,669,669,669,0,0,0,34,0,0,True,True
+standalone-inner-landscape-secondary,fresh launch from Home Screen icon,landscape-secondary,466x678,867,669,669,669,669,0,0,0,34,0,0,True,True

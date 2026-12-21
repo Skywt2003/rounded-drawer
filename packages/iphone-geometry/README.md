@@ -37,11 +37,11 @@ The first three functions report an `IPhoneEnvironment` with these fields:
 | `profile`, `hasCornerData` | Matched left/right corner curves and availability. |
 | `isSafari`, `iosMajorVersion`, `ios26OrAbove` | Browser and iOS detection. |
 | `screenWidth`, `screenHeight`, `landscape` | Screen dimensions in the current orientation. |
-| `mode` | `compact`, `bottom`, `top`, `unknown`, or `not-applicable`. |
+| `mode` | `compact`, `bottom`, `top`, `standalone` (iPhone Duo Home Screen web app), `unknown`, or `not-applicable`. |
 | `topInset`, `visibleBottom`, `largeViewportHeight`, `compactExpandedBottom` | Document and viewport geometry. |
 | `toolbarWidth`, `toolbarSideInset` | Expanded Safari bar width and side inset. In Bottom mode these describe the address pill. Duo cover portrait and Split View insets are page-relative. Other measured insets are screen-relative. |
 | `duoMode` | `cover-portrait`, `cover-landscape`, `inner-portrait`, `inner-landscape`, `inner-window`, or `null`. |
-| `duoToolbarRail`, `duoMirroredCover` | Duo outer display side rail geometry. |
+| `duoToolbarRail`, `duoMirroredCover` | Duo side rail geometry: the outer display, and the inner display in landscape Home Screen web apps. |
 
 All dimensions are in CSS pixels. Model names are candidates inferred from screen size and DPR.
 

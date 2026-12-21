@@ -68,29 +68,58 @@ export function insetScreenCorner(profile: CornerCurve, inset = 8): CornerShape 
 
 // Fitted to the previous native iOS 26.5 sheet's measured upper contour.
 // This is a direct shape fit, not a CSS border-radius value.
-const top: CornerShape = { extent: 43, segments: [[[0,43],[0,13.25],[13.25,0],[43,0]]] };
+const sheetTop: CornerShape = { extent: 43, segments: [[[0,43],[0,13.25],[13.25,0],[43,0]]] };
+
+// The same curve scaled to 48px fits the native app sheet's top corners on the
+// physical Duo cover (iOS 27.3 App Store sheet, 0.29px RMS), which Home Screen
+// web apps follow. See evidence/duo-standalone/physical/.
+const duoAppSheetTop: CornerShape = { extent: 48, segments: [[[0,48],[0,14.791],[14.791,0],[48,0]]] };
 
 // The native UIKit sheet on Duo's cover display uses an 8px circular hinge-side corner.
 const duoHingeCorner: CircularCorner = { extent: 8, circular: true };
 
+// The floating AirPods card on the physical Duo inner display (400px wide,
+// iOS 27.3) matches the inner screen contour inset by 3px: 0.72px RMS for
+// d >= 2px from the edge. See evidence/duo-standalone/physical/.
+const floatingCardCorner = insetScreenCorner([62.596, 34.244, 15.755, 6.96], 3);
+
 type DrawerPathOptions = {
   inset?: number;
   screenAligned?: boolean;
-  environment?: Pick<IPhoneEnvironment, 'landscape' | 'duoMode' | 'duoMirroredCover'> | null;
+  /** A card narrower than the screen: all four corners use the floating card curve. */
+  floating?: boolean;
+  /** The card template: Duo cover web apps use the system card's four outer-edge corners. */
+  card?: boolean;
+  environment?: Pick<IPhoneEnvironment, 'landscape' | 'duoMode' | 'duoMirroredCover'> & Partial<Pick<IPhoneEnvironment, 'mode'>> | null;
 };
 
 export function drawerPath(width: number, height: number, profile: ScreenCornerProfile, {
-  inset = 8, screenAligned = true, environment,
+  inset = 8, screenAligned = true, environment, floating = false, card = false,
 }: DrawerPathOptions = {}) {
-  let left: CornerShape | CircularCorner = screenAligned ? insetScreenCorner(profile.left, inset) : top;
-  let right: CornerShape | CircularCorner = screenAligned ? insetScreenCorner(profile.right, inset) : top;
+  if (floating) return path(width, height, floatingCardCorner, floatingCardCorner, floatingCardCorner);
+  const webAppCover = screenAligned && environment?.mode === 'standalone' && !!environment.duoMode?.startsWith('cover-');
+  if (card && webAppCover) {
+    // Physical system cards on the Duo cover use the outer-edge screen curve on
+    // all four corners, hinge side included.
+    const outer = insetScreenCorner(profile.left[0] >= profile.right[0] ? profile.left : profile.right, inset);
+    return path(width, height, outer, outer, outer);
+  }
+  let left: CornerShape | CircularCorner = screenAligned ? insetScreenCorner(profile.left, inset) : sheetTop;
+  let right: CornerShape | CircularCorner = screenAligned ? insetScreenCorner(profile.right, inset) : sheetTop;
   if (environment?.landscape && profile.asymmetric) {
     // Browser orientation does not establish which display edge is folded.
     // Use the larger corner on both sides rather than guessing.
     left = right = left.extent >= right.extent ? left : right;
   }
+  // The UIKit sheet on the cover uses a small hinge-side arc, in Safari and in
+  // native app sheets alike.
   if (screenAligned && environment?.duoMode === 'cover-portrait') left = duoHingeCorner;
   if (screenAligned && environment?.duoMirroredCover) left = right = duoHingeCorner;
+  const top = webAppCover ? duoAppSheetTop : sheetTop;
+  return path(width, height, top, left, right);
+}
+
+function path(width: number, height: number, top: CornerShape, left: CornerShape | CircularCorner, right: CornerShape | CircularCorner) {
   if (!(width > 0 && height > 0)) return '';
   const scale = Math.min(1, width/(top.extent*2), width/(left.extent+right.extent),
     height/(top.extent+Math.max(left.extent,right.extent)));
