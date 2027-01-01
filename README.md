@@ -68,6 +68,11 @@ Screen alignment supports recognized Safari layouts and portrait Home Screen web
 
 ## Changelog
 
+### 0.3.0
+
+- Drawers now open at the current scroll position on pages that use native document scrolling and still extend beneath supported Safari toolbars. Thanks to [@Innei](https://github.com/Innei) for [#5](https://github.com/Skywt2003/rounded-drawer/pull/5)!
+- `RoundedDrawerProvider` enables `documentScroll` by default. Set `documentScroll={false}` to keep the previous positioning when using a separate scroll container.
+
 ### 0.2.1
 
 - Keep drawers aligned when Safari’s expanded sidebar is resized on the iPhone Duo inner display in landscape.
