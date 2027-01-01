@@ -7,7 +7,9 @@ export type DuoSafariLayout = 'bottom' | 'top' | 'separate' | 'vertical' | 'vert
 
 export function inferDuoLayout(screen: ScreenMetrics, metrics: SafariViewportMetrics) {
   const { viewportWidth = NaN, smallViewportHeight = NaN, largeViewportHeight = NaN } = metrics;
-  const near = (value: number, expected: number) => Math.abs(value - expected) <= 2;
+  // The iOS Simulator's iPhone Duo reports a cover lvh of 614.66 (the device
+  // reports 617.66), so allow 4px rather than 2.
+  const near = (value: number, expected: number) => Math.abs(value - expected) <= 4;
   const signature = (width: number, small: number, large: number) =>
     near(viewportWidth, width) && near(smallViewportHeight, small) && near(largeViewportHeight, large);
   if (screen.dpr !== 3 || metrics.scale !== 1) return null;
