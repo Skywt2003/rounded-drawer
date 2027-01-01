@@ -17,6 +17,7 @@
         { "path": "packages/rounded-drawer/src/drawer-spring.ts", "type": "registry:ui", "target": "@ui/rounded-drawer/drawer-spring.ts" },
         { "path": "packages/rounded-drawer/src/use-drawer-motion.ts", "type": "registry:ui", "target": "@ui/rounded-drawer/use-drawer-motion.ts" },
         { "path": "packages/rounded-drawer/src/screen-alignment.ts", "type": "registry:ui", "target": "@ui/rounded-drawer/screen-alignment.ts" },
+        { "path": "packages/rounded-drawer/src/document-scroll.ts", "type": "registry:ui", "target": "@ui/rounded-drawer/document-scroll.ts" },
         { "path": "packages/rounded-drawer/src/style.css", "type": "registry:ui", "target": "@ui/rounded-drawer/style.css" }
       ],
       "docs": "Import rounded-drawer/style.css from the installed UI directory and wrap your screen-aligned drawers in RoundedDrawerProvider. For Safari setup see the repository README."

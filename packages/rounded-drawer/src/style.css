@@ -31,6 +31,12 @@
   --rd-extra-toolbar-height: max(0px, var(--rd-compact-expanded-bottom) - var(--rd-visible-bottom) + env(safe-area-inset-bottom, 0px));
   --rd-sheet-size: min(calc(var(--rd-half-screen) + var(--rd-extra-toolbar-height)), calc(100dvh - 32px));
 }
+/* Native document scrolling: the layer is anchored at the scroll offset
+   captured on open, and the scrim covers the whole document. */
+:root.drawer-document-scroll .rd-screen-aligned .rd-drawer-viewport { top: var(--rd-document-top, 0px); }
+:root.drawer-document-scroll .rd-screen-aligned .rd-scrim { height: var(--rd-document-height, 100%); }
+:root.drawer-document-scroll .rd-screen-aligned .rd-drawer { overscroll-behavior: contain; }
+:root.drawer-document-scroll { --rd-document-scrim-opacity: var(--rounded-drawer-scrim-opacity, .32); }
 /* Optional directly tapped native switch for haptic Trigger and Close. */
 .rd-haptic-switch { position: relative; display: inline-flex; align-items: center; justify-content: center; pointer-events: none; -webkit-tap-highlight-color: transparent; }
 .rd-haptic-switch input {

@@ -5,7 +5,7 @@ import { Drawer } from '@base-ui/react/drawer';
 import { subscribeEnvironment, type IPhoneEnvironment } from 'iphone-geometry';
 import { canRenderUnderToolbar } from './screen-alignment.js';
 
-type DrawerEnvironment = IPhoneEnvironment & { underToolbar: boolean; coverRail: 'right' | null };
+type DrawerEnvironment = IPhoneEnvironment & { underToolbar: boolean; documentScroll: boolean; coverRail: 'right' | null };
 const EnvironmentContext = createContext<DrawerEnvironment | null>(null);
 
 export interface RoundedDrawerProviderProps {
@@ -14,10 +14,16 @@ export interface RoundedDrawerProviderProps {
   underToolbar?: boolean;
   /** Supply an externally observed environment, for example in a diagnostics page. */
   environment?: IPhoneEnvironment;
+  /**
+   * Keep under-toolbar rendering on pages that scroll the document itself.
+   * The layer is anchored at the scroll offset when the drawer opens, so no
+   * viewport-height scroll container is needed.
+   */
+  documentScroll?: boolean;
 }
 
 /** One provider per document. Screen alignment requires a root-level portal. */
-export function RoundedDrawerProvider({ children, underToolbar = true, environment }: RoundedDrawerProviderProps) {
+export function RoundedDrawerProvider({ children, underToolbar = true, environment, documentScroll = false }: RoundedDrawerProviderProps) {
   const [observed, setObserved] = useState<IPhoneEnvironment | null>(null);
   useLayoutEffect(() => {
     if (environment) return;
@@ -30,6 +36,7 @@ export function RoundedDrawerProvider({ children, underToolbar = true, environme
   const env: DrawerEnvironment | null = detected && {
     ...detected,
     underToolbar: underToolbar && canRenderUnderToolbar(detected),
+    documentScroll: documentScroll && underToolbar && canRenderUnderToolbar(detected),
     coverRail: detected.duoMode === 'cover-portrait' && detected.duoToolbarRail > 0 ? 'right' : null,
   };
 
@@ -38,11 +45,11 @@ export function RoundedDrawerProvider({ children, underToolbar = true, environme
     root.setAttribute('data-rounded-drawer', '');
     return () => {
       root.removeAttribute('data-rounded-drawer');
-      root.classList.remove('drawer-under-toolbar');
+      root.classList.remove('drawer-under-toolbar', 'drawer-document-scroll');
       root.removeAttribute('data-safari-toolbar-mode');
       root.removeAttribute('data-duo-mode');
       root.removeAttribute('data-duo-rail');
-      for (const name of ['screen-bottom', 'screen-width', 'right-rail', 'visible-bottom', 'half-screen', 'toolbar-side-inset', 'compact-expanded-bottom']) {
+      for (const name of ['document-top', 'document-height', 'screen-bottom', 'screen-width', 'right-rail', 'visible-bottom', 'half-screen', 'toolbar-side-inset', 'compact-expanded-bottom']) {
         root.style.removeProperty('--rd-' + name);
       }
     };
@@ -52,6 +59,7 @@ export function RoundedDrawerProvider({ children, underToolbar = true, environme
     const root = document.documentElement;
     const aligned = env?.underToolbar ?? false;
     root.classList.toggle('drawer-under-toolbar', aligned);
+    root.classList.toggle('drawer-document-scroll', aligned && !!env?.documentScroll);
     root.dataset.safariToolbarMode = env?.mode ?? 'unknown';
     if (env?.duoMode) root.dataset.duoMode = env.duoMode;
     else root.removeAttribute('data-duo-mode');

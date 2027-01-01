@@ -8,6 +8,7 @@ import { Drawer } from '@base-ui/react/drawer';
 import { drawerPath } from './drawer-geometry.js';
 import { useDrawerMotion } from './use-drawer-motion.js';
 import { useDrawerEnvironment } from './provider.js';
+import { useDocumentScrollAnchor } from './document-scroll.js';
 
 type StatefulClass<State> = string | ((state: State) => string | undefined) | undefined;
 function withClass<State>(base: string, className: StatefulClass<State>): StatefulClass<State> {
@@ -209,9 +210,15 @@ export type RoundedDrawerPortalProps = Drawer.Portal.Props & React.RefAttributes
 };
 export function RoundedDrawerPortal({ children, className, keepMounted = true, statusBarTint = true, ...props }: RoundedDrawerPortalProps) {
   const root = useRoot();
+  const env = useDrawerEnvironment();
+  // A fixed strip at the top edge would turn the status bar solid; the
+  // document-height scrim already dims the page Safari shows there.
+  const documentScroll = root.screenAligned && !!env?.documentScroll;
+  const screenBottom = env?.topInset != null ? env.screenHeight - env.topInset : null;
+  useDocumentScrollAnchor(documentScroll, root.open, screenBottom);
   return <Drawer.Portal {...props} keepMounted={keepMounted}
     className={withClass(root.screenAligned ? 'rd-drawer-layer rd-screen-aligned' : 'rd-drawer-layer', className)}>
-    {statusBarTint && <div className="rd-status-bar-tint" data-open={root.open ? '' : undefined} aria-hidden="true"/>}
+    {statusBarTint && !documentScroll && <div className="rd-status-bar-tint" data-open={root.open ? '' : undefined} aria-hidden="true"/>}
     {children}
   </Drawer.Portal>;
 }

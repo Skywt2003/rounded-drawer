@@ -38,6 +38,8 @@ export function Example() {
 
 Use one provider per document. For under-toolbar rendering, set `viewport-fit=cover` in the viewport meta tag, keep the document unscrolled, and use an independent viewport-height scroll container and the default body portal.
 
+Pages that scroll the document itself (blogs, landing pages, shops) can keep their native scrolling with `<RoundedDrawerProvider documentScroll>`. The drawer layer stays absolutely positioned in the root document, so it still renders beneath the toolbar, but it is anchored at the scroll offset when the drawer opens. The scrim covers the whole document, page panning is blocked while the drawer is open, and the document never moves, so closing keeps the scroll position. No fixed element touches the screen edges, so Safari's bars keep their translucent edge effect instead of turning into a solid color.
+
 ## API
 
 All wrappers accept their corresponding Base UI props, including `render`, `className`, `style`, events, and refs where available.
@@ -56,7 +58,7 @@ All wrappers accept their corresponding Base UI props, including `render`, `clas
 
 For custom composition, use `RoundedDrawerPortal` (`statusBarTint` defaults to true), `RoundedDrawerOverlay`, `RoundedDrawerViewport`, and `RoundedDrawerPopup` directly. Additional exports: `RoundedDrawerSwipeArea`, `RoundedDrawerIndent`, `RoundedDrawerIndentBackground`, `RoundedDrawerVirtualKeyboardProvider`, and `createRoundedDrawerHandle`.
 
-`RoundedDrawerProvider` accepts `underToolbar` (default: true) and an optional `environment` from `iphone-geometry`. Use `canRenderUnderToolbar(environment)` to check eligibility.
+`RoundedDrawerProvider` accepts `underToolbar` (default: true), `documentScroll` (default: false) and an optional `environment` from `iphone-geometry`. Use `canRenderUnderToolbar(environment)` to check eligibility.
 
 Under-toolbar rendering and the fitted Motion spring apply to bottom drawers without snap points. Other directions and snap-point drawers use Base UI's viewport-contained interaction and CSS transitions.
 
