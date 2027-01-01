@@ -55,7 +55,6 @@ function App() {
     if (!pageTop) return;
     const root = document.documentElement;
     // A nonzero document scroll offset lets Safari reveal content in the top inset.
-    // Offset the body by the same amount so the drawer portal keeps its screen position.
     root.style.setProperty('--demo-page-top', `${pageTop}px`);
     root.classList.add('demo-under-status-bar');
     const alignDocument = () => {

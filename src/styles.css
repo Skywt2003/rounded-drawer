@@ -29,15 +29,19 @@ body { margin: 0; position: relative; min-height: 100dvh; background: var(--back
   overflow-y: hidden;
   overflow-anchor: none;
 }
+/* Only the fixed-origin portal needs the demo to compensate for scrollY. */
+:root.demo-under-status-bar:not(.drawer-document-scroll) {
+  --demo-origin-offset: var(--demo-page-top);
+}
 :root.demo-under-status-bar body {
-  top: var(--demo-page-top);
+  top: var(--demo-origin-offset, 0px);
   min-height: calc(2 * var(--rd-half-screen) + var(--demo-page-top));
   overflow: visible;
 }
 :root.drawer-under-toolbar #root {
   --demo-page-bottom: max(0px, var(--rd-screen-bottom) - var(--rd-visible-bottom) + env(safe-area-inset-bottom, 0px));
   position: absolute;
-  inset: calc(-1 * var(--demo-page-top, 0px)) 0 auto;
+  inset: calc(-1 * var(--demo-origin-offset, 0px)) 0 auto;
   height: calc(var(--demo-page-top, 0px) + var(--rd-screen-bottom));
   scroll-padding-block: var(--demo-page-top, 0px) var(--demo-page-bottom);
 }
@@ -79,7 +83,7 @@ dd { min-width: 0; margin: 0; text-align: right; font-size: 14px; overflow-wrap:
 :root.drawer-under-toolbar[data-duo-mode="split-view"] body {
   transition: background-color 280ms ease-out;
 }
-:root.drawer-under-toolbar[data-duo-mode="split-view"]:has(.rd-status-bar-tint[data-open]) body {
+:root.drawer-under-toolbar[data-duo-mode="split-view"]:has(.rd-drawer[data-open]) body {
   background-color: color-mix(in srgb, black calc(var(--scrim-opacity) * 100%), var(--background));
 }
 

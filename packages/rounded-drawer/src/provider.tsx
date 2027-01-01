@@ -15,15 +15,14 @@ export interface RoundedDrawerProviderProps {
   /** Supply an externally observed environment, for example in a diagnostics page. */
   environment?: IPhoneEnvironment;
   /**
-   * Keep under-toolbar rendering on pages that scroll the document itself.
-   * The layer is anchored at the scroll offset when the drawer opens, so no
-   * viewport-height scroll container is needed.
+   * Anchor screen-aligned drawers at the document scroll offset (default: true).
+   * Set to false for a fixed document origin with an independent scroller.
    */
   documentScroll?: boolean;
 }
 
 /** One provider per document. Screen alignment requires a root-level portal. */
-export function RoundedDrawerProvider({ children, underToolbar = true, environment, documentScroll = false }: RoundedDrawerProviderProps) {
+export function RoundedDrawerProvider({ children, underToolbar = true, environment, documentScroll = true }: RoundedDrawerProviderProps) {
   const [observed, setObserved] = useState<IPhoneEnvironment | null>(null);
   useLayoutEffect(() => {
     if (environment) return;
@@ -33,10 +32,11 @@ export function RoundedDrawerProvider({ children, underToolbar = true, environme
   const detected = environment ?? observed;
   // Only the outer display extends the sheet beneath Safari's side controls.
   // Vertical tabs on the inner display stay outside the drawer viewport.
+  const aligned = underToolbar && !!detected && canRenderUnderToolbar(detected);
   const env: DrawerEnvironment | null = detected && {
     ...detected,
-    underToolbar: underToolbar && canRenderUnderToolbar(detected),
-    documentScroll: documentScroll && underToolbar && canRenderUnderToolbar(detected),
+    underToolbar: aligned,
+    documentScroll: aligned && documentScroll,
     coverRail: detected.duoMode === 'cover-portrait' && detected.duoToolbarRail > 0 ? 'right' : null,
   };
 

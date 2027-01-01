@@ -49,7 +49,7 @@ Both installation methods use the same component API:
 </RoundedDrawerProvider>
 ```
 
-For under-toolbar rendering, set `viewport-fit=cover` in the viewport meta tag, keep the document unscrolled, and use an independent viewport-height scroll container. Pages that scroll the document itself can pass `documentScroll` to `RoundedDrawerProvider` instead.
+For under-toolbar rendering, set `viewport-fit=cover` in the viewport meta tag. Native document scrolling is supported by default. If your document stays at the origin and content scrolls in a separate container, you can use `<RoundedDrawerProvider documentScroll={false}>`.
 
 ## API
 
